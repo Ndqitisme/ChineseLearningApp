@@ -5,6 +5,7 @@
 //                          hipfront and hipoff are cropped edits pasted back by inbetween/crop.py)
 //   3. pack_atlas.py       out/atlas.webp, out/atlas.png, out/atlas-rects.json (art + key-pose + in-between parts),
 //                          out/atlas-seed-glasses.webp (checker seed: rims drawn off the eyes)
+//   3b. skin_tone.py       Blender: lighter, rosier skin on those three atlases, in place (BLENDER = blender.exe)
 //   4. build_rig.mjs       out/rig.json
 //   5. render.mjs          out/frames/<clip>/{1x,4x}/NNNN.png + manifest.json (30 fps, every section)
 //   6. render again        three clips must be byte-identical (determinism)
@@ -45,6 +46,11 @@ run('motion lever', process.execPath, ['run.mjs'], join(HERE, 'motion'));
 run('head landmarks', PY, ['-I', 'head_landmarks.py']);
 run('in-between arm drawings', PY, ['-I', 'run.py'], join(HERE, 'inbetween'));
 run('pack atlas', PY, ['-I', 'pack_atlas.py']);
+{
+  const BLENDER = process.env.BLENDER ?? 'C:/Program Files/Blender Foundation/Blender 5.3/blender.exe';
+  const atlases = ['atlas.png', 'atlas.webp', 'atlas-seed-glasses.webp'].map((f) => join(HERE, 'out', f));
+  run('skin tone (Blender)', BLENDER, ['-b', '--factory-startup', '--python-exit-code', '1', '--python', join(HERE, 'skin_tone.py'), '--', ...atlases]);
+}
 run('build rig.json', process.execPath, ['build_rig.mjs']);
 rmSync(join(HERE, 'out', 'frames'), { recursive: true, force: true });
 run('render all clips', process.execPath, ['render.mjs']);

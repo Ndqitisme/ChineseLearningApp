@@ -55,8 +55,8 @@ export function atlasScale(dpr: number, scales: readonly number[] = MEADOW.scale
   return sorted.find((s) => s >= want) ?? sorted[sorted.length - 1];
 }
 
-/** Window width of a bubble with this margin. */
-export const boxWidth = (pad: Pad) => BUBBLE_W + 2 * pad.side;
+/** Window width of a bubble with this margin, at the user's bubble zoom. */
+export const boxWidth = (pad: Pad, zoom = 1) => Math.ceil(BUBBLE_W * zoom) + 2 * pad.side;
 
 /** Window height the bubble needs with this margin. */
 export const boxHeight = (pad: Pad, bubbleHeight: number) => bubbleHeight + pad.top + pad.bottom;

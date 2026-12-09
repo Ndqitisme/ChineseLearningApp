@@ -7,13 +7,14 @@
   import { onMount } from 'svelte';
   import { disable as disableAutostart, enable as enableAutostart, isEnabled as autostartEnabled } from '@tauri-apps/plugin-autostart';
   import { open as openDialog } from '@tauri-apps/plugin-dialog';
-  import { setHskOpen, settings, updateSettings, type Settings, type SpeechSettings, type VoiceSlot } from '../../lib/settings.svelte.ts';
+  import { REVEAL_SEC, setHskOpen, settings, updateSettings, type Settings, type SpeechSettings, type VoiceSlot } from '../../lib/settings.svelte.ts';
   import { autoVoice, chineseSystemVoices, speak, whenVoicesReady, type VoiceInfo } from '../../lib/speech/index.ts';
   import { packInfo } from '../../lib/speech/native.ts';
   import { theme } from '../../lib/theme/apply.svelte.ts';
   import { HSK_HUE } from '../../lib/data.ts';
   import { HUE_OF, THEMES, type ThemeId } from '../../lib/theme/themes.ts';
   import { PET_SKINS } from '../../pet/skins.ts';
+  import { BUBBLE_ZOOM, clampZoom } from '../../pet/geometry.ts';
 
   /** Section to scroll to, e.g. "voice" when opened from the bubble's speaker button. */
   let { section }: { section?: string } = $props();
@@ -140,10 +141,17 @@
       <span class="lbl">Cỡ trợ lý</span>
       {#each [2, 3, 4] as s (s)}<button class="chip glass glass-press" class:on={settings.petScale === s} use:glass={{ when: !(settings.petScale === s) }} disabled={!character} onclick={() => set({ petScale: s })}>{['Nhỏ', 'Vừa', 'Lớn'][s - 2]}</button>{/each}
     </div>
+    <label class="row"><span class="lbl">Cỡ khung chữ</span>
+      <Range min={BUBBLE_ZOOM.min} max={BUBBLE_ZOOM.max} step={BUBBLE_ZOOM.step} value={settings.bubbleScale} oninput={(v) => set({ bubbleScale: clampZoom(v) })} />
+      <b>{Math.round(settings.bubbleScale * 100)}%</b></label>
+    <p class="muted small">Kéo góc dưới của khung chữ để phóng to, thu nhỏ.</p>
     <label class="row"><span class="lbl">Mỗi từ hiện trong</span>
       <Range min={8} max={60} value={settings.wordSec} oninput={(v) => set({ wordSec: v })} />
       <b>{settings.wordSec} giây</b></label>
     <label class="row"><Switch checked={settings.guessFirst} onchange={(on) => set({ guessFirst: on })} /> Với từ đã gặp: hiện chữ trước, vài giây sau mới hiện nghĩa (để tự đoán)</label>
+    <label class="row" class:off={!settings.guessFirst}><span class="lbl">Chờ trước khi hiện nghĩa</span>
+      <Range min={REVEAL_SEC.min} max={REVEAL_SEC.max} step={REVEAL_SEC.step} value={settings.revealSec} oninput={(v) => set({ revealSec: v })} />
+      <b>{settings.revealSec.toLocaleString('vi-VN')} giây</b></label>
     <label class="row"><Switch checked={settings.showHanviet} onchange={(on) => set({ showHanviet: on })} /> Hiện âm Hán Việt</label>
     <label class="row"><Switch checked={settings.showExample} onchange={(on) => set({ showExample: on })} /> Hiện câu ví dụ trong bong bóng</label>
     <label class="row"><Switch checked={settings.hideOnFullscreen} onchange={(on) => set({ hideOnFullscreen: on })} /> Ẩn khi có ứng dụng toàn màn hình (xem phim, chơi game, trình chiếu)</label>

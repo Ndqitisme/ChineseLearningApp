@@ -10,8 +10,14 @@ export const BASE_BUBBLE_ROOM = 250;
 /** Room kept around the bubble for its shadow, CSS px: the window clips anything drawn past its edge,
  * so the pet's shadow (Pet.svelte --pet-shadow) must stay inside this margin. */
 export const SHADOW_PAD = 14;
-/** Bubble width (264) plus the shadow margin on its far side, CSS px. */
-const BUBBLE_W = 280;
+/** Bubble width at zoom 1 (Bubble.svelte .bubble), CSS px; the user zooms it by bubbleScale. */
+export const BUBBLE_BASE_W = 264;
+/** Bubble zoom range, as the setting and the resize grip allow. */
+export const BUBBLE_ZOOM = { min: 0.8, max: 1.6, step: 0.05 } as const;
+export const clampZoom = (z: number) =>
+  Math.min(BUBBLE_ZOOM.max, Math.max(BUBBLE_ZOOM.min, Math.round((Number.isFinite(z) ? z : 1) / BUBBLE_ZOOM.step) * BUBBLE_ZOOM.step));
+/** Bubble width plus the shadow margin on its far side, CSS px. */
+const bubbleW = (zoom: number) => Math.ceil(BUBBLE_BASE_W * zoom) + 16;
 /** Her eyes sit this far down the frame; the bubble's tail points at them. */
 const EYES = 0.12;
 /** The tail is a rotated 16 px square. */
@@ -25,8 +31,8 @@ export const FRAME_OVERLAP = 0.1;
 const bubbleSide = (sprite: Size) => Math.round(sprite.w * (1 - FRAME_OVERLAP) + TAIL_REACH);
 
 /** Window size in CSS px: the sprite with the bubble beside her, toward the middle of the screen. */
-export function windowSize(sprite: Size, room = BASE_BUBBLE_ROOM): Size {
-  return { w: bubbleSide(sprite) + BUBBLE_W, h: Math.round(Math.max(sprite.h, room)) };
+export function windowSize(sprite: Size, room = BASE_BUBBLE_ROOM, zoom = 1): Size {
+  return { w: bubbleSide(sprite) + bubbleW(zoom), h: Math.round(Math.max(sprite.h, room)) };
 }
 
 /** Where the bubble sits (CSS px from the window's anchor side and top): its top level with her head,

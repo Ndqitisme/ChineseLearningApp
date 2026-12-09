@@ -15,7 +15,7 @@ Mặt và tóc theo ảnh mẫu `references/character/face-reference.png` (do AI
 - mắt nâu, hai mí nhẹ, mi tự nhiên, ánh nhìn hơi cụp và điềm tĩnh;
 - mũi nhỏ mềm;
 - môi đầy, khép, cười nhẹ, màu hồng be;
-- da sáng ấm, má hồng nhẹ.
+- da trắng sáng, hồng nhẹ, má hồng nhẹ.
 
 Dáng và trang phục theo ảnh dáng người, chỉ lấy hình dáng và quần áo, không lấy tư thế:
 - dáng mảnh, chân dài;
@@ -23,6 +23,7 @@ Dáng và trang phục theo ảnh dáng người, chỉ lấy hình dáng và qu
 - chân váy bút chì ngắn kẻ caro xám.
 
 Màu giữ theo số đo khớp với ảnh mẫu; không chỉnh ấm lên theo mô tả bằng chữ.
+Riêng màu da: chủ repo chọn da trắng hơn ảnh mẫu. Bước `rig/skin_tone.py` (Blender) nâng sáng và đưa da về hồng trên atlas đã đóng, cùng một hàm màu cho mọi part nên chỗ nối vẫn khớp; tóc, quần áo, mắt, kính không đổi.
 Bản vẽ không thể giống ảnh 100%; mức giống báo bằng số đo của bộ đo giống mặt, không bằng tính từ.
 
 ### Tư thế nghỉ
@@ -72,6 +73,7 @@ Bản vẽ không thể giống ảnh 100%; mức giống báo bằng số đo c
 ### Bong bóng từ
 
 Bong bóng ở cạnh nhân vật, ngang đầu (`bubbleInset` trong `src/pet/geometry.ts`). Kéo được từ mọi chỗ trên bong bóng trừ nút.
+Góc dưới phía xa nhân vật có nút kéo để phóng to, thu nhỏ (CSS `zoom` 0,8–1,6, lưu vào `bubbleScale`); cửa sổ rộng theo.
 
 ## 2. Bản đang phát hành
 
@@ -156,8 +158,8 @@ uv pip install --python tools/skins/ai2d/.venv -r tools/skins/ai2d/harness/requi
 (cd tools/skins/ai2d/art && ../.venv/Scripts/python run.py)
 (cd tools/skins/ai2d/art/keyposes && ../../.venv/Scripts/python run.py)
 
-# 2. Motion spec, tay trung gian, atlas, rig.json, render mọi clip, bộ kiểm, cổng CPU/RAM
-pnpm skin:rig                 # thêm -- --no-gates để bỏ đo cổng
+# 2. Motion spec, tay trung gian, atlas, màu da (Blender), rig.json, render mọi clip, bộ kiểm, cổng CPU/RAM
+pnpm skin:rig                 # thêm -- --no-gates để bỏ đo cổng; BLENDER trỏ tới blender.exe nếu khác mặc định
 
 # 3. Đưa sang app
 cp tools/skins/ai2d/rig/out/rig.json tools/skins/ai2d/rig/out/atlas.webp tools/skins/ai2d/rig/motion/motion-spec.json public/skins/assistant/

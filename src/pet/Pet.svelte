@@ -73,7 +73,14 @@
   // zero-height strip along the window bottom, so placement and snapping keep working unchanged.
   /** Margin around the bubble without the character: the shadow's, or more for a border skin that needs it. */
   const pad = $derived(skinPad(settings.petSkinOn ? settings.petSkin : undefined));
-  const BUBBLE_ONLY_W = $derived(boxWidth(pad));
+  /** Bubble zoom: the grip's value while it is dragged, otherwise the saved one. */
+  let liveZoom = $state<number | null>(null);
+  const zoom = $derived(liveZoom ?? settings.bubbleScale);
+  function onZoom(z: number, done: boolean) {
+    liveZoom = done ? null : z;
+    if (done && z !== settings.bubbleScale) updateSettings({ bubbleScale: z });
+  }
+  const BUBBLE_ONLY_W = $derived(boxWidth(pad, zoom));
   /** Grows when a bubble (long meaning, example sentence) needs more height than the default. */
   let bubbleRoom = $state(BASE_BUBBLE_ROOM);
   let lastMargin = '';
@@ -84,7 +91,7 @@
   // The art faces the image right; on the right edge it is mirrored so she looks toward the middle of the screen.
   const mirror = $derived(anchor.h === 'right');
   const visible = $derived(settings.petEnabled && !(busy && settings.hideOnFullscreen));
-  const winCss = $derived(character ? windowSize(spriteCss, bubbleRoom) : { w: BUBBLE_ONLY_W, h: bubbleRoom });
+  const winCss = $derived(character ? windowSize(spriteCss, bubbleRoom, zoom) : { w: BUBBLE_ONLY_W, h: bubbleRoom });
   const slotInset = $derived(character ? bubbleInset(winCss, spriteCss, bubbleRoom) : { side: pad.side, top: pad.top, tail: 0 });
   const offset = $derived(spriteOffset(anchor, winCss, spriteCss));
   // Packs load once the shared settings unlock them; the main window does the unlocking.
@@ -182,7 +189,7 @@
     if (!el) return;
     // Read here so a skin change re-runs the effect; a new margin then fits exactly instead of waiting for a clear drop.
     const margin = character ? PLAIN_PAD : pad;
-    const key = `${margin.top},${margin.bottom}`;
+    const key = `${margin.top},${margin.bottom},${zoom}`;
     let marginChanged = key !== lastMargin;
     lastMargin = key;
     const ro = new ResizeObserver(() => {
@@ -212,6 +219,8 @@
   let revealTimer: ReturnType<typeof setTimeout> | undefined;
   /** Between two words the bubble stays put; only its content fades out and back in. */
   const SWAP_MS = 1500;
+  /** Guess mode: the meaning stays at least this long before the next word. */
+  const MIN_ANSWER_SEC = 5;
   let swapping = $state(false);
 
   function scheduleTick(ms: number) {
@@ -307,7 +316,12 @@
     // Guess mode: she ponders (chin on hand) while the learner tries to recall the meaning.
     emit(revealed ? 'wordShownRevealed' : 'wordShownGuess');
     clearTimeout(revealTimer);
-    if (!revealed) revealTimer = setTimeout(reveal, 2600);
+    if (!revealed) {
+      // A long wait still leaves the meaning on screen for a while before the next word.
+      const waitSec = settings.revealSec;
+      revealTimer = setTimeout(reveal, waitSec * 1000);
+      if (waitSec + MIN_ANSWER_SEC > settings.wordSec) scheduleTick((waitSec + MIN_ANSWER_SEC) * 1000);
+    }
     else autoplay(word);
   }
 
@@ -586,6 +600,8 @@
         onstar={() => bubble && patchExposure(bubble.word.id, { starred: !starred })}
         onreveal={reveal}
         onhover={(inside) => { hoveringBubble = inside; if (inside) { emit('hoverBubble'); frameWind.gust(5); } }}
+        {zoom}
+        onzoom={onZoom}
       />
       {:else if !sleeping}
         <button class="nap glass-solid glass-press glass-arc" onclick={() => ipc.openMain('/topics')}><Icon name="bell" /> Chưa bật chủ đề nào, bấm để chọn chủ đề</button>

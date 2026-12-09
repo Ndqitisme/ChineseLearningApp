@@ -7,6 +7,7 @@
   import Phrases from '../lib/ui/Phrases.svelte';
   import Pinyin from '../lib/ui/Pinyin.svelte';
   import type { Anchor } from './geometry.ts';
+  import { BUBBLE_ZOOM, clampZoom } from './geometry.ts';
 
   interface Props {
     word: Word;
@@ -30,6 +31,10 @@
     onstar: () => void;
     onreveal: () => void;
     onhover: (inside: boolean) => void;
+    /** Bubble zoom (CSS zoom, so text stays sharp). */
+    zoom: number;
+    /** The corner grip changed the zoom; `done` once the drag or key press ends, to save it. */
+    onzoom: (zoom: number, done: boolean) => void;
   }
   let p: Props = $props();
   const topic = $derived(p.word.topics[0] ? topicById.get(p.word.topics[0]) : undefined);
@@ -37,13 +42,44 @@
   const level = $derived(hskLevel(p.word));
   /** Presses on controls act on them; anywhere else on the bubble starts a window drag. */
   const onControl = (t: EventTarget | null) => t instanceof Element && !!t.closest('button, a, input, select, textarea');
+
+  // Resize grip on the bottom corner away from her: the bubble grows from her side, so that corner follows the pointer.
+  let bubbleEl = $state<HTMLElement>();
+  let resize: { x: number; y: number; z: number; w: number; h: number } | null = null;
+  function gripDown(e: PointerEvent) {
+    if (e.button !== 0 || !bubbleEl) return;
+    e.preventDefault();
+    (e.currentTarget as Element).setPointerCapture(e.pointerId);
+    const r = bubbleEl.getBoundingClientRect();
+    resize = { x: e.screenX, y: e.screenY, z: p.zoom, w: r.width, h: r.height };
+  }
+  function gripMove(e: PointerEvent) {
+    if (!resize) return;
+    const dir = p.anchor.h === 'right' ? -1 : 1;
+    const f = ((resize.w + dir * (e.screenX - resize.x)) / resize.w + (resize.h + e.screenY - resize.y) / resize.h) / 2;
+    const z = clampZoom(resize.z * f);
+    if (z !== p.zoom) p.onzoom(z, false);
+  }
+  function gripUp() {
+    if (!resize) return;
+    resize = null;
+    p.onzoom(p.zoom, true);
+  }
+  function gripKey(e: KeyboardEvent) {
+    const d = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[e.key];
+    if (!d) return;
+    e.preventDefault();
+    p.onzoom(clampZoom(p.zoom + d * BUBBLE_ZOOM.step), true);
+  }
 </script>
 
 <div
   class="bubble glass-solid glass-arc"
+  bind:this={bubbleEl}
   class:right={p.anchor.h === 'right'}
   class:notail={!p.tail}
-  style:--tail-top={p.tailTop === undefined ? null : `${p.tailTop}px`}
+  style:zoom={p.zoom === 1 ? null : p.zoom}
+  style:--tail-top={p.tailTop === undefined ? null : `${p.tailTop / p.zoom}px`}
   role="dialog"
   aria-label="Từ mới"
   tabindex="-1"
@@ -94,6 +130,17 @@
     ><Icon name="speaker" /></button>
   </div>
   </div>
+  <button
+    class="grip"
+    title="Kéo để phóng to, thu nhỏ"
+    aria-label="Cỡ bảng gợi ý"
+    onpointerdown={gripDown}
+    onpointermove={gripMove}
+    onpointerup={gripUp}
+    onpointercancel={gripUp}
+    onlostpointercapture={gripUp}
+    onkeydown={gripKey}
+  ><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 16 16 8M12 16.5 16.5 12" /></svg></button>
 </div>
 
 <style>
@@ -144,6 +191,26 @@
   .tail polyline { fill: none; stroke: var(--bubble-border); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
   .bubble.right .tail { left: auto; right: -11px; transform: scaleX(-1); }
   .bubble.notail .tail { display: none; }
+  /* 20px in the bottom corner away from her, its two strokes inside the corner's curve. */
+  .grip {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-2);
+    opacity: .55;
+    touch-action: none;
+  }
+  .bubble .grip { cursor: nwse-resize; }
+  .bubble.right .grip { right: auto; left: 0; transform: scaleX(-1); cursor: nesw-resize; }
+  .grip:hover, .grip:active, .grip:focus-visible { opacity: 1; color: var(--primary-ink); }
+  .grip:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; border-radius: 6px; }
+  .grip svg { display: block; width: 100%; height: 100%; }
+  .grip path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
   @keyframes pop {
     from { transform: scale(0.6); opacity: 0; }
     to { transform: scale(1); opacity: 1; }

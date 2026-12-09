@@ -4,6 +4,7 @@ import { load, type Store } from './durable-store.ts';
 import { dataset, levelIds, levelOf, loadLevels, wordByHanzi, wordById } from './data.ts';
 import type { ThemeId } from './theme/themes.ts';
 import { PET_SKINS, type PetSkin } from '../pet/skins.ts';
+import { clampZoom } from '../pet/geometry.ts';
 import type { HskEdition, HskLevel, Word } from './types.ts';
 
 export type Mode = 'system' | 'light' | 'dark';
@@ -34,7 +35,11 @@ export interface Settings {
   petScale: number;
   /** Seconds each word stays in the bubble. */
   wordSec: number;
+  /** Zoom of the word bubble, 0.8-1.6: set from Settings or by dragging the bubble's corner. */
+  bubbleScale: number;
   guessFirst: boolean;
+  /** Guess mode: seconds before the meaning shows. */
+  revealSec: number;
   showHanviet: boolean;
   showExample: boolean;
   hideOnFullscreen: boolean;
@@ -67,7 +72,9 @@ export const DEFAULT_SETTINGS: Settings = {
   petSkin: 'assistant',
   petScale: 3,
   wordSec: 18,
+  bubbleScale: 1,
   guessFirst: true,
+  revealSec: 2.5,
   showHanviet: true,
   showExample: false,
   hideOnFullscreen: true,
@@ -91,6 +98,9 @@ export const DEFAULT_SETTINGS: Settings = {
 
 export const settings: Settings = $state(structuredClone(DEFAULT_SETTINGS));
 
+/** Range of the wait before the meaning shows in guess mode, seconds. */
+export const REVEAL_SEC = { min: 0.5, max: 20, step: 0.5 } as const;
+
 let store: Store | undefined;
 /** The highest level this run could load (see loadOpenLevels), and the open levels the store holds. */
 let loadableMax = 6;
@@ -102,7 +112,9 @@ export function normalize(s: Settings): Settings {
   // A saved 'bamboo' is read as a border skin, so the user keeps a border.
   const saved = (s.petSkin as string) === 'bamboo' ? 'leaf' : s.petSkin;
   const petSkin = PET_SKINS.some((k) => k.id === saved) ? saved : DEFAULT_SETTINGS.petSkin;
-  return { ...s, hskOpen, hskEdition, petSkin, hsk: s.hsk.filter((l) => l >= 1 && l <= hskOpen) };
+  const bubbleScale = clampZoom(s.bubbleScale);
+  const revealSec = Number.isFinite(s.revealSec) ? Math.min(REVEAL_SEC.max, Math.max(REVEAL_SEC.min, s.revealSec)) : DEFAULT_SETTINGS.revealSec;
+  return { ...s, hskOpen, hskEdition, petSkin, bubbleScale, revealSec, hsk: s.hsk.filter((l) => l >= 1 && l <= hskOpen) };
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
