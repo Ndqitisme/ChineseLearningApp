@@ -1,6 +1,6 @@
 // Her moves with the word bubble: "Đu sang bên kia" in the right-click menu takes her along the bubble to its other
-// side while the window and the bubble stay put; saving a word gets the bubble a hug; a drag cuts a move short; with
-// reduced motion she changes sides without the swing.
+// side while the window and the bubble stay put; saving a word gets the bubble a hug; a drag cuts a move short; dropped
+// on the other half of the screen she swings to the side nearer its edge; with reduced motion she changes sides without the swing.
 export const seed = {
   'settings.json': { settings: { settingsVersion: 5, onboarded: true, wordSec: 60, guessFirst: false, topics: ['greetings'], hsk: [] } },
 };
@@ -85,6 +85,22 @@ export default async function (t) {
     await playing(false);
     t.assert(!(await look()).tilt, 'the bubble is straight again');
     await pet.mouse.up();
+  });
+
+  await t.step('dropped on the other half of the screen, she swings to the side nearer its edge', async () => {
+    await sleep(2500);
+    const from = (await look()).side, b = (await look()).bubble;
+    await pet.mouse.move(b.x + b.w / 2, b.y + 6);
+    await pet.mouse.down();
+    await pet.mouse.move(b.x + b.w / 2 + 12, b.y + 12);
+    await pet.evaluate((side) => window.__e2e.moveWindow(side === 'left' ? 1300 : 200, 700), from);
+    await pet.mouse.up();
+    await pet.mouse.move(b.x + b.w / 2, b.y + 8);
+    await sleep(600);
+    t.assert((await look()).side === from, 'she changed sides without a swing');
+    await playing(true);
+    await playing(false);
+    t.assert((await look()).side !== from, 'she did not cross');
   });
 
   await t.step('reduced motion: she changes sides without swinging', async () => {
