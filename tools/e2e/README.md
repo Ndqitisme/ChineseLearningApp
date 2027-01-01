@@ -46,6 +46,9 @@ The scenario's own assertions, plus these, collected on every window:
 
 Text cut off with `overflow: hidden` on purpose (ellipsis) is not flagged.
 
+`layout-audit` measures every page against the layout rules in `docs/UI.md` (edges, heights, gaps, corners, contrast,
+target sizes). Add the path of a new page to its list.
+
 ## Writing a scenario
 
 A scenario is one `.js` file in `scenarios/`. It default-exports `async (t) => {}` and can

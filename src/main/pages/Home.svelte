@@ -81,6 +81,7 @@
   .label { grid-column: 1 / -1; color: var(--text-2); font-weight: 600; }
   .action { display: flex; flex-direction: column; }
   .action .title { margin-top: var(--s3); }
+  .action .muted { text-wrap: balance; }
   /* Twelve words divide evenly into 6, 4, 3 and 2 columns, so the last row is always full. */
   .recent { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s3); }
   @container page (width < 860px) { .recent { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

@@ -29,7 +29,8 @@ Cửa sổ chính có các bài luyện và lịch ôn tập.
 - **Ôn tập** theo lịch FSRS, **sổ tay** từ đã lưu.
 - **Tra cứu** theo chữ Hán, pinyin (có hoặc không dấu), nghĩa tiếng Việt hoặc âm Hán Việt.
 - **Pinyin khi rê chuột** lên chữ Hán bất kỳ trong app.
-- **Giao diện:** 5 theme, mỗi theme có bản sáng và tối; chỉnh được màu và CSS.
+- **Nhiều việc cùng lúc:** mở nhiều trang trong các thẻ, đặt hai trang cạnh nhau để vừa luyện tập vừa tra từ.
+- **Giao diện:** 5 theme, hoặc dựng cả bảng màu từ một màu bạn chọn; mỗi theme có bản sáng và tối; chỉnh được từng màu và CSS.
 - **Giọng đọc (tuỳ chọn):** giọng zh-CN của hệ điều hành, API chuyển văn bản thành giọng nói (kiểu OpenAI, Azure Speech hoặc URL tuỳ chỉnh), hoặc gói giọng MP3 cục bộ.
 
 Số từ mỗi cấp HSK:

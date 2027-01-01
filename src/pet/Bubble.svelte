@@ -206,7 +206,7 @@
   .hv, .ex-vi { color: color-mix(in srgb, var(--text-2) 60%, var(--bubble-text)); }
   .hv { margin-top: var(--s1); font-size: 14px; line-height: 20px; }
   .ex { margin-top: var(--s2); padding-top: var(--s2); box-shadow: inset 0 1px 0 var(--border); font-size: 12px; line-height: 20px; }
-  .ex .han { font-size: 16px; }
+  .ex .han { font-size: 16px; line-height: 24px; }
 
   /* The controls share one height, and both ends sit 16 px in from the bubble's edge. */
   .actions { display: flex; justify-content: space-between; align-items: center; margin-top: var(--s3); }

@@ -102,7 +102,8 @@ export class Workspace {
   open(path: string, { pane = this.focused, behind = false } = {}): Tab {
     if (this.full) { this.tab.go(path); return this.tab; }
     const tab = new Tab(path), p = this.panes[pane] ?? this.pane;
-    const at = p.tabs.indexOf(p.active) + 1;
+    // Opened behind, several in a row: at the end, in the order they were asked for.
+    const at = behind ? p.tabs.length : p.tabs.indexOf(p.active) + 1;
     p.tabs = [...p.tabs.slice(0, at), tab, ...p.tabs.slice(at)];
     if (!behind) this.front(tab);
     return tab;

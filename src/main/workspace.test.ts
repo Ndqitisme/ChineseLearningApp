@@ -51,14 +51,14 @@ describe('a tab', () => {
 });
 
 describe('tabs', () => {
-  it('open beside the one in use, and the next one comes forward on close', () => {
+  it('open beside the one in use or behind the rest, and the next one comes forward on close', () => {
     const w = fresh('/topics', '/search');
     w.front(w.tabs[1]);
     w.open('/review', { behind: true });
-    expect(paths(w)).toEqual([['/', '/topics', '/review', '/search']]);
+    expect(paths(w)).toEqual([['/', '/topics', '/search', '/review']]);
     expect(w.tab.path).toBe('/topics');
     w.close(w.tab);
-    expect(w.tab.path).toBe('/review');
+    expect(w.tab.path).toBe('/search');
   });
   it('closing the last one leaves Home', () => {
     const w = new Workspace();
