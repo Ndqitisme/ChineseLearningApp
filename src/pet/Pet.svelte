@@ -169,24 +169,31 @@
   }
   /** Plays a move if she is at rest beside an open bubble. `onrelease` runs as she lets go of the bubble. */
   async function play(name: Move, { onrelease, patience }: { onrelease?: () => void; patience?: number } = {}): Promise<boolean> {
-    const box = bubbleEl?.querySelector<HTMLElement>('.bubble');
-    if (!rig || !drawing || !box || !bubble || sleeping || dragging || !visible) return false;
-    const el = bubbleEl!, slot = el.getBoundingClientRect(), b = box.getBoundingClientRect();
+    if (!rig || !drawing) return false;
+    let el: HTMLElement | undefined, origin = '';
     return rig.perform({
       name,
-      stage: { w: winCss.w, h: winCss.h },
-      panel: { x: b.x, y: b.y, w: b.width, h: b.height, r: (parseFloat(getComputedStyle(box).borderTopLeftRadius) || 0) * zoom },
+      place: () => {
+        const box = bubbleEl?.querySelector<HTMLElement>('.bubble');
+        if (!box || !bubble || sleeping || dragging || !visible) return null;
+        el = bubbleEl!;
+        const slot = el.getBoundingClientRect(), b = box.getBoundingClientRect();
+        origin = `${b.x + b.width / 2 - slot.x}px ${b.y + b.height / 2 - slot.y}px`;
+        return { stage: { w: winCss.w, h: winCss.h }, panel: { x: b.x, y: b.y, w: b.width, h: b.height, r: (parseFloat(getComputedStyle(box).borderTopLeftRadius) || 0) * zoom } };
+      },
       onpanel: (x, y, rot) => {
-        el.style.transformOrigin = `${b.x + b.width / 2 - slot.x}px ${b.y + b.height / 2 - slot.y}px`;
+        if (!el) return;
+        el.style.transformOrigin = origin;
         el.style.transform = x || y || rot ? `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) rotate(${rot.toFixed(3)}deg)` : '';
       },
       onrelease,
       patience,
-      ondone: (crossed) => {
+      ondone: (crossed, cut) => {
         if (!crossed) return;
         anchor = { h: anchor.h === 'left' ? 'right' : 'left' };
-        // in this task, so the sprite's slot and mirroring change in the same paint as the canvas
-        flushSync();
+        // in this task, so the sprite's slot and mirroring change in the same paint as the canvas; not allowed in the
+        // effects that cut a move short
+        if (!cut) flushSync();
         settle(0);
       },
     });

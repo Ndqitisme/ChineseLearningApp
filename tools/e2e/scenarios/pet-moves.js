@@ -1,6 +1,7 @@
 // Her moves with the word bubble: "Đu sang bên kia" in the right-click menu takes her along the bubble to its other
 // side while the window and the bubble stay put; saving a word gets the bubble a hug; a drag cuts a move short; dropped
-// on the other half of the screen she swings to the side nearer its edge; with reduced motion she changes sides without the swing.
+// on the other half of the screen she swings to the side nearer its edge; a fullscreen
+// app may hide her halfway; with reduced motion she changes sides without the swing.
 export const seed = {
   'settings.json': { settings: { settingsVersion: 5, onboarded: true, wordSec: 60, guessFirst: false, topics: ['greetings'], hsk: [] } },
 };
@@ -101,6 +102,21 @@ export default async function (t) {
     await playing(true);
     await playing(false);
     t.assert((await look()).side !== from, 'she did not cross');
+  });
+
+  await t.step('hidden by a fullscreen app halfway across, she comes back at rest on the side she had reached', async () => {
+    await sleep(2500);
+    const from = (await look()).side;
+    await swingFromMenu();
+    await sleep(2500);
+    await t.emitTo(pet, 'pet', 'system:busy', true);
+    await playing(false);
+    await sleep(300);
+    await t.emitTo(pet, 'pet', 'system:busy', false);
+    await t.waitFor(pet, '.bubble .hanzi', undefined, 10_000);
+    const b = await look();
+    t.assert(b.side !== from, 'she lost the side she had reached');
+    t.assert(near(b.side === 'left' ? b.sprite.x : b.stage.w - b.sprite.x - b.sprite.w, 0), `sprite at ${b.sprite.x}, side ${b.side}`);
   });
 
   await t.step('reduced motion: she changes sides without swinging', async () => {

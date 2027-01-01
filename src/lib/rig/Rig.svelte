@@ -52,27 +52,29 @@
   }
 
   // ---------------------------------------------------------------- moves with the word panel (acro.ts)
-  /** What the parent does with a move. Lengths are CSS px of the window, which is the stage. */
+  /** Where a move happens, CSS px: the window, which is the stage, and the panel's box from its top left. */
+  export interface Place { stage: { w: number; h: number }; panel: { x: number; y: number; w: number; h: number; r: number } }
+  /** What the parent does with a move. */
   export interface Move {
     name: AcroName;
-    stage: { w: number; h: number };
-    /** The panel's box from the window's top left. */
-    panel: { x: number; y: number; w: number; h: number; r: number };
+    /** Asked as the move starts; null calls it off. */
+    place: () => Place | null;
     /** The panel gives under her: px and degrees about its centre, every frame and zeros at the end. */
     onpanel: (x: number, y: number, rot: number) => void;
     /** Milliseconds to wait for the clip that is playing to end; 0 gives up at once. */
     patience?: number;
     /** Once, as she lets go of the panel. */
     onrelease?: () => void;
-    /** She stands at rest again; `crossed`: on the panel's other side. Runs before the next paint. */
-    ondone: (crossed: boolean) => void;
+    /** She stands at rest again; `crossed`: on the panel's other side; `cut`: the move was cut short, perhaps from an
+     * effect. Runs before the next paint. */
+    ondone: (crossed: boolean, cut: boolean) => void;
   }
-  let move: { end: (crossed: boolean) => void; side: () => number } | undefined;
+  let move: { end: (crossed: boolean, cut: boolean) => void; side: () => number } | undefined;
   /** Is a move playing (or about to)? */
   let arriving = false;
   export const moving = () => !!move || arriving;
   /** Cuts a move short: she is at rest on the side she had reached. */
-  export function cancelMove() { move?.end(move.side() < 0); }
+  export function cancelMove() { move?.end(move.side() < 0, true); }
 
   /** Starts a move if she is at rest. Resolves to whether it plays. */
   export async function perform(m: Move): Promise<boolean> {
@@ -82,26 +84,31 @@
     for (const until = performance.now() + (m.patience ?? 0); !free() && performance.now() < until;) await new Promise((r) => setTimeout(r, 50));
     const assets = await loadAcro().catch((e) => { console.error('assistant moves', e); return undefined; });
     arriving = false;
-    if (!assets || !free()) return false;
-    const p = player!, css = scale, flip = mirror ? -1 : 1;
-    const left = mirror ? m.stage.w - m.panel.x - m.panel.w : m.panel.x;
-    const box: StageBox = { w: m.stage.w / css, h: m.stage.h / css, panel: { x0: left / css, x1: (left + m.panel.w) / css, top: m.panel.y / css, bottom: (m.panel.y + m.panel.h) / css, r: m.panel.r / css } };
+    const at = assets && free() ? m.place() : null;
+    if (!assets || !at) return false;
+    const p = player!, css = scale, flip = mirror ? -1 : 1, { stage, panel } = at;
+    const left = mirror ? stage.w - panel.x - panel.w : panel.x;
+    const box: StageBox = { w: stage.w / css, h: stage.h / css, panel: { x0: left / css, x1: (left + panel.w) / css, top: panel.y / css, bottom: (panel.y + panel.h) / css, r: panel.r / css } };
     const acro = (m.name === 'swing' ? swing : hug)(box);
     loop!.stop();
     prepareAcro(p, assets);
     const cv = p.canvas;
     // at most 60 frames a second for the fast swing and 30 for the slow hug, whatever the display's rate
     const gap = m.name === 'swing' ? 15 : 31;
-    let raf = 0, t0 = -1, drawn = 0, last: AcroFrame | undefined, released = false;
-    const end = (crossed: boolean) => {
+    let raf = 0, t0 = -1, drawn = 0, last: AcroFrame | undefined, released = false, ended = false;
+    const end = (crossed: boolean, cut: boolean) => {
+      // the callbacks below may cut the move short themselves
+      if (ended) return;
+      ended = true;
       cancelAnimationFrame(raf);
-      move = undefined;
       p.setStage(FRAME.w, FRAME.h);
       cv.style.cssText = '';
       p.drawRest();
       if (!released) { released = true; m.onrelease?.(); }
       m.onpanel(0, 0, 0);
-      m.ondone(crossed);
+      m.ondone(crossed, cut);
+      // events raised until here waited, and play from the fresh scheduler
+      move = undefined;
       restart();
     };
     const draw = (ms: number) => {
@@ -113,14 +120,14 @@
     const tick = (now: number) => {
       if (t0 < 0) t0 = now;
       const ms = now - t0;
-      if (ms >= acro.ms) return end(acro.crosses);
+      if (ms >= acro.ms) return end(acro.crosses, false);
       if (ms - drawn >= gap) { drawn = ms; draw(ms); }
       raf = requestAnimationFrame(tick);
     };
     move = { end, side: () => last?.f ?? 1 };
     // The stage is the whole window; the frame's bottom corner on her side is the window's.
     p.setStage(box.w, box.h);
-    cv.style.cssText = `position:absolute;left:0;bottom:0;width:${m.stage.w}px;height:${m.stage.h}px`;
+    cv.style.cssText = `position:absolute;left:0;bottom:0;width:${stage.w}px;height:${stage.h}px`;
     draw(0);
     raf = requestAnimationFrame(tick);
     return true;
