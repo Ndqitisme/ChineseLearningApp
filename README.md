@@ -10,6 +10,8 @@ Cửa sổ chính có các bài luyện và lịch ôn tập.
 
 <p align="center"><img src="docs/assistant.png" alt="Trợ lý Tiểu Mai" width="640" /></p>
 
+<p align="center"><img src="docs/skins.png" alt="Ba skin: gấu trúc, tu tiên, sách vở" width="800" /></p>
+
 ## Tính năng
 
 - **Bảng gợi ý và trợ lý chạy nền:**
