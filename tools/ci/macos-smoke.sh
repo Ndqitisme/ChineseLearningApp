@@ -78,7 +78,8 @@ if args[1] == "diff" {
 }
 S
 swiftc -o "$out/probe" "$out/probe.swift"
-windows() { "$out/probe" windows "$(pid_of)"; }
+# macOS 15 and older also list the menu bar icon, at level 25.
+windows() { "$out/probe" windows "$(pid_of)" | grep -v '^layer=25 ' || true; }
 # The learning window is the only normal-level window wider than 800.
 has_main() { windows | grep -Eq '^layer=0 size=([89][0-9]{2}|[0-9]{4})'; }
 
