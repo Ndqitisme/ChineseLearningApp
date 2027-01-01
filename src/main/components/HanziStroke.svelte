@@ -114,7 +114,7 @@
 </script>
 
 <div
-  class="stroke glass-rim"
+  class="stroke"
   bind:this={el}
   style:width="{size}px"
   style:height="{size}px"
@@ -124,15 +124,7 @@
 ></div>
 
 <style>
-  .stroke {
-    background:
-      linear-gradient(var(--border), var(--border)) center / 100% 1px no-repeat,
-      linear-gradient(var(--border), var(--border)) center / 1px 100% no-repeat,
-      color-mix(in srgb, color-mix(in srgb, var(--primary) var(--glass-tint-mix), var(--surface)) 86%, transparent);
-    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-sat));
-    border-radius: var(--stroke-r, max(8px, calc(var(--radius) - 4px)));
-    /* Card glass in every theme (86 % of the tinted surface, blurred backdrop), with the cards' directional rim and
-       shadow: the white rim shows on the tint. */
-    box-shadow: var(--glass-rim), var(--shadow);
-  }
+  /* The squares of a Chinese exercise book: an edge and the two middle lines. */
+  .stroke { flex: none; border-radius: var(--r-control); box-shadow: inset 0 0 0 1px var(--border);
+    background: linear-gradient(var(--border), var(--border)) center / 100% 1px no-repeat, linear-gradient(var(--border), var(--border)) center / 1px 100% no-repeat, var(--surface); }
 </style>

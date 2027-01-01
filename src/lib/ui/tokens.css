@@ -1,0 +1,29 @@
+/* Shape, space, type and motion for both windows (docs/UI.md). Colours come from the theme (src/lib/theme). */
+:root {
+  /* Space: a 4 px grid. Multiples of 4 stay whole pixels at 125 % and 150 % display scaling. */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px;
+
+  /* Corners: a nested corner is its container's radius minus the gap between them, so both share one centre.
+     Panel or card 20, 8 in: control 12, 4 in: part of a control 8. */
+  --radius: 20px;
+  --r-control: calc(var(--radius) - 8px);
+  --r-part: calc(var(--radius) - 12px);
+
+  /* Every control in a row has this height; 28 is the part inside a control padded by 4. */
+  --control: 36px;
+  --part: 28px;
+
+  /* Motion: enter fast and settle, leave with a fade, move from point to point. */
+  --fade: 83ms;
+  --quick: 167ms;
+  --move: 250ms;
+  --ease-in: cubic-bezier(0, 0, 0, 1);
+  --ease-move: cubic-bezier(.55, .55, 0, 1);
+
+  --lift: 0 8px 24px rgb(0 0 0 / .16), 0 2px 4px rgb(0 0 0 / .08);
+}
+:root[data-theme='dark'] { --lift: 0 8px 24px rgb(0 0 0 / .48), 0 2px 4px rgb(0 0 0 / .32); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0s !important; animation-delay: 0s !important; transition-duration: 0s !important; }
+}

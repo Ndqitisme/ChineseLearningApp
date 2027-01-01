@@ -1,4 +1,4 @@
-// Written by tools/icons/slice.py from tools/icons/sheets.json.
+// Written by tools/icons/slice.py from tools/icons/sheets.json and tools/icons/drawn.json.
 export const ICON_NAMES = [
   "nav-home",
   "nav-topics",
@@ -75,5 +75,15 @@ export const ICON_NAMES = [
   "cross",
   "check-disc",
   "cross-disc",
+  "ui-plus",
+  "ui-close",
+  "ui-back",
+  "ui-next",
+  "ui-down",
+  "ui-split",
+  "ui-sidebar",
+  "ui-minimize",
+  "ui-maximize",
+  "pet-swing",
 ] as const;
 export type IconName = (typeof ICON_NAMES)[number];

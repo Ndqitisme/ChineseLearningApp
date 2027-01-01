@@ -10,11 +10,14 @@ Cửa sổ chính có các bài luyện và lịch ôn tập.
 
 <p align="center"><img src="docs/assistant.png" alt="Trợ lý Tiểu Mai" width="640" /></p>
 
+<p align="center"><img src="docs/skins.png" alt="Ba skin: gấu trúc, tu tiên, sách vở" width="800" /></p>
+
 ## Tính năng
 
 - **Bảng gợi ý và trợ lý chạy nền:**
   - Bảng gợi ý luôn hiện một từ ở cạnh màn hình.
-  - Skin cho bảng: trợ lý là nhân vật đứng cạnh bảng, hoặc viền hoa lá dưới khung chữ.
+  - Skin cho bảng: trợ lý đứng cạnh bảng, viền hoa lá, gấu trúc với cây trúc, tu tiên với kiếm bay, sách vở.
+  - Trợ lý ôm bảng khi bạn lưu từ, và đu sang bên kia bảng khi đổi từ hoặc khi bạn chọn trong menu chuột phải.
   - Bật, tắt bảng và Skin ngay ở thanh bên của app.
   - Kéo được tới bất kỳ đâu trên màn hình.
   - Ngủ trong giờ yên lặng.
@@ -28,7 +31,8 @@ Cửa sổ chính có các bài luyện và lịch ôn tập.
 - **Ôn tập** theo lịch FSRS, **sổ tay** từ đã lưu.
 - **Tra cứu** theo chữ Hán, pinyin (có hoặc không dấu), nghĩa tiếng Việt hoặc âm Hán Việt.
 - **Pinyin khi rê chuột** lên chữ Hán bất kỳ trong app.
-- **Giao diện:** 5 theme, mỗi theme có bản sáng và tối; chỉnh được màu và CSS.
+- **Nhiều việc cùng lúc:** mở nhiều trang trong các thẻ, đặt hai trang cạnh nhau để vừa luyện tập vừa tra từ.
+- **Giao diện:** 5 theme, hoặc dựng cả bảng màu từ một màu bạn chọn; mỗi theme có bản sáng và tối; chỉnh được từng màu và CSS.
 - **Giọng đọc (tuỳ chọn):** giọng zh-CN của hệ điều hành, API chuyển văn bản thành giọng nói (kiểu OpenAI, Azure Speech hoặc URL tuỳ chỉnh), hoặc gói giọng MP3 cục bộ.
 
 Số từ mỗi cấp HSK:

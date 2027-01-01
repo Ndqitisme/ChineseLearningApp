@@ -1,16 +1,16 @@
 <script lang="ts">
   import Icon from '../../lib/ui/Icon.svelte';
-  import { glass } from '../../lib/ui/glass/glass.ts';
   import { HUE_OF } from '../../lib/theme/themes.ts';
-  import BackButton from '../components/BackButton.svelte';
   import { untrack } from 'svelte';
   import { dataset, words } from '../../lib/data.ts';
   import { splitWritten, toSyllables } from '../../lib/pinyin.ts';
   import { plain, score, tiles, type Score } from '../../lib/sentence.ts';
   import Pinyin from '../../lib/ui/Pinyin.svelte';
+  import { revealRow } from '../../lib/ui/reveal.ts';
+  import { getPage } from '../workspace.svelte.ts';
   import { isOpen } from '../../lib/settings.svelte.ts';
   import { speak, speechAvailable } from '../../lib/speech/index.ts';
-  import { deckFrom, deckOrigin, shuffle } from '../deck.ts';
+  import { deckFrom, shuffle } from '../deck.ts';
 
   /** params: [mode, ...deck params]; mode "order" rebuilds example sentences, "qa" answers questions. */
   let { params }: { params: string[] } = $props();
@@ -19,6 +19,7 @@
   const deckParams = untrack(() => params.slice(1));
   const deck = untrack(() => deckFrom(deckParams));
   const ROUND = 8;
+  const page = getPage();
 
   interface Item {
     question?: string;  // qa: the Chinese question
@@ -91,7 +92,7 @@
     points = [];
   }
   function onKey(e: KeyboardEvent) {
-    if (!item) return;
+    if (!item || !page.keys || e.ctrlKey || e.metaKey || e.altKey) return;
     // Enter on a focused link or enabled button (Tiếp, Xoá hết, a tab) activates that control instead. Tiles are
     // the board itself: a clicked tile keeps focus, and Enter then still checks the answer.
     const control = e.target instanceof Element ? e.target.closest('a, button:not(.tile)') : null;
@@ -107,36 +108,34 @@
 <svelte:window onkeydown={onKey} />
 
 <div class="page">
-  <BackButton to={deckOrigin(deckParams)} useHistory />
   <h1><Icon name="build" hue={HUE_OF.build} /> Ghép câu</h1>
-  <div class="tabs">
-    <a class="chip glass glass-press" class:on={mode === 'order'} use:glass={{ when: !(mode === 'order') }} href="#/build/order{tail}">Sắp xếp thành câu</a>
-    <a class="chip glass glass-press" class:on={mode === 'qa'} use:glass={{ when: !(mode === 'qa') }} href="#/build/qa{tail}">Trả lời câu hỏi</a>
+  <p class="lead">{round.source}<br />Bấm các từ theo đúng thứ tự để ghép câu, bấm lại một từ đã chọn để bỏ ra.</p>
+
+  <div class="seg modes" role="group" aria-label="Kiểu bài">
+    <i class="thumb" style:--at={mode === 'order' ? 0 : 1} aria-hidden="true"></i>
+    <a class="chip" style:grid-column={1} class:on={mode === 'order'} aria-current={mode === 'order' ? 'page' : undefined} href="#/build/order{tail}">Sắp xếp thành câu</a>
+    <a class="chip" style:grid-column={2} class:on={mode === 'qa'} aria-current={mode === 'qa' ? 'page' : undefined} href="#/build/qa{tail}">Trả lời câu hỏi</a>
   </div>
-  <p class="lead">
-    {round.source}<br />
-    Bấm các từ theo đúng thứ tự để ghép câu; bấm lại một từ đã chọn để bỏ ra.<br />
-    Gợi ý phím: Enter để chấm, Backspace để bỏ từ cuối.
-  </p>
 
   {#if deck.gone}
     <p class="empty">{deck.gone.text} <a href={deck.gone.href}>{deck.gone.link}</a></p>
   {:else if item}
-    <div class="progress"><i style:width="{(index / round.items.length) * 100}%"></i></div>
-    <div class="card glass task">
-      <span class="muted count">Câu {index + 1}/{round.items.length}</span>
+    <div class="round"><span class="progress"><i style:--p={index / round.items.length}></i></span><span class="count num">Câu {index + 1}/{round.items.length}</span></div>
+    <div class="card task">
       {#if item.question}
-        <div class="question han">{item.question}</div>
-        <div class="muted">{item.prompt}</div>
+        <div>
+          <div class="question han">{item.question}</div>
+          <div class="muted">{item.prompt}</div>
+        </div>
         <div class="ask">Ghép câu trả lời:</div>
       {:else}
         <div class="ask">Ghép thành câu có nghĩa: <b>“{item.prompt}”</b></div>
       {/if}
 
-      <div class="answer" class:done={!!result}>
+      <div class="answer">
         {#each picked as id, i (id)}
           {@const tile = item.pool.find((p) => p.id === id)!}
-          <button class="tile glass glass-press han" use:glass class:ok={result?.inPlace[i]} class:off={result && !result.inPlace[i]} onclick={() => remove(id)} disabled={!!result}>{tile.text}{#if result}<span class="badge verdict-mark"><Icon name={result.inPlace[i] ? 'check-disc' : 'cross-disc'} size="17px" /></span>{/if}</button>
+          <button class="tile-btn tile han" class:ok={result?.inPlace[i]} class:off={result && !result.inPlace[i]} onclick={() => remove(id)} disabled={!!result}>{tile.text}{#if result}<span class="mark"><Icon name={result.inPlace[i] ? 'check-disc' : 'cross-disc'} size="16px" /></span>{/if}</button>
         {:else}
           <span class="muted placeholder">Chọn các từ bên dưới…</span>
         {/each}
@@ -145,37 +144,39 @@
       {#if !result}
         <div class="pool">
           {#each item.pool as tile (tile.id)}
-            <button class="tile glass glass-press han" use:glass class:used={picked.includes(tile.id)} disabled={picked.includes(tile.id)} onclick={() => add(tile.id)}>{tile.text}</button>
+            <button class="tile-btn tile han" class:used={picked.includes(tile.id)} disabled={picked.includes(tile.id)} onclick={() => add(tile.id)}>{tile.text}</button>
           {/each}
         </div>
         <div class="row actions">
-          <button use:glass class="btn glass glass-press" onclick={() => (picked = [])} disabled={!picked.length}>Xoá hết</button>
-          <button use:glass class="btn glass glass-press primary" onclick={check} disabled={!complete}>Kiểm tra</button>
+          <span class="muted small">Enter để chấm, Backspace để bỏ từ cuối</span>
+          <button class="btn" onclick={() => (picked = [])} disabled={!picked.length}>Xoá hết</button>
+          <button class="btn primary" onclick={check} disabled={!complete}>Kiểm tra</button>
         </div>
       {:else}
         <div class="result">
-          <div class="points" class:perfect={result.points === 100}><b>{result.points}</b>/100 · {verdict(result.points)}</div>
+          <div class="points" class:perfect={result.points === 100}><b>{result.points}</b>/100 <span>{verdict(result.points)}</span></div>
           <div class="reference" data-has-pinyin>
-            <span class="muted">Câu chuẩn:</span>
-            <span class="han ref-zh">{result.target === 0 ? item.sentence : item.accepted[result.target].join('')}</span>
-            {#if speechAvailable()}<button use:glass class="btn glass glass-press ghost sm" onclick={() => speak(item.sentence).catch(() => {})}><Icon name="speaker" /></button>{/if}
-            <div class="ref-py"><Pinyin text={item.py} syllables={toSyllables(splitWritten(item.py))} /></div>
-            <div class="ref-vi">{item.vi}</div>
+            <div class="lines">
+              <span class="muted small">Câu chuẩn</span>
+              <div class="han ref-zh">{result.target === 0 ? item.sentence : item.accepted[result.target].join('')}</div>
+              <div class="ref-py"><Pinyin text={item.py} syllables={toSyllables(splitWritten(item.py))} /></div>
+              <div class="ref-vi">{item.vi}</div>
+            </div>
+            {#if speechAvailable()}<button class="btn square" title="Nghe câu chuẩn" aria-label="Nghe câu chuẩn" onclick={() => speak(item.sentence).catch(() => {})}><Icon name="speaker" hue={HUE_OF.listen} /></button>{/if}
           </div>
-          {#if result.points < 100}<p class="muted small">Từ mang dấu <span class="legend-mark"><Icon name="cross-disc" size="15px" /></span> đứng lệch thứ tự so với câu chuẩn.<br />Một số câu còn có cách sắp xếp khác cũng đúng; câu chuẩn là cách nói thông dụng nhất.</p>{/if}
+          {#if result.points < 100}<p class="muted small">Từ mang dấu <span class="legend"><Icon name="cross-disc" size="16px" /></span> đứng lệch thứ tự so với câu chuẩn.<br />Một số câu còn có cách sắp xếp khác cũng đúng; câu chuẩn là cách nói thông dụng nhất.</p>{/if}
         </div>
       {/if}
     </div>
-    <!-- Right-aligned under the exercise, as on the quiz pages. -->
-    {#if result}<div class="row next"><button use:glass class="btn glass glass-press primary" onclick={next} {@attach (el) => el.scrollIntoView({ block: 'nearest' })}>Tiếp →</button></div>{/if}
+    {#if result}<div class="row next"><span class="muted small">Enter để sang câu tiếp</span><button class="btn primary" onclick={next} {@attach revealRow}>Tiếp <Icon name="ui-next" /></button></div>{/if}
   {:else if round.items.length}
-    <div class="card glass summary">
+    <div class="card done summary">
       <div class="big"><Icon name={average >= 90 ? 'result-great' : average >= 60 ? 'result-good' : 'result-try'} /></div>
       <h2>Điểm trung bình {average}/100</h2>
       <p class="muted">{points.filter((p) => p === 100).length}/{points.length} câu chính xác hoàn toàn.</p>
-      <div class="row center">
-        <button use:glass class="btn glass glass-press primary" onclick={again}>Làm lượt mới</button>
-        <a use:glass class="btn glass glass-press" href="#/practice">Về trang luyện tập</a>
+      <div class="row">
+        <button class="btn primary" onclick={again}>Làm lượt mới</button>
+        <a class="btn" href="#/practice">Về trang luyện tập</a>
       </div>
     </div>
   {:else}
@@ -184,72 +185,33 @@
 </div>
 
 <style>
-  .tabs { display: flex; gap: 8px; margin: 2px 0 6px; }
-  .tabs a { text-decoration: none; }
-  .progress { margin-bottom: 14px; }
-  .task { display: flex; flex-direction: column; gap: 10px; }
-  .count { font-size: 13px; }
-  .question { font-size: 30px; }
-  .ask { font-weight: 800; }
-  .answer {
-    /* One tile row (41px) plus the box padding, so the first tile does not grow the box. */
-    min-height: 70px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-    padding: 10px;
-    border: 1.5px dashed color-mix(in srgb, var(--border) 90%, var(--text-2));
-    /* Nested in the card's 20px padding: the card radius minus the padding. */
-    border-radius: max(4px, calc(var(--radius) - 20px));
-    background: color-mix(in srgb, var(--surface) 35%, transparent);
-  }
-  .answer.done { border-style: solid; }
-  .placeholder { font-size: 14px; }
-  .pool { display: flex; flex-wrap: wrap; gap: 8px; }
-  .tile {
-    font-size: 24px;
-    padding: 6px 14px;
-    border: 0;
-    border-radius: 12px;
-    color: var(--text);
-    cursor: pointer;
-    /* Thin refracting glass, as the plain pills under it. */
-    --glass-alpha: 30%;
-  }
-  .tile:hover:not(:disabled) { outline-color: var(--primary); }
-  /* Pressed, the resting fill comes back under the press wash (the hover tint is lighter than it in dark themes). */
-  .tile:hover:not(:disabled):not(:active) { --glass-tint: color-mix(in srgb, var(--primary) var(--pill-hover-tint), var(--surface)); }
-  /* Used: a thinner surface with no shadow and the glyph in the muted colour (3:1 as large text), not an opacity fade. */
-  .tile.used { cursor: default; color: var(--text-2); --glass-alpha: 12%; --glass-shadow: 0 0 transparent; }
-  /* Scored: the tiles stay glass. The verdict is a tint plus a 2px ring over the edge, with the rim just inside it. */
-  .tile.ok, .tile.off { --glass-alpha: 78%; --glass-rim-w: 3px; --glass-shadow: 0 1px 2px rgb(var(--glass-black) / .1), 0 2px 6px rgb(var(--glass-black) / .06); box-shadow: inset 0 0 0 2px var(--c), var(--glass-rim), var(--glass-shadow); color: var(--c); --glass-tint: color-mix(in srgb, var(--c) 18%, var(--surface)); }
-  /* --good is a light green: a 12 % tint and a glyph pulled toward the text colour keep 4.5:1. */
-  .tile { --arc-inset: 2px; --arc-r: 12px; }
-  .tile.ok { --c: var(--good); --glass-tint: color-mix(in srgb, var(--good) 12%, var(--surface)); color: color-mix(in srgb, var(--good) 70%, var(--text)); }
-  .tile.off { --c: var(--tone2); }
-  /* The ring colour alone clashes with the tone colours of the reference pinyin: a disc with a check or a cross on the
-     ring, as on the tone buttons (Tones.svelte), in the ring's colour. */
-  .badge { position: absolute; top: -6px; right: 1px; width: 14px; height: 14px; box-shadow: 0 0 0 2px var(--surface); color: var(--c); }
-  .badge :global(.icon) { margin: -1.5px; }
-  .legend-mark { display: inline-grid; vertical-align: -2px; color: var(--tone2); }
-  .tile:disabled { cursor: default; }
-  .actions { gap: 8px; }
-  /* Scrolled into view with room for the card's padding and its shadow under it. */
-  .actions .btn, .next .btn { scroll-margin-bottom: 24px; }
-  .next { justify-content: flex-end; margin-top: 14px; }
-  .result { display: flex; flex-direction: column; gap: 8px; }
-  .points { font-size: 20px; }
-  .points b { font-size: 28px; color: var(--tone2); }
+  .modes { margin-bottom: var(--s4); }
+  .task { display: flex; flex-direction: column; gap: var(--s4); }
+  .question { font-size: 24px; line-height: 36px; }
+  .ask { font-weight: 600; }
+  /* One row of tiles and its padding, so the first tile does not grow the box. */
+  .answer { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); min-height: 60px; padding: var(--s2); border-radius: var(--radius); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); }
+  .placeholder { padding-left: var(--s2); }
+  .pool { display: flex; flex-wrap: wrap; gap: var(--s2); }
+  .tile { position: relative; height: 44px; padding: 0 var(--s3); border-radius: var(--r-control); font-size: 24px; line-height: 32px; }
+  /* Used: the place stays, the tile is gone from it. */
+  .tile.used { color: color-mix(in srgb, var(--text-2) 75%, var(--surface)); background: transparent; }
+  .tile.ok, .tile.off { color: color-mix(in srgb, var(--c) 70%, var(--text)); background: color-mix(in srgb, var(--c) 8%, var(--surface)); box-shadow: inset 0 0 0 2px var(--c); }
+  .ok { --c: var(--good); }
+  .off { --c: var(--tone2); }
+  /* A mark on the corner too: the ring's colour alone is close to the tone colours of the pinyin below. */
+  .mark { position: absolute; top: -4px; right: -4px; display: grid; width: 16px; height: 16px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 2px var(--surface); color: var(--c); }
+  .legend { display: inline-grid; vertical-align: -4px; color: var(--tone2); }
+  .actions .small { flex: 1; }
+  .result { display: flex; flex-direction: column; gap: var(--s3); }
+  .points { color: var(--text-2); }
+  .points b { font-size: 28px; line-height: 36px; font-weight: 800; color: var(--tone2); }
+  .points span { margin-left: var(--s2); color: var(--text); font-weight: 700; }
   .points.perfect b { color: var(--good); }
-  .reference { line-height: 1.5; }
-  .ref-zh { font-size: 24px; margin-left: 6px; }
-  .ref-py { font-family: var(--font-pinyin); color: var(--text-2); }
-  .ref-vi { font-weight: 800; }
-  .small { font-size: 12.5px; margin: 0; }
-  .sm { padding: 2px 8px; }
-  .summary { text-align: center; padding: 30px; }
-  .summary .big { font-size: 48px; }
-  .summary a { text-decoration: none; }
-  .center { justify-content: center; }
+  .reference { display: flex; align-items: flex-start; gap: var(--s3); }
+  .lines { flex: 1; min-width: 0; }
+  .ref-zh { font-size: 24px; line-height: 36px; }
+  .ref-py { font-size: 16px; line-height: 24px; color: var(--text-2); }
+  .ref-vi { margin-top: var(--s1); font-weight: 700; }
+  @container page (width < 600px) { .actions .small { display: none; } .actions .btn { flex: 1; } }
 </style>

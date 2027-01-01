@@ -1,16 +1,14 @@
 <script lang="ts">
   import Icon from '../../lib/ui/Icon.svelte';
   import { revealRow } from '../../lib/ui/reveal.ts';
-  import { glass } from '../../lib/ui/glass/glass.ts';
   import { HUE_OF } from '../../lib/theme/themes.ts';
-  import BackButton from '../components/BackButton.svelte';
   import { PitchDetector } from 'pitchy';
   import { parseMarked, type Tone } from '../../lib/pinyin.ts';
   import { speak, speechAvailable } from '../../lib/speech/index.ts';
   import { acceptedTones, scoreTones, template, TONE_NAME, type ToneResult } from '../../lib/tones.ts';
   import type { Word } from '../../lib/types.ts';
   import Pinyin from '../../lib/ui/Pinyin.svelte';
-  import { deckFrom, deckOrigin, shuffle } from '../deck.ts';
+  import { deckFrom, shuffle } from '../deck.ts';
 
   import { untrack } from 'svelte';
   let { params }: { params: string[] } = $props();
@@ -98,7 +96,7 @@
   /** The plot is drawn at its frame's own pixel width, 10px in from the sides. The pitch range stops 20px short of the
    *  top and bottom, so a level tone is not read as the frame's edge. */
   let plotW = $state(600);
-  const PLOT_H = 170, INSET = 10, HEADROOM = 20, GAP = 6;
+  const PLOT_H = 168, INSET = 10, HEADROOM = 20, GAP = 6;
   const plotX = (f: number) => INSET + f * (plotW - 2 * INSET);
   const plotY = (v: number) => HEADROOM + (1 - v) * (PLOT_H - 2 * HEADROOM);
   const points = (values: number[], x0: number, x1: number) => values.map((v, i) => [x0 + (i / (values.length - 1)) * (x1 - x0), plotY(v)]);
@@ -116,35 +114,33 @@
 </script>
 
 <div class="page">
-  <BackButton to={deckOrigin(params)} useHistory />
   <h1><Icon name="tones" hue={HUE_OF.tones} /> Thanh điệu</h1>
   <p class="lead">{deck.title}<br />Chọn thanh cho từng âm tiết, sau đó đọc to để so đường cao&nbsp;độ.</p>
 
   {#if deck.gone}
     <p class="empty">{deck.gone.text} <a href={deck.gone.href}>{deck.gone.link}</a></p>
   {:else if word}
-    <div class="card glass drill">
-      <span class="muted">Từ {index + 1}/{queue.length} · đúng {score}</span>
+    <div class="card drill">
+      <div class="bar"><span class="muted num">Từ {index + 1}/{queue.length}, đúng {score}</span>{#if speechAvailable()}<button class="btn" onclick={() => speak(word.hanzi).catch(() => {})}><Icon name="speaker" /> Nghe mẫu</button>{/if}</div>
       <div class="hz han" data-hover-pinyin="off">{word.hanzi}</div>
       <div class="vi">{word.vi}</div>
-      {#if speechAvailable()}<button use:glass class="btn glass glass-press" onclick={() => speak(word.hanzi).catch(() => {})}><Icon name="speaker" /> Nghe mẫu</button>{/if}
 
       <div class="sylls" data-hover-pinyin="off">
         {#each bases as base, i (i)}
           <div class="syl">
             <b class="base">{checked ? word.syllables[i].py : base}</b>
-            <div class="tones">
+            <div class="tones" role="group" aria-label="Thanh của âm {i + 1}">
               {#each [1, 2, 3, 4, 5] as t (t)}
                 <button
-                  class="tone glass glass-press t{t}"
-                  use:glass={{ hover: true }}
+                  class="tone t{t}"
                   class:on={picks[i] === t}
                   class:right={checked && (tones[i] === t || (picks[i] === t && accepted[i].includes(t)))}
                   class:wrong={checked && picks[i] === t && !accepted[i].includes(t)}
+                  aria-pressed={picks[i] === t}
                   disabled={checked}
                   title={TONE_NAME[t as Tone]}
                   onclick={() => (picks[i] = t as Tone)}
-                >{['ā', 'á', 'ǎ', 'à', 'a'][t - 1]}{#if checked && (tones[i] === t || (picks[i] === t && accepted[i].includes(t)))}<span class="badge verdict-mark right"><Icon name="check-disc" size="17px" /></span>{:else if checked && picks[i] === t}<span class="badge verdict-mark wrong"><Icon name="cross-disc" size="17px" /></span>{/if}</button>
+                >{['ā', 'á', 'ǎ', 'à', 'a'][t - 1]}{#if checked && (tones[i] === t || (picks[i] === t && accepted[i].includes(t)))}<span class="mark right"><Icon name="check-disc" size="16px" /></span>{:else if checked && picks[i] === t}<span class="mark wrong"><Icon name="cross-disc" size="16px" /></span>{/if}</button>
               {/each}
             </div>
           </div>
@@ -153,25 +149,24 @@
 
       <div class="verdict">
         {#if !checked}
-          <button use:glass class="btn glass glass-press primary" disabled={picks.some((p) => p === null)} onclick={check}>Kiểm tra</button>
+          <button class="btn primary" disabled={picks.some((p) => p === null)} onclick={check}>Kiểm tra</button>
         {:else}
           <div class="answer" data-has-pinyin>
-            <span class="verdict-label">{#if allRight}<span class="good"><Icon name="done" /></span>{:else}<span class="bad"><Icon name="cross" /></span>{/if}{allRight ? 'Đúng' : 'Chưa đúng'}</span>
+            <span class="verdict-label"><span class={allRight ? 'good' : 'bad'}><Icon name={allRight ? 'done' : 'cross'} /></span>{allRight ? 'Đúng' : 'Chưa đúng'}</span>
             {#if !allRight}<span class="label muted">Đáp án</span>{/if}
             <Pinyin text={word.pinyin} syllables={word.syllables} />
           </div>
         {/if}
       </div>
     </div>
-    <!-- Right-aligned under the exercise, as on the other practice pages. -->
-    <!-- The row is there before the check too, so nothing below moves when the pill appears. -->
-    <div class="row next" bind:this={nextRow}>{#if checked}<button use:glass class="btn glass glass-press primary" disabled={recording} onclick={next} {@attach revealRow}>Tiếp →</button>{/if}</div>
+    <!-- The row is there before the check too, so nothing below moves when the button appears. -->
+    <div class="row next" bind:this={nextRow}>{#if checked}<button class="btn primary" disabled={recording} onclick={next} {@attach revealRow}>Tiếp <Icon name="ui-next" /></button>{/if}</div>
 
-    <h2 class="section-title">Đọc to và so cao độ <span class="muted">(tham khảo)</span></h2>
-    <div class="card glass speak">
+    <h2 class="section-title">Đọc to và so cao độ</h2>
+    <div class="card speak">
       <div class="row">
-        <button use:glass class="btn glass glass-press primary" disabled={recording} onclick={() => record()}><Icon name="mic" /> {recording ? 'Đang nghe…' : 'Ghi âm 2 giây'}</button>
-        {#if result}<b class="big-score">{result.score}/100</b>{/if}
+        <button class="btn" disabled={recording} onclick={() => record()}><Icon name="mic" hue={recording ? undefined : 'red'} /> {recording ? 'Đang nghe…' : 'Ghi âm 2 giây'}</button>
+        {#if result}<b class="big-score num">{result.score}/100</b>{/if}
       </div>
       {#if micError.length}<p class="bad">{micError[0]}<br />{micError[1]}</p>{/if}
       <div class="plot" bind:clientWidth={plotW}>
@@ -188,76 +183,51 @@
       <p class="muted small">Nét liền là giọng của bạn.<br />Nét đứt là đường thanh chuẩn, hiện sau khi kiểm tra.<br />Điểm chỉ mang tính tham khảo: thời gian được chia đều cho các âm tiết và app không nhận dạng chữ.</p>
     </div>
   {:else if queue.length}
-    <div class="card glass done"><div class="big"><Icon name="result-tones" /></div><h2>Đúng {score}/{queue.length} từ</h2><a use:glass class="btn glass glass-press primary" href="#/practice">Về trang luyện tập</a></div>
+    <div class="card done"><div class="big"><Icon name="result-tones" /></div><h2>Đúng {score}/{queue.length} từ</h2><div class="row"><a class="btn primary" href="#/practice">Về trang luyện tập</a></div></div>
   {:else}
     <p class="empty">Chưa có từ để luyện.</p>
   {/if}
 </div>
 
 <style>
-  .drill { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
-  .hz { font-size: 64px; line-height: 1.1; }
-  .vi { font-weight: 900; font-size: 19px; }
-  .sylls { display: flex; gap: 22px; flex-wrap: wrap; justify-content: center; margin: 8px 0; }
-  .syl { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-  .base { font-family: var(--font-pinyin); font-size: 26px; }
-  .tones { display: flex; gap: 5px; }
-  /* The tone mark on a vowel, in the pinyin face (Nunito lacks ǎ): a 20px glyph centred in the button. */
-  .tone { width: 40px; height: 40px; border-radius: 12px; border: 0; padding: 0; font-family: var(--font-pinyin); font-size: 21px; line-height: 1; font-weight: 700; --glass-alpha: 30%; }
-  /* The check pill and the verdict line share one slot, so the card keeps its height. */
-  .verdict { min-height: 38px; display: flex; align-items: center; justify-content: center; }
-  /* Picked, right, wrong: a 2px ring over the edge with the glass rim just inside it, the contact shadow kept. */
-  .tone { --arc-inset: 2px; --arc-r: 12px; }
-  /* Inside the button: the buttons sit 3–5px apart, so a ring 2px out ran into the next one. */
-  .tone:focus-visible { outline-offset: -3px; }
-  .tone.right, .tone.wrong { --glass-rim-w: 3px; box-shadow: inset 0 0 0 2px var(--c), var(--glass-rim), var(--glass-shadow, var(--shadow)); }
-  /* Picked: a primary tint and a bar under the button, no ring, so a picked button is never taken for keyboard focus. */
-  .tone:hover:not(:disabled):not(.on):not(:active) { --glass-tint: color-mix(in srgb, var(--primary) var(--pill-hover-tint), var(--surface)); }
-  /* Opaque, the 22 % tint took the tone colours to 4.38-4.44:1 (contrast.mjs, light themes); 12 % keeps them at 4.5:1. */
-  @media (prefers-reduced-transparency: reduce) {
-    :global(:root[data-theme='light']) .tone:hover:not(:disabled):not(.on):not(:active) { --glass-tint: color-mix(in srgb, var(--primary) 12%, var(--surface)); }
-  }
-  .tone.on { --glass-tint: color-mix(in srgb, var(--primary) 20%, var(--surface)); --glass-alpha: 92%; }
-  .tone.on::after { content: ''; position: absolute; left: 8px; right: 8px; bottom: -7px; height: 3px; border-radius: 2px; background: var(--primary-ink); pointer-events: none; }
-  /* 12 % of the state colour: at 18–22 % the tone colours on it fell under 4.5:1 (tone 1 on the wrong tint in Trà sữa). */
-  .tone.right { --c: var(--good); --glass-tint: color-mix(in srgb, var(--good) 12%, var(--surface)); --glass-alpha: 88%; }
-  .tone.wrong { --c: var(--bad); --glass-tint: color-mix(in srgb, var(--bad) 12%, var(--surface)); --glass-alpha: 88%; }
-  /* Up to three syllables on one row in the narrow window, so "Kiểm tra" stays in view. */
-  @media (max-width: 960px) {
-    .sylls { gap: 12px; }
-    .tones { gap: 3px; }
-    .tone { width: 32px; height: 32px; font-size: 18px; border-radius: 10px; }
-  }
-  /* Checked: the unchosen buttons lose their glass (no face, rim or shadow), so they read as locked; the tone colours stay. */
-  .tone:disabled:not(.right):not(.wrong) { --glass-alpha: 0%; --glass-rim-hi: 0; --glass-rim-mid: 0; --glass-rim-dark: 0%; --glass-rim-side: 0%; --glass-shadow: 0 0 transparent; backdrop-filter: none; }
-  .tone:disabled.t1 { color: var(--tone1); } .tone:disabled.t2 { color: var(--tone2); } .tone:disabled.t3 { color: var(--tone3); }
-  .tone:disabled.t4 { color: var(--tone4); } .tone:disabled.t5 { color: var(--tone5); }
-  .t1 { color: var(--tone1); } .t2 { color: var(--tone2); } .t3 { color: var(--tone3); } .t4 { color: var(--tone4); } .t5 { color: var(--tone5); }
-  .answer { font-size: 20px; font-weight: 800; display: flex; gap: 10px; align-items: baseline; }
-  .answer .label { font-size: 14px; font-weight: 600; }
-  /* The verdict is a mark and a label in the text colour: the tone colours on the pinyin beside it share its hues. */
-  .verdict-label { display: inline-flex; align-items: center; gap: 6px; color: var(--text); }
-  /* A right or wrong ring also carries a check or a cross, so it does not rest on colour alone (a green ring round the
-     green tone 3, a red one round the red tone 1). The 14px disc is centred on the ring where its corner arc meets the
-     top edge (8px in from the right, 1px down), and a 2px surface-coloured ring keeps it off the state ring (on a ring of
-     the tinted face the red disc fell to 2.9:1). Disc and gap end 1px past the side: at 860 the buttons sit 3px apart,
-     and a disc centred 4px in from both edges met the next button's ring. */
-  .badge { position: absolute; top: -6px; right: 1px; width: 14px; height: 14px; box-shadow: 0 0 0 2px var(--surface); }
-  .badge :global(.icon) { margin: -1.5px; }
-  .speak { display: flex; flex-direction: column; gap: 10px; }
-  .big-score { font-size: 24px; color: var(--primary-ink); }
-  /* An inset well with one text-coloured edge on all four sides, so it keeps its rounded outline in light and dark;
-     the clip keeps the separators inside the corners. */
+  .drill { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  /* Out of the flow, so the word is centred on the card whether or not there is a voice. */
+  .bar { position: absolute; inset: var(--s5) var(--s5) auto; display: flex; justify-content: space-between; align-items: flex-start; }
+  .hz { font-size: 56px; line-height: 72px; }
+  .vi { font-size: 18px; line-height: 24px; font-weight: 700; }
+  .sylls { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s4) var(--s6); margin: var(--s4) 0; }
+  .syl { display: flex; flex-direction: column; align-items: center; gap: var(--s1); }
+  .base { font-family: var(--font-pinyin); font-size: 24px; line-height: 32px; }
+  .tones { display: flex; gap: var(--s1); }
+  /* The tone mark on a vowel, in the pinyin face (Nunito lacks ǎ). */
+  .tone { position: relative; width: var(--control); height: var(--control); padding: 0; border: 0; border-radius: var(--r-control); background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); font-family: var(--font-pinyin); font-size: 20px; line-height: 1; font-weight: 700; transition: background var(--fade) linear, box-shadow var(--fade) linear, transform var(--quick) var(--ease-in); }
+  .tone:hover:not(:disabled) { background: color-mix(in srgb, var(--primary) 8%, var(--surface)); }
+  .tone:active:not(:disabled) { transform: scale(.92); }
+  /* Chosen: a ring and a tint. The tint stays light, because the tone colours on it keep 4.5:1. */
+  .tone.on { box-shadow: inset 0 0 0 2px var(--primary-fill); background: color-mix(in srgb, var(--primary) 8%, var(--surface)); }
+  .tone:disabled { cursor: default; }
+  .tone:disabled:not(.right, .wrong) { background: transparent; box-shadow: none; }
+  .tone.right, .tone.wrong { box-shadow: inset 0 0 0 2px var(--c); background: color-mix(in srgb, var(--c) 8%, var(--surface)); }
+  .tone.right { --c: var(--good); }
+  .tone.wrong { --c: var(--bad); }
+  .t1, .t1:disabled { color: var(--tone1); } .t2, .t2:disabled { color: var(--tone2); } .t3, .t3:disabled { color: var(--tone3); }
+  .t4, .t4:disabled { color: var(--tone4); } .t5, .t5:disabled { color: var(--tone5); }
+  /* A mark on the corner as well, so the verdict does not rest on the ring's colour next to the tone colours. */
+  .mark { position: absolute; top: -4px; right: -4px; display: grid; width: 16px; height: 16px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 2px var(--surface); color: var(--c); }
+  @container page (width < 720px) { .sylls { gap: var(--s4) var(--s3); } .tone { width: 32px; height: 32px; font-size: 18px; } }
+  /* The button and the verdict share one place, so the card keeps its height. */
+  .verdict { min-height: var(--control); display: flex; align-items: center; justify-content: center; }
+  .answer { display: flex; align-items: center; gap: var(--s3); font-size: 18px; line-height: 24px; font-weight: 700; }
+  .answer .label { font-size: 14px; line-height: 20px; font-weight: 600; }
+  .verdict-label { display: inline-flex; align-items: center; gap: var(--s2); }
+  .verdict-label > span { display: grid; }
+  .next + .section-title { margin-top: var(--s4); }
+  .speak { display: flex; flex-direction: column; gap: var(--s3); }
+  .speak .row { gap: var(--s4); }
+  .big-score { font-size: 20px; line-height: 28px; color: var(--primary-ink); }
+  .plot { width: 100%; height: 168px; border-radius: var(--r-control); overflow: hidden; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); }
   .plot svg { display: block; width: 100%; height: 100%; }
-  .plot { width: 100%; height: 170px; background: color-mix(in srgb, var(--primary) 6%, transparent);
-    --plot-r: max(4px, calc(var(--radius) - 20px)); border-radius: var(--plot-r); clip-path: inset(0 round var(--plot-r));
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 22%, transparent), inset 0 2px 4px rgb(var(--glass-black) / .1); }
-  .sep { stroke: var(--border); stroke-width: 1.5; }
+  .sep { stroke: var(--border); stroke-width: 1; }
   .tpl { fill: none; stroke: var(--text-2); stroke-width: 3; stroke-dasharray: 8 6; }
-  .me { fill: none; stroke: var(--primary); stroke-width: 3.5; stroke-linejoin: round; }
-  .small { font-size: 12.5px; margin: 0; }
-  .next { justify-content: flex-end; margin-top: 14px; min-height: 38px; }
-  .done { text-align: center; padding: 30px; }
-  .done .big { font-size: 48px; }
-  .done a { text-decoration: none; }
+  .me { fill: none; stroke: var(--primary-fill); stroke-width: 4; stroke-linejoin: round; }
 </style>

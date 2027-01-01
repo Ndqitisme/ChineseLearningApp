@@ -1,0 +1,23 @@
+{
+ "about": "Straightened arm strips for the acrobatics (tools/skins/ai2d/rig/acro/strips.py).",
+ "licence": "CC0 1.0",
+ "size": [
+  180,
+  260
+ ],
+ "pxPerUnit": 2,
+ "half": 15,
+ "head": 12,
+ "joints": [
+  0.0,
+  47.0,
+  89.0,
+  110.0
+ ],
+ "length": 130.0,
+ "strips": {
+  "open": 0,
+  "grip": 60,
+  "flat": 120
+ }
+}

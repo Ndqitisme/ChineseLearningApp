@@ -1,6 +1,5 @@
 <script lang="ts">
   import Icon from '../../lib/ui/Icon.svelte';
-  import { glass } from '../../lib/ui/glass/glass.ts';
   import type { IconName } from '../../lib/ui/icon-names.ts';
   import { speechAvailable } from '../../lib/speech/index.ts';
   import { HUE_OF, hueVar, type Hue } from '../../lib/theme/themes.ts';
@@ -19,29 +18,26 @@
 </script>
 
 <div class="page">
-  <h1>Luyện tập</h1>
+  <h1><Icon name="nav-practice" hue={HUE_OF.practice} /> Luyện tập</h1>
   <p class="lead">Luyện nghĩa, mặt chữ, nghe, cách viết, thanh điệu và ghép câu.</p>
-  <div class="grid">
+  <div class="modes">
     {#each modes as m (m.href)}
-      <a class="card glass glass-lift mode" class:off={m.off} use:glass={{ hover: true, when: !m.off }} href={m.off ? '#/settings/voice' : m.href} style:--h={hueVar(m.hue)}>
-        <span class="disc"><Icon name={m.icon} /></span><b>{m.title}</b><span class="muted">{m.desc}</span>
+      <a class="card tap mode" class:off={m.off} href={m.off ? '#/settings/voice' : m.href} style:--h={m.off ? 'var(--text-2)' : hueVar(m.hue)}>
+        <span class="disc"><Icon name={m.icon} /></span>
+        <span class="text"><b class="title">{m.title}</b><span class="muted">{m.desc}</span></span>
       </a>
     {/each}
   </div>
 </div>
 
 <style>
-  .mode { display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--text); min-height: 140px; transition: transform .12s; }
-  .mode:hover { transform: translateY(-2px); }
-  .mode:active { transform: translateY(0); }
-  /* Off: a thinner surface and a muted title; the helper text keeps its full colour. */
-  .mode.off { --glass-alpha: 50%; --glass-rim-hi: .5; --glass-rim-mid: .15; }
-  .mode.off b { color: var(--text-2); }
-  /* html:root[data-theme] raises it above the shared hover and press rules and their dark variants, and above the hover
-     tint, which would lighten the off card's face in dark themes. */
-  :global(html:root[data-theme]) .mode.off:hover, :global(html:root[data-theme]) .mode.off:active { transform: none; --glass-alpha: 50%; --glass-rim-hi: .5; --glass-rim-mid: .15; --glass-rim-top: var(--glass-rim-w, 1px); --glass-shadow: initial;
-    --glass-tint: color-mix(in srgb, var(--primary) var(--glass-tint-mix), var(--surface)); }
-  @media (prefers-reduced-motion: reduce) { .mode, .mode:hover { transition: none; transform: none; } }
-  .mode.off .disc { --h: var(--text-2); }
-  .disc { font-size: 28px; margin-bottom: 2px; }
+  /* Seven modes: six fill the columns and the last takes a whole row, so no card is left alone. */
+  .modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s3); }
+  @container page (width < 800px) { .modes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @container page (width < 480px) { .modes { grid-template-columns: minmax(0, 1fr); } }
+  .mode { display: flex; gap: var(--s3); }
+  .mode:last-child { grid-column: 1 / -1; }
+  .text { display: flex; flex-direction: column; min-width: 0; text-wrap: pretty; }
+  .mode.off { background: transparent; }
+  .mode.off .title { color: var(--text-2); }
 </style>

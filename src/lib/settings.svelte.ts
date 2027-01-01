@@ -2,6 +2,7 @@
 // Store change events reach both windows, so a change in one shows in the other.
 import { load, type Store } from './durable-store.ts';
 import { dataset, levelIds, levelOf, loadLevels, wordByHanzi, wordById } from './data.ts';
+import { isHex } from './theme/palette.ts';
 import type { ThemeId } from './theme/themes.ts';
 import { PET_SKINS, type PetSkin } from '../pet/skins.ts';
 import { clampZoom } from '../pet/geometry.ts';
@@ -25,6 +26,8 @@ export interface SpeechSettings {
 
 export interface Settings {
   theme: ThemeId;
+  /** The colour the 'custom' theme grows from, #rrggbb. */
+  customSeed: string;
   mode: Mode;
   tokenOverrides: TokenOverrides;
   customCss: string;
@@ -64,6 +67,7 @@ export interface Settings {
 
 export const DEFAULT_SETTINGS: Settings = {
   theme: 'ocean',
+  customSeed: '#7c55d6',
   mode: 'system',
   tokenOverrides: { light: {}, dark: {} },
   customCss: '',
@@ -114,7 +118,8 @@ export function normalize(s: Settings): Settings {
   const petSkin = PET_SKINS.some((k) => k.id === saved) ? saved : DEFAULT_SETTINGS.petSkin;
   const bubbleScale = clampZoom(s.bubbleScale);
   const revealSec = Number.isFinite(s.revealSec) ? Math.min(REVEAL_SEC.max, Math.max(REVEAL_SEC.min, s.revealSec)) : DEFAULT_SETTINGS.revealSec;
-  return { ...s, hskOpen, hskEdition, petSkin, bubbleScale, revealSec, hsk: s.hsk.filter((l) => l >= 1 && l <= hskOpen) };
+  const customSeed = isHex(s.customSeed) ? s.customSeed.toLowerCase() : DEFAULT_SETTINGS.customSeed;
+  return { ...s, customSeed, hskOpen, hskEdition, petSkin, bubbleScale, revealSec, hsk: s.hsk.filter((l) => l >= 1 && l <= hskOpen) };
 }
 
 const isRecord = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);

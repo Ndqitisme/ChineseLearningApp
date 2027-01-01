@@ -1,6 +1,12 @@
 import type { Component } from 'svelte';
 import MeadowFrame from './frames/MeadowFrame.svelte';
 import { MEADOW, type FrameProps, type Pad } from './frames/meadow.ts';
+import BooksFrame from './frames/BooksFrame.svelte';
+import PandaFrame from './frames/PandaFrame.svelte';
+import SwordsFrame from './frames/SwordsFrame.svelte';
+import { BOOKS } from './frames/books.ts';
+import { PANDA } from './frames/panda.ts';
+import { SWORDS } from './frames/swords.ts';
 import { SHADOW_PAD } from './geometry.ts';
 
 /** Looks for the hint panel. `frame` draws a border around the word bubble; a skin without one shows the character.
@@ -8,6 +14,9 @@ import { SHADOW_PAD } from './geometry.ts';
 export const PET_SKINS = [
   { id: 'assistant', label: 'Trợ lý' },
   { id: 'leaf', label: 'Viền hoa lá', frame: MeadowFrame, pad: MEADOW.pad },
+  { id: 'panda', label: 'Gấu trúc', frame: PandaFrame, pad: PANDA.pad },
+  { id: 'swords', label: 'Tu tiên', frame: SwordsFrame, pad: SWORDS.pad },
+  { id: 'books', label: 'Sách vở', frame: BooksFrame, pad: BOOKS.pad },
 ] as const satisfies readonly { id: string; label: string; frame?: Component<FrameProps>; pad?: Pad }[];
 
 export type PetSkin = (typeof PET_SKINS)[number]['id'];

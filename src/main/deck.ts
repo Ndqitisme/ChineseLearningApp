@@ -52,15 +52,6 @@ export function deckFrom(params: string[]): Deck {
   return { title: 'Từ đang học', words: byIds(studyPool(settings.topics, settings.hsk, settings.hskEdition).slice(0, 40)) };
 }
 
-/** The page a practice on these deck params belongs to: where Back goes when this window has no history. */
-export function deckOrigin(params: string[]): string {
-  const [kind, arg] = params;
-  if (kind === 'topic') return `/topic/${arg}`;
-  if (kind === 'hsk') return `/hsk/${arg}`;
-  if (kind === 'starred') return '/notebook';
-  return '/practice';
-}
-
 export function shuffle<T>(items: T[]): T[] {
   const a = [...items];
   for (let i = a.length - 1; i > 0; i--) {

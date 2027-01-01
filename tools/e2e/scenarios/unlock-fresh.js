@@ -14,7 +14,7 @@ export default async function (t) {
   const locked = () => main.$$eval('.topic.locked b', (els) => els.map((e) => e.textContent.trim()));
   const hints = () => main.$$eval('.topic.locked .small', (els) => els.map((e) => e.textContent.trim()));
   const count = (l) => t.text(main, `a[href="#/hsk/${l}"] .count`);
-  const lessonsLine = (l) => main.$eval(`a[href="#/hsk/${l}"]`, (a) => a.querySelectorAll('.small')[0].textContent.trim()).catch(() => null);
+  const lessonsLine = (l) => main.$eval(`a[href="#/hsk/${l}"]`, (a) => a.querySelector('.text .muted').textContent.trim()).catch(() => null);
 
   await t.step('1 fresh install: HSK 1-3 open, 4-6 locked with a free unlock button', async () => {
     await t.waitFor(main, '.topic.locked');
@@ -42,7 +42,7 @@ export default async function (t) {
     const n = t.packs[4].ids.length;
     await t.waitFor(main, 'a[href="#/hsk/4"] .count', `${n} từ`);
     const line = await lessonsLine(4);
-    t.assert(line === `${Math.ceil(n / LESSON)} bài, mỗi bài ${LESSON} từ`, `lesson line: ${line}`);
+    t.assert(line === `${n} từ, ${Math.ceil(n / LESSON)} bài`, `lesson line: ${line}`);
     t.assert(JSON.stringify(await locked()) === '["HSK 5","HSK 6"]', `locked: ${await locked()}`);
     t.assert((await settingsOf()).hskOpen === 4, 'hskOpen not saved as 4');
     t.assert(JSON.stringify(await hints()) === '["Cấp tiếp theo","Mở kèm HSK 5"]', `hints after 4: ${await hints()}`);

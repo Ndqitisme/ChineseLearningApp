@@ -1,13 +1,10 @@
 <script lang="ts">
   import Icon from '../../lib/ui/Icon.svelte';
-  import { glass, LIGHT_SPECULAR } from '../../lib/ui/glass/glass.ts';
-  import { theme } from '../../lib/theme/apply.svelte.ts';
-  import BackButton from '../components/BackButton.svelte';
   import { HSK_HUE, topicById, topicHue } from '../../lib/data.ts';
   import { progress } from '../../lib/progress.svelte.ts';
   import { TARGET_EXPOSURES } from '../../lib/scheduler.ts';
   import { hskIds, openWord, setHskOpen, settings } from '../../lib/settings.svelte.ts';
-  import { HUE_OF, hueVar } from '../../lib/theme/themes.ts';
+  import { HUE_OF } from '../../lib/theme/themes.ts';
   import type { HskLevel, Word } from '../../lib/types.ts';
   import WordRow from '../components/WordRow.svelte';
   import { LESSON_SIZE } from '../deck.ts';
@@ -48,68 +45,62 @@
 
 <div class="page">
   {#if info}
-    <BackButton to="/topics" label="Chủ đề" />
-    <h1 class="head" style:--h={hueVar(info.hue)}><span class="disc"><Icon name={info.icon} /></span> {info.title} {#if info.zh}<span class="han zh">{info.zh}</span>{/if}</h1>
-    <div class="row actions">
-      <a use:glass class="btn glass glass-press primary" href="#/quiz/meaning/{info.deck}"><Icon name="quiz-meaning" /> Đoán nghĩa</a>
-      <a use:glass class="btn glass glass-press" href="#/write/{info.deck}"><Icon name="write" hue={HUE_OF.write} /> Viết theo nét</a>
-      <a use:glass class="btn glass glass-press" href="#/tones/{info.deck}"><Icon name="tones" hue={HUE_OF.tones} /> Thanh điệu</a>
-      <a use:glass class="btn glass glass-press" href="#/build/order/{info.deck}"><Icon name="build" hue={HUE_OF.build} /> Ghép câu</a>
-      <span class="spacer"></span>
-      <input type="search" class="glass glass-focus" use:glass={{ blur: 0, specular: theme.dark ? 0.2 : LIGHT_SPECULAR, saturate: 1.1 }} placeholder="Lọc trong {list.length} từ…" bind:value={filter} />
+    <h1><Icon name={info.icon} hue={info.hue} /> {info.title}{#if info.zh} <span class="han zh">{info.zh}</span>{/if}</h1>
+    <div class="actions">
+      <a class="btn primary" href="#/quiz/meaning/{info.deck}"><Icon name="quiz-meaning" /> Đoán nghĩa</a>
+      <a class="btn" href="#/write/{info.deck}"><Icon name="write" hue={HUE_OF.write} /> Viết theo nét</a>
+      <a class="btn" href="#/tones/{info.deck}"><Icon name="tones" hue={HUE_OF.tones} /> Thanh điệu</a>
+      <a class="btn" href="#/build/order/{info.deck}"><Icon name="build" hue={HUE_OF.build} /> Ghép câu</a>
+      <input type="search" aria-label="Lọc từ" placeholder="Lọc trong {list.length} từ…" bind:value={filter} />
     </div>
     {#if kind === 'hsk'}
-      {#each lessons.filter((l) => l.shown.length) as l (l.n)}
-        <details class="card glass lesson" open={!!filter}>
-          <summary class="glass-row"><b>Bài {l.n}</b><span class="muted small">{l.learned}/{l.all.length} từ đã quen</span><span class="progress lp" aria-hidden="true"><i style:width="{(l.learned / l.all.length) * 100}%"></i></span></summary>
-          <div class="row lesson-actions">
-            <a use:glass class="btn glass glass-press" href="#/quiz/meaning/{info.deck}/{l.n}"><Icon name="quiz-meaning" /> Đoán nghĩa</a>
-            <a use:glass class="btn glass glass-press" href="#/write/{info.deck}/{l.n}"><Icon name="write" hue={HUE_OF.write} /> Viết theo nét</a>
-          </div>
-          {#each l.shown as w (w.id)}<WordRow word={w} />{/each}
-        </details>
-      {/each}
+      <div class="lessons">
+        {#each lessons.filter((l) => l.shown.length) as l (l.n)}
+          <details class="card list lesson" open={!!filter}>
+            <summary class="line"><b>Bài {l.n}</b><span class="muted small num">{l.learned}/{l.all.length} từ đã quen</span><span class="progress" aria-hidden="true"><i style:--p={l.learned / l.all.length}></i></span><span class="fold"><Icon name="ui-down" /></span></summary>
+            <div class="row lesson-actions">
+              <a class="btn" href="#/quiz/meaning/{info.deck}/{l.n}"><Icon name="quiz-meaning" hue={HUE_OF.meaning} /> Đoán nghĩa</a>
+              <a class="btn" href="#/write/{info.deck}/{l.n}"><Icon name="write" hue={HUE_OF.write} /> Viết theo nét</a>
+            </div>
+            {#each l.shown as w (w.id)}<WordRow word={w} />{/each}
+          </details>
+        {/each}
+      </div>
     {:else}
-      <div class="card glass list">
+      <div class="card list">
         {#each list as w (w.id)}<WordRow word={w} />{/each}
       </div>
     {/if}
   {:else if kind === 'hsk' && /^[4-6]$/.test(id)}
-    <BackButton to="/topics" label="Chủ đề" />
     <p class="empty">HSK {id} đang khoá.<br />Mở khoá ở trang <a href="#/topics">Chủ đề</a>.</p>
     <div class="row unlock">
-      <button use:glass class="btn glass glass-press primary" disabled={unlocking} onclick={unlock}>{unlocking ? 'Đang tải…' : `Mở khoá HSK 1–${id}`}</button>
+      <button class="btn primary" disabled={unlocking} onclick={unlock}>{unlocking ? 'Đang tải…' : `Mở khoá HSK 1–${id}`}</button>
     </div>
-    {#if failed}<p class="small bad">Không mở khoá được. Hãy thử lại.</p>{/if}
+    {#if failed}<p class="small bad failed">Không mở khoá được. Hãy thử lại.</p>{/if}
   {:else}
-    <BackButton to="/topics" label="Chủ đề" />
     <p class="empty">Không tìm thấy chủ đề này.</p>
   {/if}
 </div>
 
 <style>
-  .head { display: flex; align-items: center; flex-wrap: wrap; gap: 0 10px; }
-  .head .disc { font-size: 22px; }
-  /* On the field, not in a card: the stronger muted ink. */
-  .zh { color: var(--text-2-strong); font-size: 20px; }
-  .actions { margin: 14px 0 16px; flex-wrap: wrap; }
-  .actions a { text-decoration: none; }
-  .list { padding: 8px; }
-  /* Even padding, and the row's radius is the card's minus it, so the row and its focus ring are concentric. */
-  .lesson { padding: 6px; margin-bottom: 10px; }
-  .lesson summary { cursor: pointer; display: flex; gap: 12px; align-items: baseline; padding: 10px; border-radius: max(4px, calc(var(--radius) - 6px)); }
-  /* The bar carries the row across the column, so the count is not stranded at the left of a wide row. */
-  .lp { flex: 1; align-self: center; min-width: 60px; }
-  /* Dark: the hovered row lightens toward the track (separation 1.45 at rest, 1.14-1.20 hovered); the track lifts with it. */
-  :global(:root[data-theme='dark']) .lesson summary:hover .lp { background: color-mix(in srgb, var(--text) 26%, var(--surface)); }
-  /* Fixed label and count widths, so every bar starts at the same x whatever the lesson number. */
-  .lesson summary > b { flex: 0 0 4.2em; }
-  .lesson summary > .muted { flex: 0 0 9.5em; font-variant-numeric: tabular-nums; }
-  /* The filter field shares the pill row: the pills' height, so the row has one top and bottom edge. */
-  .actions input { height: 37px; padding-block: 0; }
-  .actions input { border-radius: 99px; }
-  .lesson-actions { margin: 0 10px 10px; flex-wrap: wrap; }
-  .lesson-actions a { text-decoration: none; }
-  .unlock { justify-content: center; }
-  .small { font-size: 12px; text-align: center; }
+  .zh { color: var(--text-2); font-size: 20px; }
+  /* Four buttons and the filter on one line, or two even columns with the filter under them. */
+  .actions { display: flex; gap: var(--s2); margin: var(--s4) 0; }
+  .actions input { flex: 1; min-width: 0; margin-left: var(--s2); }
+  @container page (width < 800px) {
+    .actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .actions .btn { padding-inline: var(--s2); }
+    .actions input { grid-column: 1 / -1; margin-left: 0; }
+  }
+  @container page (width < 600px) { .actions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .lessons { display: flex; flex-direction: column; gap: var(--s2); }
+  /* Fixed columns, so the counts, bars and arrows of all lessons line up. */
+  .lesson summary { display: grid; grid-template-columns: 64px 112px minmax(0, 1fr) 20px; align-items: center; gap: var(--s3); height: 40px; padding: 0 var(--s3); border-radius: var(--r-control); list-style: none; cursor: pointer; transition: background var(--fade) linear; }
+  .lesson summary::-webkit-details-marker { display: none; }
+  .lesson summary:hover { background: color-mix(in srgb, var(--primary) 8%, transparent); }
+  .fold { display: grid; color: var(--text-2); transition: transform var(--move) var(--ease-move); }
+  .lesson[open] .fold { transform: scaleY(-1); }
+  .lesson-actions { padding: var(--s1) var(--s3) var(--s2); }
+  .unlock { justify-content: center; margin-top: var(--s4); }
+  .page .failed { margin-top: var(--s2); text-align: center; }
 </style>

@@ -32,6 +32,11 @@
     ],
     "windows": {
       "nsis": { "installerIcon": "icons/icon.ico" }
+    },
+    "macOS": {
+      "minimumSystemVersion": "11.0",
+      "signingIdentity": "-",
+      "entitlements": "Entitlements.plist"
     }
   }
 }

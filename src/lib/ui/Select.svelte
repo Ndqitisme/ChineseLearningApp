@@ -1,7 +1,5 @@
 <script lang="ts" generics="V extends string | number">
-  import { glass } from './glass/glass.ts';
-
-  /** A listbox on the app's glass, in place of the browser's native select list (square, opaque, system colours).
+  /** A listbox in the app's own look, in place of the browser's native select list.
    *  Keyboard: arrows, Home/End, Enter or Space to pick, Esc to close, letters jump to the first matching option. */
   let { value, options, onchange, label, disabled = false }: {
     value: V;
@@ -81,12 +79,10 @@
 
 <svelte:window onpointerdown={onWindowPointer} />
 
-<!-- The trigger sits on a card with the 4px nested corner (Settings): a deeper bezel folds into diagonal seams there. -->
 <div class="select" class:open bind:this={root} onfocusout={onFocusOut}>
   <button
     type="button"
-    class="select-trigger glass glass-press"
-    use:glass={{ bezel: 4 }}
+    class="select-trigger"
     bind:this={trigger}
     aria-haspopup="listbox"
     aria-expanded={open}
@@ -98,8 +94,7 @@
   ><span class="sizer" aria-hidden="true">{#each options as o (o.value)}<span>{o.label}</span>{/each}</span><span class="current">{current}</span></button>
   {#if open}
     <div
-      class="panel glass"
-      use:glass={{ blur: 10 }}
+      class="panel"
       role="listbox"
       {id}
       tabindex="-1"
@@ -127,47 +122,20 @@
 </div>
 
 <style>
-  /* inline-flex: no baseline gap under the trigger, so the row centres the label on it. */
-  .select { position: relative; display: inline-flex; vertical-align: middle; }
-  /* Every label stacked in one grid cell: the trigger takes the longest one's width, and the open list (which pads its
-     options less than the trigger) fits inside that width exactly. */
-  .select-trigger { display: inline-grid; align-items: center; }
+  .select { position: relative; display: inline-flex; }
+  /* Every label is stacked in one grid cell: the trigger takes the longest one's width, and the list fits it exactly. */
+  .select-trigger { display: inline-grid; align-items: center; padding-right: 36px; text-align: left; white-space: nowrap; cursor: pointer; }
+  .select-trigger::after { content: ''; position: absolute; right: 8px; top: calc(50% - 10px); width: 20px; height: 20px; background: var(--text-2); pointer-events: none; -webkit-mask: url(/icons/ui-down.png) center / contain no-repeat; mask: url(/icons/ui-down.png) center / contain no-repeat; transition: transform var(--move) var(--ease-move); }
+  .open .select-trigger::after { transform: scaleY(-1); }
   .sizer, .current { grid-area: 1 / 1; }
-  /* Disabled: the greyed label of the row's other controls, on a fainter face (200 ms). */
-  .select-trigger { transition: color .2s ease, opacity .2s ease; }
-  .select-trigger:disabled { color: var(--text-2); opacity: .7; cursor: default; }
-  @media (prefers-reduced-motion: reduce) { .select-trigger { transition: none; } }
   .sizer { display: grid; visibility: hidden; height: 0; overflow: hidden; }
   .sizer > span { grid-area: 1 / 1; }
-  .panel {
-    position: absolute;
-    z-index: 30;
-    top: calc(100% + 6px);
-    left: 0;
-    width: 100%;
-    box-sizing: border-box;
-    max-height: 244px;
-    overflow-y: auto;
-    padding: 4px;
-    border-radius: max(10px, calc(var(--radius) - 2px));
-    /* Opaque: below 100 % the chips of the card under the list still showed through between the options. */
-    --glass-alpha: 100%;
-    --glass-shadow: 0 2px 4px rgb(var(--glass-black) / .12), 0 10px 26px rgb(var(--glass-black) / .16);
-    outline: none;
-  }
-  .option {
-    padding: 7px 12px;
-    border-radius: max(6px, calc(var(--radius) - 8px));
-    white-space: nowrap;
-    cursor: pointer;
-    color: var(--text);
-  }
-  /* Apart by 2px, so the keyboard ring on one option does not merge with the chosen option's fill next to it. */
-  .option + .option { margin-top: 2px; }
-  .option.active { background: color-mix(in srgb, var(--surface-2) 90%, transparent); box-shadow: inset 0 1px 0 rgb(var(--glass-white) / .7); }
-  /* The chosen option in the primary colour (its own label colour keeps 4.5:1 on it). */
-  .option.selected { background: var(--primary); color: var(--on-primary); font-weight: 800; }
-  .option.selected.active { background: color-mix(in srgb, var(--primary) 88%, var(--text)); }
-  .panel:focus-visible .option.active:not(.selected) { outline: 2px solid var(--primary-ink); outline-offset: -2px; }
-  @media (prefers-reduced-transparency: reduce) { .panel { background: var(--surface); } }
+  .select-trigger:disabled { color: var(--text-2); cursor: default; box-shadow: inset 0 0 0 1px var(--border); }
+  .panel { position: absolute; z-index: 30; top: calc(100% + 4px); left: 0; width: 100%; max-height: 228px; overflow-y: auto; padding: var(--s1); border-radius: var(--r-control); background: var(--surface); box-shadow: inset 0 0 0 1px var(--border), var(--lift); outline: none; animation: open var(--quick) var(--ease-in); }
+  @keyframes open { from { opacity: 0; transform: translateY(-4px); } }
+  /* 4 + 8 = the trigger's 12: a label in the list stands right under the chosen one. */
+  .option { padding: 6px var(--s2); border-radius: var(--r-part); font-size: 14px; line-height: 20px; white-space: nowrap; cursor: pointer; }
+  .option.active { background: color-mix(in srgb, var(--primary) 12%, transparent); }
+  .option.selected { background: var(--primary); color: var(--on-primary); font-weight: 700; }
+  .panel:focus-visible .option.active { outline: 2px solid var(--primary-ink); outline-offset: -2px; }
 </style>
