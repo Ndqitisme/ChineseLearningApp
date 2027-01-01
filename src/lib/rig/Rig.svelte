@@ -24,6 +24,8 @@
   } = $props();
 
   let host = $state<HTMLDivElement>();
+  /** The canvas on the page: the WebGL one, or its 2D copy (see start). */
+  let view: HTMLCanvasElement | undefined;
   let ready = $state(false);
   let timeline: Timeline | undefined, loop: Loop | undefined, player: RigPlayer | undefined;
   let spec: MotionSpec | undefined;
@@ -92,7 +94,7 @@
     const acro = (m.name === 'swing' ? swing : hug)(box);
     loop!.stop();
     prepareAcro(p, assets);
-    const cv = p.canvas;
+    const cv = view!;
     // at most 60 frames a second for the fast swing and 30 for the slow hug, whatever the display's rate
     const gap = m.name === 'swing' ? 15 : 31;
     let raf = 0, t0 = -1, drawn = 0, last: AcroFrame | undefined, released = false, ended = false;
@@ -135,6 +137,20 @@
 
   $effect(() => { if (hidden) cancelMove(); loop?.setHidden(hidden); });
 
+  /** A 2D canvas that repeats every frame the player paints. */
+  function copyOf(p: RigPlayer): HTMLCanvasElement {
+    const copy = document.createElement('canvas'), ctx = copy.getContext('2d')!, paint = p.paint.bind(p);
+    p.paint = (...args: Parameters<RigPlayer['paint']>) => {
+      paint(...args);
+      // Same task as the paint: the WebGL canvas keeps its picture no longer.
+      const { width, height } = p.canvas;
+      if (copy.width !== width || copy.height !== height) { copy.width = width; copy.height = height; }
+      else ctx.clearRect(0, 0, width, height);
+      ctx.drawImage(p.canvas, 0, 0);
+    };
+    return copy;
+  }
+
   onMount(() => {
     let gone = false, dprQuery: MediaQueryList | undefined, canvas: HTMLCanvasElement | undefined;
     const onDpr = () => { if (!gone) start(); };
@@ -165,10 +181,14 @@
       canvas = document.createElement('canvas');
       canvas.addEventListener('webglcontextlost', onLost);
       canvas.addEventListener('webglcontextrestored', onRestored);
-      host!.replaceChildren(canvas);
       const dpr = window.devicePixelRatio;
       spec = assets.spec;
       player = new RigPlayer({ rig: assets.rig, spec: assets.spec, atlas: assets.atlas, canvas, scale: dpr });
+      view = canvas;
+      // In the macOS app WebKit draws the WebGL canvas but may never put it on screen, so there the page shows a 2D
+      // copy. navigator.userAgentData exists only in Chromium (WebView2), which needs no copy.
+      if (!('userAgentData' in navigator)) view = copyOf(player);
+      host!.replaceChildren(view);
       timeline = new Timeline(assets.spec, { seed: Date.now() >>> 0 });
       loop = startLoop(player, timeline);
       loop.setHidden(hidden);
