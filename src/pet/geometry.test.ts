@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BASE_BUBBLE_ROOM, FRAME_OVERLAP, SHADOW_PAD, TAIL_REACH, bubbleInset, defaultPlacement, snap, spotOf, spriteOffset, windowAt, windowSize, type Anchor } from './geometry.ts';
+import { BASE_BUBBLE_ROOM, FRAME_OVERLAP, SHADOW_PAD, TAIL_REACH, bubbleInset, canCross, defaultPlacement, snap, spotOf, spriteOffset, windowAt, windowSize, type Anchor } from './geometry.ts';
 
 const workArea = { x: 0, y: 0, w: 1920, h: 1040 };
 const spriteCss = { w: 115, h: 210 };
@@ -97,5 +97,43 @@ describe('saved placement', () => {
       expect(Math.abs(feet.bottom - (workArea.y + workArea.h)), `scale ${scale}`).toBeLessThanOrEqual(1);
       expect(Math.abs(feet.x - saved.x), `scale ${scale}`).toBeLessThanOrEqual(1);
     }
+  });
+});
+
+describe('sides of the bubble', () => {
+  const sprite = { w: 86, h: 210 }, win = windowSize(sprite);
+  const at = (x: number, h: Anchor['h'], keepSide = true, scale = 1) =>
+    snap({ windowPos: { x, y: 1040 - win.h * scale }, scale, winCss: win, spriteCss: sprite, anchor: { h }, workArea, keepSide, snapDistanceCss: 0 });
+  const bubbleX = (a: Anchor) => (a.h === 'left' ? bubbleInset(win, sprite).side : win.w - bubbleInset(win, sprite).side - 264);
+
+  it('the bubble is at the same place in the window whichever side she stands on', () => {
+    for (const h of [160, 210, 270]) for (const zoom of [0.8, 1, 1.35, 1.6]) {
+      const s = { w: Math.round((139 * h) / 340), h }, w = windowSize(s, 250, zoom), { side } = bubbleInset(w, s);
+      expect(w.w - 2 * side).toBe(Math.ceil(264 * zoom));
+    }
+    expect(bubbleX({ h: 'left' })).toBe(bubbleX({ h: 'right' }));
+  });
+
+  it('she keeps her side where the bubble fits, and a new drop without keepSide takes the nearer edge', () => {
+    for (const scale of [1, 1.5]) {
+      const r = at(1000, 'left', true, scale);
+      expect(r.anchor.h).toBe('left');
+      expect(r.pos.x).toBe(1000);
+      expect(at(1400, 'left', false, scale).anchor.h).toBe('right');
+    }
+  });
+
+  it('she gives up a side where the bubble would leave the screen', () => {
+    expect(at(1700, 'left').anchor.h).toBe('right');
+    expect(at(-150, 'right').anchor.h).toBe('left');
+  });
+
+  it('crossing needs room for her on the far side, and never moves the window', () => {
+    const cross = (x: number, h: Anchor['h']) => canCross({ windowPos: { x, y: 1040 - win.h }, scale: 1, winCss: win, spriteCss: sprite, anchor: { h }, workArea });
+    const home = defaultPlacement(workArea, 1, win, sprite);
+    expect(cross(home.pos.x, home.anchor.h)).toBe(true);
+    expect(cross(800, 'left')).toBe(true);
+    // standing at the right edge of the screen on the bubble's left, there is no floor beyond the bubble
+    expect(cross(1920 - win.w + 40, 'left')).toBe(false);
   });
 });

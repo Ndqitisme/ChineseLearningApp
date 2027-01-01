@@ -1,4 +1,5 @@
 // Assistant character: a layered 2D rig (public/skins/assistant) drawn by rig-player.js on a WebGL canvas.
+import type { AcroAssets, StripSheet } from './acro-draw.ts';
 import type { MotionSpec, RigJson } from './rig-player.js';
 
 /** Frame size in 1x px; rig.json must agree (window sizing needs it before the rig loads). */
@@ -49,4 +50,19 @@ export function loadRig(): Promise<RigAssets> {
     return { rig, spec, atlas, hit: hitRect(rig) };
   })();
   return loading;
+}
+
+let loadingAcro: Promise<AcroAssets> | undefined;
+
+/** The arm strips for the moves with the panel, loaded the first time one plays. */
+export function loadAcro(): Promise<AcroAssets> {
+  loadingAcro ??= (async () => {
+    const [sheet, blob] = await Promise.all([
+      fetchOk('/skins/assistant/acro.json').then((r) => r.json() as Promise<StripSheet>),
+      fetchOk('/skins/assistant/acro.webp').then((r) => r.blob()),
+    ]);
+    return { sheet, image: await createImageBitmap(blob, { premultiplyAlpha: 'premultiply' }) };
+  })();
+  loadingAcro.catch(() => (loadingAcro = undefined));
+  return loadingAcro;
 }

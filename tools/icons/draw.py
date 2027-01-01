@@ -1,7 +1,8 @@
-# Draws the window and workspace icons (ui-*) as 128 px alpha masks in public/icons/, in the style of the sliced ones:
+# Draws the window and workspace icons (ui-*) and the assistant menu's pet-swing as 128 px alpha masks in public/icons/, in the style of the sliced ones:
 # a 9 px round stroke inside a 12 px margin. Needs Pillow and numpy. Usage: python tools/icons/draw.py
 # Names live in tools/icons/drawn.json, which slice.py also reads when it writes src/lib/ui/icon-names.ts.
 import json
+import math
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -45,9 +46,16 @@ def sidebar(p): p.box(18, 24, 110, 104, 16); p.line((48, 24), (48, 104))
 def minimize(p): p.line((28, 64), (100, 64))
 def maximize(p): p.box(32, 32, 96, 96, 10)
 
+def swing(p):
+    # a bar with a wide arc swung under it, an arrow at the end
+    p.line((20, 32), (108, 32))
+    arc = [(64 + 42 * math.cos(a), 54 + 42 * math.sin(a)) for a in (math.radians(d) for d in range(172, 11, -4))]
+    p.line(*arc)
+    p.line((84, 62), (105, 60), (113, 80))
+
 
 ICONS = {'ui-plus': plus, 'ui-close': close, 'ui-back': back, 'ui-next': next_, 'ui-down': down, 'ui-split': split,
-         'ui-sidebar': sidebar, 'ui-minimize': minimize, 'ui-maximize': maximize}
+         'ui-sidebar': sidebar, 'ui-minimize': minimize, 'ui-maximize': maximize, 'pet-swing': swing}
 
 if __name__ == '__main__':
     for name, draw in ICONS.items():

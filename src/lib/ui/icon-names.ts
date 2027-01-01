@@ -84,5 +84,6 @@ export const ICON_NAMES = [
   "ui-sidebar",
   "ui-minimize",
   "ui-maximize",
+  "pet-swing",
 ] as const;
 export type IconName = (typeof ICON_NAMES)[number];
