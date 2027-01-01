@@ -54,6 +54,8 @@ pub fn create_pet_window(app: &AppHandle) -> tauri::Result<()> {
         .maximizable(false)
         .minimizable(false)
         .focused(false)
+        // macOS spends the first click on an inactive window activating it, so every button would need two.
+        .accept_first_mouse(true)
         .visible(false)
         .build()?;
 
