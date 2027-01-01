@@ -105,6 +105,18 @@ Cỡ và chiều cao dòng: 12/16, 14/20, 16/24, 18/24, 20/28, 28/36. Chữ Hán
   - Vòng vẽ chỉ chạy khi có hình đang động, có đồng hồ dự phòng khi Windows giữ lại khung hình lúc kéo cửa sổ; không chạy liên tục vì cửa sổ trợ lý đang vượt ngân sách CPU (`docs/PLAN.md` mục 6).
   - `prefers-reduced-motion` tắt chuyển động.
   - Còn phải đo `pnpm perf` với skin Viền hoa lá trên máy yếu.
+- Ba skin dựng hình bằng code: Gấu trúc (`panda`), Tu tiên (`swords`), Sách vở (`books`).
+  - Gấu trúc ngồi trên mép bong bóng giữa hai cụm trúc. Đổi từ: nhìn xuống từ mới, ăn vài miếng trúc, chớp mắt. Đầu quay theo chuột; vuốt đầu thì nhắm mắt.
+  - Bảy thanh kiếm xoè sau bong bóng, trên biển mây. Đổi từ: cả hàng bay một vòng quanh bong bóng rồi về chỗ. Chuột lướt qua thì kiếm né và xoay quanh trục.
+  - Năm cuốn sách lơ lửng trên bộ bàn học. Đổi từ: cuốn đang gấp mở ra và lật trang, cuốn đang mở gấp lại. Rê chuột vào một cuốn thì nó mở hoặc gấp.
+- Cấu trúc của ba skin này:
+  - `CanvasFrame.svelte` lo canvas, chuột, kéo cửa sổ và vòng vẽ; mỗi skin là một cảnh (`Scene` trong `stage.ts`) không đụng DOM, nên test chạy được cả cảnh.
+  - Vẽ một canvas mỗi khung hình: không phần tử nào đổi style hay bố cục. Khung hình cách nhau ít nhất 15 ms.
+  - Gấu trúc ngồi đè lên mép bong bóng nên có canvas thứ hai nằm trên bong bóng; chân không che chữ.
+  - Mọi chuyển động tắt dần rồi dừng hẳn: dưới 10 giây sau khi đổi từ, dưới 6 giây sau khi rê chuột. Đứng yên thì không vẽ.
+  - Hình dựng trong Blender bằng `tools/skins/<skin>/build.py`, chung ánh sáng và cách xuất ở `tools/skins/studio/studio.py`: 1 đơn vị là 1 px CSS, render 6 lần cỡ hiển thị rồi lọc xuống @1x, @2x, @3x.
+  - `scenes.test.ts` chạy từng cảnh ở 60 khung/giây với năm cỡ cửa sổ: không hình nào ra ngoài cửa sổ (kể cả khi kéo mạnh), không hình nào nhảy giữa hai khung, cảnh phải dừng.
+  - Thêm skin: viết `build.py`, một cảnh, một component bọc `CanvasFrame`, một mục trong `src/pet/skins.ts` và một dòng trong `scenes.test.ts`.
 
 ## 8. Nguồn
 
@@ -121,6 +133,9 @@ Cỡ và chiều cao dòng: 12/16, 14/20, 16/24, 18/24, 20/28, 28/36. Chữ Hán
 | Thẻ, thanh chia, bàn phím | [W3C APG, Tabs](https://www.w3.org/WAI/ARIA/apg/patterns/tabs/), [Window splitter](https://www.w3.org/WAI/ARIA/apg/patterns/windowsplitter/) |
 | 4,5:1, 3:1, đích bấm 24 px | [WCAG 2.2](https://www.w3.org/TR/WCAG22/) |
 | Bảng màu từ một màu gốc | [web.dev, Color themes](https://web.dev/articles/baseline-in-action-color-theme) |
+| Skin vẽ trên ít lớp, không đẩy từng hình lên lớp riêng | [web.dev, Manage layer count](https://web.dev/articles/stick-to-compositor-only-properties-and-manage-layer-count) |
+| Trang sách uốn mà không giãn: mặt cắt dài cố định, kéo dọc gáy | [Eurographics 2021, cgf.142646](https://diglib7.eg.org/bitstream/handle/10.1111/cgf142646/v40i2pp449-460.pdf) |
+| Dáng kiếm: lưỡi thuôn có sống giữa, chắn tay hai cánh, tua ở chuôi | [Wikipedia, Jian](https://en.wikipedia.org/wiki/Jian) |
 | Bố cục theo khung | [MDN, Container queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries) |
 
 Số đo riêng của app, không lấy từ nguồn: bán kính 20 px, chiều cao nút 36 px, tối đa 8 thẻ, dòng chữ 16/24.

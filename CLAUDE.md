@@ -31,6 +31,7 @@ Chạy test của file liên quan trước; cả bộ khi xong một đợt.
 
 1. **Đo hiệu năng trên máy thật.** `pnpm perf` 600 giây trên máy yếu, chỉ bảng gợi ý (`--autostart`), skin Trợ lý rồi skin Viền hoa lá, so với số ở `docs/PLAN.md` mục 6. Không mở cửa sổ chính trong lúc đo.
 2. **Viền hoa lá:** luống hoa lá render từ mô hình CC0, lay chậm theo gió (`docs/UI.md` mục 7). Dựng lại: `python tools/skins/meadow/fetch.py` rồi `blender -b --factory-startup --python tools/skins/meadow/build.py`. Còn đo CPU khi hoa lá lay, trong lần đo ở mục 1.
+   Dựng lại hình ba skin kia: `blender -b --factory-startup --python tools/skins/<panda|swords|books>/build.py`, hoặc `python tools/skins/<skin>/build.py` với gói `bpy`. Cũng cần đo CPU trên máy yếu.
 3. **CPU và RAM của nhân vật mới trong app thật** vượt ngân sách. Số đo ở `docs/PLAN.md` mục 6, nguyên nhân ở `docs/CHARACTER.md` mục 2. Cần đo lại khi ngồi tại máy, rồi giảm (ví dụ clip nói chạy ít khung hơn) và đo lại trên máy yếu.
 4. **Sửa các lỗi nhân vật đang chấp nhận** (`docs/CHARACTER.md` mục 2) bằng Blender và model mở chạy trên máy, không dùng agent hay dịch vụ ngoài. Chạy các bài thử ở `docs/CHARACTER-PIPELINE.md` mục 4 trước khi đổi cách dựng. Bổ sung luật cho các chỗ bộ kiểm còn hở trước khi sửa.
 5. **Phát hành:** trang Releases trên GitHub chưa có bộ cài nào; README đang trỏ tới đó. Đẩy tag `v*` thì workflow `build.yml` tạo bản Release nháp; chạy tay workflow thì bản build nằm ở artifact.
@@ -80,6 +81,7 @@ Chạy test của file liên quan trước; cả bộ khi xong một đợt.
 - CPU/RAM của app đo trên máy yếu, không đo trên máy GPU.
 - Bản vẽ nhân vật và icon: CC0 1.0.
 - Hình trang trí của Skin (cỏ, hoa, lá) render bằng Blender từ mô hình CC0 có sẵn (Poly Haven), tải bằng script ghim sha256 (`tools/skins/meadow/assets.lock.json`) và ghi nguồn trong `tools/skins/meadow/CREDITS.md`. Không dùng nguồn giới hạn phân phối lại hay bắt ghi nguồn (pngtree, Freepik, ảnh stock).
+- Skin Gấu trúc, Tu tiên, Sách vở dựng 100 % bằng code (`tools/skins/{panda,swords,books}/build.py`), không dùng mô hình hay ảnh ngoài; hình là CC0 1.0.
 
 ## Cách làm
 
