@@ -30,20 +30,42 @@ codesign -d --entitlements - --verbose=2 "$app" 2>&1 | tee "$out/codesign.txt"
 /usr/libexec/PlistBuddy -c 'Print :NSMicrophoneUsageDescription' "$app/Contents/Info.plist"
 spctl --assess -vv "$app" 2>&1 | tee "$out/gatekeeper.txt" || true # no Apple certificate: "rejected" is expected
 
-cat > "$out/windows.swift" <<'S'
-import CoreGraphics
-import Foundation
-let pid = Int(CommandLine.arguments[1])!
-let all = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as! [[String: Any]]
-for w in all where w[kCGWindowOwnerPID as String] as? Int == pid {
-  let b = w[kCGWindowBounds as String] as! [String: Any]
-  print("layer=\(w[kCGWindowLayer as String]!) size=\(b["Width"]!)x\(b["Height"]!) at=\(b["X"]!),\(b["Y"]!)")
+cat > "$out/probe.swift" <<'S'
+// probe windows PID      -> one line per on-screen window of that process
+// probe text IMAGE.png   -> the text Vision reads in the picture
+import AppKit
+import Vision
+let args = CommandLine.arguments
+if args[1] == "windows" {
+  let all = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as! [[String: Any]]
+  for w in all where w[kCGWindowOwnerPID as String] as? Int == Int(args[2])! {
+    let b = w[kCGWindowBounds as String] as! [String: Any]
+    print("layer=\(w[kCGWindowLayer as String]!) size=\(b["Width"]!)x\(b["Height"]!) at=\(b["X"]!),\(b["Y"]!) id=\(w[kCGWindowNumber as String]!)")
+  }
+} else {
+  let image = NSImage(contentsOfFile: args[2])!.cgImage(forProposedRect: nil, context: nil, hints: nil)!
+  let request = VNRecognizeTextRequest()
+  request.recognitionLevel = .accurate
+  request.recognitionLanguages = ["zh-Hans", "vi-VN", "en-US"]
+  try VNImageRequestHandler(cgImage: image).perform([request])
+  for line in request.results ?? [] { print(line.topCandidates(1)[0].string) }
 }
 S
-swiftc -o "$out/windows" "$out/windows.swift"
-windows() { "$out/windows" "$(pid_of)"; }
+swiftc -o "$out/probe" "$out/probe.swift"
+windows() { "$out/probe" windows "$(pid_of)"; }
 # The learning window is the only normal-level window wider than 800.
 has_main() { windows | grep -Eq '^layer=0 size=([89][0-9]{2}|[0-9]{4})'; }
+
+# A window that exists can still be blank: photograph each one and read the words in it.
+read_windows() { # $1 = label
+  local size id text
+  while read -r _ size _ id; do
+    screencapture -x -o -l "${id#id=}" "$out/$1-${size#size=}.png"
+    text=$("$out/probe" text "$out/$1-${size#size=}.png")
+    echo "-- $1 ${size#size=}"; echo "$text" | tee "$out/$1-${size#size=}.txt"
+    [ -n "$text" ] || fail "$1: the ${size#size=} window is blank"
+  done < <(windows)
+}
 
 start() { # $1 = label, rest = launcher
   local label=$1; shift
@@ -52,6 +74,7 @@ start() { # $1 = label, rest = launcher
   [ -n "$(pid_of)" ] || fail "$label: the app is not running"
   echo "== $label"; windows | tee "$out/$label.txt"
   has_main || fail "$label: no learning window"
+  read_windows "$label"
   screencapture -x "$out/$label.png" || true
 }
 
@@ -83,5 +106,5 @@ else
   echo "::warning::no Rosetta on this runner: the Intel half was not opened"
 fi
 find "$HOME/Library/Logs/DiagnosticReports" -iname '*tieumai*' -exec cp {} "$out/" \; 2>/dev/null || true
-rm -f "$out/windows" "$out/windows.swift"
+rm -f "$out/probe" "$out/probe.swift"
 echo OK
