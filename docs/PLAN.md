@@ -49,6 +49,7 @@ Ngoài phạm vi: chữ phồn thể, ngữ pháp, chấm phát âm bằng nhậ
 | `data/` | Nội dung biên soạn tay: chủ đề, câu ví dụ, Hán Việt, sửa nghĩa, sửa pinyin |
 | `tools/data/` | Tải nguồn (ghim URL và sha256), ghép, kiểm, cắt font |
 | `tools/e2e/` | Bộ e2e: puppeteer với mock Tauri |
+| `tools/ui/` | Bộ đo bố cục ([UI.md](UI.md)) |
 | `tools/icons/`, `tools/logo/` | Nguồn icon và logo |
 | `tools/skins/` | Dựng nhân vật (xem [CHARACTER.md](CHARACTER.md)) |
 | `tools/perf/`, `tools/voicepack/` | Đo CPU/RAM; sinh gói giọng |
@@ -62,7 +63,7 @@ Kiểu dữ liệu nằm ở `src/lib/types.ts`.
 ## 3. Bảng gợi ý và trợ lý
 
 - **Tên gọi:** bảng gợi ý là cửa sổ bong bóng từ (`settings.petEnabled`); trợ lý là nhân vật; Skin là cách trang trí bảng gợi ý (`settings.petSkinOn` bật/tắt, `settings.petSkin` là kiểu). Mọi chữ trong app dùng đúng các tên này.
-- **Skin:** "Trợ lý" (`assistant`, nhân vật đứng cạnh bong bóng), "Viền hoa lá" (`leaf`). Skin viền không có nhân vật: cửa sổ chỉ chứa bong bóng, không có đuôi. Viền hoa lá là luống hoa lá dọc đáy bong bóng, render từ mô hình CC0, nằm sau bong bóng và lay chậm theo gió; lề trên, hai bên và dưới lấy từ `src/pet/frames/meadow.json` (`docs/UI-GLASS.md` mục 5). Tắt Skin thì còn bong bóng trơn. Danh sách skin ở `src/pet/skins.ts`; thêm skin viền là thêm một mục kèm component trong `src/pet/frames/`. Cỡ nhân vật chỉ áp dụng cho skin Trợ lý.
+- **Skin:** "Trợ lý" (`assistant`, nhân vật đứng cạnh bong bóng), "Viền hoa lá" (`leaf`). Skin viền không có nhân vật: cửa sổ chỉ chứa bong bóng, không có đuôi. Viền hoa lá là luống hoa lá dọc đáy bong bóng, render từ mô hình CC0, nằm sau bong bóng và lay chậm theo gió; lề trên, hai bên và dưới lấy từ `src/pet/frames/meadow.json` (`docs/UI.md` mục 7). Tắt Skin thì còn bong bóng trơn. Danh sách skin ở `src/pet/skins.ts`; thêm skin viền là thêm một mục kèm component trong `src/pet/frames/`. Cỡ nhân vật chỉ áp dụng cho skin Trợ lý.
 - **Bật, tắt:** thanh bên của app chính có hai công tắc "Bảng gợi ý" và "Skin". Khi bảng gợi ý tắt, công tắc Skin xám và không bấm được; bật bảng gợi ý thì nó chuyển dần sang màu thường và giữ giá trị cũ. Cài đặt có hai dòng cùng nghĩa, cùng chiều, và dòng chọn kiểu skin (xám khi Skin hay bảng gợi ý tắt).
 - **Vị trí:** mặc định đứng trên taskbar ở góc phải. Kéo đi đâu cũng được; kéo chỉ bắt đầu khi chuột đã di quá vài px để click vẫn là click. Thả gần mép thì hít vào mép theo vùng làm việc của màn hình. Nhớ vị trí theo từng màn hình, lưu theo chỗ chân cô đứng để đổi cỡ nhân vật không làm cô lơ lửng.
 - **Bong bóng** ở cạnh nhân vật, ngang đầu; tự đổi bên theo nửa màn hình đang đứng. Kéo được từ mọi chỗ trên bong bóng trừ nút.
@@ -81,8 +82,8 @@ Kiểu dữ liệu nằm ở `src/lib/types.ts`.
 
 - Danh sách màn hình và chế độ luyện: README, mục Tính năng.
 - Pinyin khi rê chuột: một bộ lắng nghe `pointermove` ở `document`, giới hạn theo `requestAnimationFrame` và luôn dùng vị trí chuột mới nhất; `caretPositionFromPoint` cho ký tự dưới con trỏ, cả chiều cao dòng tính là trúng chữ. Vùng đã hiện pinyin gắn `data-has-pinyin`; vùng mà pinyin là đáp án gắn `data-hover-pinyin="off"`. Cửa sổ trợ lý chỉ tra từ điển của app, chữ ngoài từ điển không có gợi ý.
-- Giao diện kính (khúc xạ trên Chromium, bản thay thế trên WebKit), công tắc, thanh trượt, danh sách chọn: [UI-GLASS.md](UI-GLASS.md).
-- Theme là bộ design token dạng biến CSS: 5 theme, mỗi theme có bản sáng và tối; người dùng sửa được từng token (riêng cho chế độ sáng và tối) hoặc dán CSS riêng. UI mới chỉ dùng token, không viết màu cứng.
+- Trang mở trong thẻ, hai thẻ đứng cạnh nhau được: vừa luyện tập vừa tra từ. Số đo, góc bo, màu, chuyển động: [UI.md](UI.md).
+- Theme là bộ design token dạng biến CSS: 5 theme có sẵn và một theme dựng từ màu người dùng chọn, mỗi theme có bản sáng và tối; người dùng sửa được từng token (riêng cho chế độ sáng và tối) hoặc dán CSS riêng. UI mới chỉ dùng token, không viết màu cứng.
 - Đổi bộ HSK chỉ đổi nhóm từ, cấp và bài học. Ôn tập, sổ tay, tra cứu và trang từ giữ từ của cả hai bộ; khoá cấp vẫn áp dụng, từ chủ đề luôn mở.
 - Icon là mask CSS tô bằng `currentColor` (`src/lib/ui/Icon.svelte`); không dùng emoji.
 - Pinyin hiển thị bằng font chữ Hán vì Nunito thiếu ǐ ǒ ǖ ǘ ǚ ǜ.

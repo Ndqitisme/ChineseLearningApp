@@ -137,7 +137,7 @@ Bớt trước khi thêm: mỗi chế độ mới là thêm một chỗ có th�
 2. `pnpm check`, `pnpm test`, `pnpm data:build` sạch.
 3. UI không có emoji, chỉ dùng `<Icon name=… />`; `src/lib/icons.test.ts` qua.
 4. Cửa sổ chính ở kích thước nhỏ nhất: không cuộn ngang, chữ không bị cắt.
-5. Theme sáng và tối đều đọc được; giao diện mới đạt tiêu chí ở `docs/UI-GLASS.md` mục 4.
+5. Theme sáng và tối đều đọc được; kịch bản e2e `layout-audit` qua, kể cả trang mới (thêm đường dẫn vào đó).
 6. Người dùng mới hoàn toàn (chưa có `progress.json`) mở trang không lỗi và thấy hướng dẫn thay vì trang trống.
 7. Từ thuộc cấp HSK đã khoá lại không làm trang nào lỗi.
 8. Câu chữ tiếng Việt ngắn, ấm, không ép buộc, không chấm than liên tục.
