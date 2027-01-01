@@ -36,7 +36,7 @@ export default async function (t) {
         for (const sel of ['.page h1', '.page .lead', '.page .section-title', '.page .muted', '.page .num', '.page button']) res.push(await main.evaluate(contrastOf, sel));
         console.log(`      ${mode} ${w}x${h}`, res.map((r) => `${r.sel}=${r.ratio}`).join(' '));
         for (const r of res) t.assert(r.ratio >= 4.5, `${mode} ${w}x${h}: ${r.sel} contrast ${r.ratio} (${r.fg} on ${r.bg})`);
-        const scroll = await main.evaluate(() => { const c = document.querySelector('main.content'); return { sh: c.scrollHeight, ch: c.clientHeight }; });
+        const scroll = await main.evaluate(() => { const c = document.querySelector('.content'); return { sh: c.scrollHeight, ch: c.clientHeight }; });
         console.log(`      content scroll ${scroll.sh}/${scroll.ch}`);
       });
     }

@@ -1,15 +1,13 @@
 <script lang="ts">
   import Icon from '../../lib/ui/Icon.svelte';
   import Switch from '../../lib/ui/Switch.svelte';
-  import { glass } from '../../lib/ui/glass/glass.ts';
   import { HUE_OF } from '../../lib/theme/themes.ts';
-  import BackButton from '../components/BackButton.svelte';
   import { isHan } from '../../lib/pinyin.ts';
   import { settings, updateSettings } from '../../lib/settings.svelte.ts';
   import type { Word } from '../../lib/types.ts';
   import Pinyin from '../../lib/ui/Pinyin.svelte';
   import HanziStroke from '../components/HanziStroke.svelte';
-  import { deckFrom, deckOrigin, shuffle } from '../deck.ts';
+  import { deckFrom, shuffle } from '../deck.ts';
 
   import { untrack } from 'svelte';
   let { params }: { params: string[] } = $props();
@@ -44,50 +42,49 @@
 </script>
 
 <div class="page">
-  <BackButton to={deckOrigin(params)} useHistory />
   <h1><Icon name="write" hue={HUE_OF.write} /> Viết theo nét</h1>
-  <p class="lead">{deck.title}<br />Xem mẫu thứ tự nét rồi vẽ lại bằng chuột.<br />Sai 3 lần ở một nét thì nét đó tự hiện gợi&nbsp;ý.</p>
+  <p class="lead">{deck.title}<br />Xem mẫu thứ tự nét rồi vẽ lại bằng chuột. Sai 3 lần ở một nét thì nét đó tự hiện gợi&nbsp;ý.</p>
 
   {#if deck.gone}
     <p class="empty">{deck.gone.text} <a href={deck.gone.href}>{deck.gone.link}</a></p>
   {:else if word}
     <div class="layout">
-      <div class="card glass target" data-has-pinyin>
-        <span class="muted">Từ {wi + 1}/{queue.length}</span>
+      <div class="card target" data-has-pinyin>
+        <span class="muted num">Từ {wi + 1}/{queue.length}</span>
         <div class="word han">
-          {#each chars as ch, i (i)}<span class:current={i === ci} class:done={i < ci}>{ch}</span>{/each}
+          {#each chars as ch, i (i)}<span class:current={i === ci} class:written={i < ci}>{ch}</span>{/each}
         </div>
-        <Pinyin text={word.pinyin} syllables={word.syllables} />
+        <div class="py"><Pinyin text={word.pinyin} syllables={word.syllables} /></div>
         <div class="vi">{word.vi}</div>
-        <label class="row small"><Switch checked={showOutline} onchange={(on) => { showOutline = on; attempt++; }} /> Hiện chữ mờ để tô theo</label>
-        <label class="row small"><Switch checked={settings.writeDemo} onchange={(on) => updateSettings({ writeDemo: on })} /> Tự xem mẫu khi sang chữ mới</label>
+        <div class="options">
+          <label class="option">Hiện chữ mờ để tô theo<Switch checked={showOutline} onchange={(on) => { showOutline = on; attempt++; }} /></label>
+          <label class="option">Tự xem mẫu khi sang chữ mới<Switch checked={settings.writeDemo} onchange={(on) => updateSettings({ writeDemo: on })} /></label>
+        </div>
       </div>
       <div class="board">
         {#key `${wi}-${ci}-${attempt}`}
           <HanziStroke bind:this={board} char={chars[ci]} size={300} mode="quiz" {showOutline} demoFirst={settings.writeDemo && firstTry} oncomplete={complete} />
         {/key}
+        <!-- One row under the square in both states, so finishing a character moves nothing. -->
         {#if result === null}
           <div class="row tools">
-            <button use:glass class="btn glass glass-press" onclick={() => board?.demo()}><Icon name="play" /> Xem mẫu</button>
-            <button use:glass class="btn glass glass-press" onclick={() => board?.hint()}><Icon name="hint" /> Gợi ý nét</button>
+            <button class="btn" onclick={() => board?.demo()}><Icon name="play" /> Xem mẫu</button>
+            <button class="btn" onclick={() => board?.hint()}><Icon name="hint" /> Gợi ý nét</button>
           </div>
-        {/if}
-        {#if result !== null}
-          <div class="result card">
+        {:else}
+          <div class="row result">
             <b class={result === 0 ? 'good' : result < 3 ? '' : 'bad'}>{result === 0 ? 'Không sai nét nào' : `Sai ${result} nét`}</b>
-            <div class="row">
-              <button use:glass class="btn glass glass-press" onclick={retry}>Viết lại</button>
-              <button use:glass class="btn glass glass-press primary" onclick={next}>Tiếp →</button>
-            </div>
+            <button class="btn" onclick={retry}>Viết lại</button>
+            <button class="btn primary" onclick={next}>Tiếp</button>
           </div>
         {/if}
       </div>
     </div>
   {:else if queue.length}
-    <div class="card glass done">
+    <div class="card done">
       <div class="big"><Icon name="brush" /></div>
       <h2>Xong {queue.length} từ, tổng cộng sai {totalMistakes} nét</h2>
-      <a use:glass class="btn glass glass-press primary" href="#/practice">Về trang luyện tập</a>
+      <div class="row"><a class="btn primary" href="#/practice">Về trang luyện tập</a></div>
     </div>
   {:else}
     <p class="empty">Chưa có từ để luyện viết.</p>
@@ -95,23 +92,21 @@
 </div>
 
 <style>
-  /* The target card and the board stay on one row down to 860 px: the card gives up width, the board keeps 300 px.
-     (With wrapping on, the line breaks at the card's full width before it can shrink.) The card grows only to its
-     content's width, the board follows it, and the card stretches to the board's height so the two bottoms line up. */
-  .layout { display: flex; gap: 24px; align-items: stretch; }
-  .target { flex: 1 1 420px; display: flex; flex-direction: column; gap: 6px; min-width: 220px; font-size: 18px; }
-  .board { flex: none; }
-  .word { font-size: 56px; letter-spacing: 4px; }
+  /* The word's card fills what the 300 px square leaves and has its height, so tops and bottoms line up. */
+  .layout { display: flex; gap: var(--s3); align-items: stretch; }
+  .target { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .word { margin-top: var(--s1); font-size: 56px; line-height: 72px; letter-spacing: 4px; }
   /* Characters still to write: the muted colour (3:1 as large text), not a faded ghost. */
   .word span { color: var(--text-2); }
-  .word span.current { color: var(--primary-ink); opacity: 1; }
-  .word span.done { color: var(--good); opacity: 1; }
-  .vi { font-weight: 900; font-size: 20px; }
-  .small { font-size: 13px; margin-top: 8px; cursor: pointer; }
-  .board { display: flex; flex-direction: column; gap: 12px; }
-  .tools { gap: 8px; }
-  .result { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
-  .done { text-align: center; padding: 30px; }
-  .done .big { font-size: 48px; }
-  .done a { text-decoration: none; }
+  .word span.current { color: var(--primary-ink); }
+  .word span.written { color: var(--good); }
+  .py { font-size: 20px; line-height: 28px; }
+  .vi { font-size: 20px; line-height: 28px; font-weight: 800; }
+  .options { margin-top: auto; padding-top: var(--s4); display: flex; flex-direction: column; gap: var(--s3); }
+  .option { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-height: 24px; cursor: pointer; }
+  .board { flex: none; width: 300px; display: flex; flex-direction: column; gap: var(--s3); }
+  .tools .btn { flex: 1; }
+  .result b { flex: 1; white-space: nowrap; }
+  .result .btn { padding-inline: var(--s3); }
+  @container page (width < 600px) { .layout { flex-direction: column; } .board { align-self: center; } }
 </style>

@@ -5,7 +5,6 @@
   import { MAX_WORD_LEN, wordByHanzi } from '../data.ts';
   import { openByHanzi } from '../settings.svelte.ts';
   import { isHan, toSyllables, type Syllable } from '../pinyin.ts';
-  import { glass } from './glass/glass.ts';
   import Pinyin from './Pinyin.svelte';
 
   /** The assistant window loads no pinyin-pro (PLAN §6): characters outside the dictionary get no tooltip there. */
@@ -119,7 +118,7 @@
       const control = el.closest('button, .tile, .btn, .chip');
       const r = word.getBoundingClientRect();
       const box = control ? control.getBoundingClientRect() : r;
-      const column = el.closest('.page') ?? el.closest('main');
+      const column = el.closest('.page') ?? el.closest('.content');
       const minLeft = column ? column.getBoundingClientRect().left + parseFloat(getComputedStyle(column).paddingLeft) : 0;
       tip = { ...found, x: r.left + r.width / 2, top: box.top, bottom: box.bottom, minLeft };
       // Elsewhere the word is tinted while the tip shows (a highlight, so the page's DOM is untouched).
@@ -159,7 +158,7 @@
 </script>
 
 {#if tip}
-  <div class="tip glass" use:glass={{ blur: 8, specular: 0.3 }} bind:this={tipEl} style:left="{pos.left}px" style:top="{pos.top}px" data-has-pinyin>
+  <div class="tip" bind:this={tipEl} style:left="{pos.left}px" style:top="{pos.top}px" data-has-pinyin>
     <div class="py"><Pinyin text={tip.pinyin} syllables={tip.syllables} /></div>
     {#if tip.hanviet}<div class="hv">{tip.text} · {tip.hanviet}</div>{/if}
     {#if tip.vi}<div class="vi">{tip.vi}</div>{/if}
@@ -167,23 +166,9 @@
 {/if}
 
 <style>
-  .tip {
-    position: fixed;
-    pointer-events: none;
-    z-index: 1000;
-    border-radius: 12px;
-    padding: 5px 11px 6px;
-    text-align: center;
-    max-width: 260px;
-    /* The shared floating glass: directional rim, a top band one px deeper, and a close shadow (no uniform outline). */
-    --glass-alpha: 88%;
-    --glass-rim-top: 2px;
-    --glass-shadow: 0 1px 2px rgb(var(--glass-black) / .12), 0 4px 14px rgb(var(--glass-black) / .14);
-  }
-  .py { font-size: 18px; }
-  .hv { font-size: 12px; color: var(--text-2); }
-  /* Light: the 12px strokes render lighter than --text-2 (stroke core 3.1-4.2:1); at 40 % --text-2 the Hoa anh đào
-     fallback still read 4.44. */
-  :global(:root[data-theme='light']) .hv { color: color-mix(in srgb, var(--text-2) 25%, var(--text)); font-weight: 500; }
-  .vi { font-size: 13px; font-weight: 800; }
+  .tip { position: fixed; z-index: 1000; pointer-events: none; max-width: 260px; padding: var(--s1) var(--s3); border-radius: var(--r-control); text-align: center; background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1px var(--border), var(--lift); animation: show var(--fade) linear; }
+  @keyframes show { from { opacity: 0; } }
+  .py { font-size: 18px; line-height: 24px; }
+  .hv { font-size: 12px; line-height: 16px; color: var(--text-2); }
+  .vi { font-size: 14px; line-height: 20px; font-weight: 700; }
 </style>

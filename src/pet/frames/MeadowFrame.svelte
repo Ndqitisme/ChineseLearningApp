@@ -1,6 +1,6 @@
 <script lang="ts">
   // Flowers and leaves along the bottom of the word bubble, cut from a pre-rendered atlas in their natural colours.
-  // Pet.svelte draws this behind the bubble, so whatever grows behind the bubble's edge is hidden by its glass.
+  // Pet.svelte draws this behind the bubble, so whatever grows behind the bubble's edge is hidden by its face.
   // Each sprite leans about its base in bursts (sway.ts); the transforms are written straight to the DOM so a burst
   // does not re-render. Each plant takes the pointer over its visible part: a passing pointer brushes it aside, and
   // a click or drag goes to the panel like one on the character.

@@ -26,7 +26,7 @@
   --font-pinyin: 'TieuMai Kai', 'Nunito', system-ui, sans-serif;
   /* Fallback tokens until the theme is applied (avoids a flash of unstyled colours). */
   --bg: #fff6f8; --surface: #fff; --text: #3d2a33; --text-2: #8a6f7b; --primary: #ec6f97;
-  --border: #f6d3dd; --radius: 18px;
+  --border: #f6d3dd; --bg-2: #ffeef2; --surface-2: #fff0f4; --on-primary: #3d2a33; --primary-ink: #a03a5d; --primary-soft: #fdeef3;
 }
 
 *, *::before, *::after { box-sizing: border-box; }

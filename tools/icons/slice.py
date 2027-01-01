@@ -54,8 +54,9 @@ def main() -> None:
             report.append((name, stroke_px(alpha)))
     if len(set(names)) != len(names):
         raise SystemExit('duplicate icon names in sheets.json')
+    names += json.loads((HERE / 'drawn.json').read_text(encoding='utf-8'))  # drawn by draw.py
     NAMES_TS.write_text(
-        '// Written by tools/icons/slice.py from tools/icons/sheets.json.\n'
+        '// Written by tools/icons/slice.py from tools/icons/sheets.json and tools/icons/drawn.json.\n'
         f"export const ICON_NAMES = [\n{''.join(f'  {json.dumps(n)},' + chr(10) for n in names)}] as const;\n"
         'export type IconName = (typeof ICON_NAMES)[number];\n',
         encoding='utf-8', newline='\n')

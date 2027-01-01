@@ -31,7 +31,7 @@ export default async function (t) {
 
   await t.step('S2 page shows only the agreed content', async () => {
     const info = await main.evaluate(() => {
-      const page = document.querySelector('main.content .page');
+      const page = document.querySelector('.content .page');
       return {
         h1: page.querySelector('h1')?.innerText.trim(),
         lead: page.querySelector('.lead')?.textContent.trim(),

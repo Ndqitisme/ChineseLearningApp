@@ -24,7 +24,7 @@ export default async function (t) {
     await t.click(main, '[role="option"]', label);
     await pet.bringToFront();
   };
-  const sizeDisabled = () => main.evaluate(() => [...document.querySelectorAll('.row')].find((r) => r.textContent.includes('Cỡ trợ lý'))
+  const sizeDisabled = () => main.evaluate(() => [...document.querySelectorAll('.set')].find((r) => r.textContent.includes('Cỡ trợ lý'))
     .querySelector('.chip').disabled);
 
   await t.step('default skin: the character beside the bubble, with the tail', async () => {

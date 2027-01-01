@@ -54,7 +54,7 @@ export default async function (t) {
     await main.waitForFunction((q) => decodeURIComponent(location.hash) === `#/search/${q}`, { timeout: 3000 }, toneless(only2021));
     await main.click('a.row');
     await main.waitForFunction(() => location.hash.startsWith('#/word/'), { timeout: 3000 });
-    await main.evaluate(() => history.back());
+    await main.click('.back-btn');
     await main.waitForFunction((q) => document.querySelector('input.search')?.value === q, { timeout: 3000 }, toneless(only2021));
     await t.waitFor(main, 'a.row');
   });

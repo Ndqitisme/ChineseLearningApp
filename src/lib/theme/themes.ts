@@ -1,4 +1,5 @@
 import type { IconName } from '../ui/icon-names.ts';
+import { paletteFrom } from './palette.ts';
 // Design tokens. Every visual decision in the UI reads one of these CSS variables, so a theme
 // (or the user's own overrides / custom CSS) can restyle any component.
 
@@ -11,10 +12,10 @@ export const TOKENS = [
 export type Token = (typeof TOKENS)[number];
 export type TokenSet = Record<Token, string>;
 
-export type ThemeId = 'sakura' | 'matcha' | 'boba' | 'ocean' | 'night';
-export interface Theme { id: ThemeId; name: string; icon: IconName; light: TokenSet; dark: TokenSet; radius: number }
+export type ThemeId = 'sakura' | 'matcha' | 'boba' | 'ocean' | 'night' | 'custom';
+export interface Theme { id: ThemeId; name: string; icon: IconName; light: TokenSet; dark: TokenSet }
 
-/** Light tones sit at 5:1 on white, so they keep 4.5:1 on tinted glass (the worst backdrop is about L 0.90). */
+/** Light tones sit at 5:1 on white, so they keep 4.5:1 on the tinted surfaces. */
 const TONES_LIGHT = { tone1: '#b7373b', tone2: '#905700', tone3: '#1f7230', tone4: '#3160bd', tone5: '#5f636a' };
 const TONES_DARK = { tone1: '#ff7b7f', tone2: '#ffb547', tone3: '#5fd27a', tone4: '#7ea6ff', tone5: '#a3a8b2' };
 
@@ -39,7 +40,7 @@ const HUES_DARK = {
 
 export const THEMES: Theme[] = [
   {
-    id: 'sakura', name: 'Hoa anh đào', icon: 'theme-sakura', radius: 18,
+    id: 'sakura', name: 'Hoa anh đào', icon: 'theme-sakura',
     // The pink stays light, so text on it is the dark text colour (4.6:1); white would be 2.9:1.
     light: { bg: '#fff6f8', 'bg-2': '#ffeef2', surface: '#ffffff', 'surface-2': '#fff0f4', border: '#f6d3dd', text: '#3d2a33', 'text-2': '#735c67',
       primary: '#ec6f97', 'primary-2': '#f58cad', 'on-primary': '#3d2a33', accent: '#ffb3c7', good: '#247e35', bad: '#c53d41', shadow: '0 6px 24px rgba(217,86,127,.10)',
@@ -49,7 +50,7 @@ export const THEMES: Theme[] = [
       'bubble-bg': '#2c2130', 'bubble-border': '#ff8fb1', 'bubble-text': '#f8e9ef', ...TONES_DARK, ...HUES_DARK },
   },
   {
-    id: 'matcha', name: 'Matcha', icon: 'theme-matcha', radius: 16,
+    id: 'matcha', name: 'Matcha', icon: 'theme-matcha',
     light: { bg: '#f5faf1', 'bg-2': '#ecf5e5', surface: '#ffffff', 'surface-2': '#eef7e8', border: '#d3e8c7', text: '#26331f', 'text-2': '#58674e',
       primary: '#497c3d', 'primary-2': '#417036', 'on-primary': '#ffffff', accent: '#c9e7b5', good: '#247e35', bad: '#c53d41', shadow: '0 6px 24px rgba(76,135,63,.10)',
       'bubble-bg': '#ffffff', 'bubble-border': '#9ccc86', 'bubble-text': '#26331f', ...TONES_LIGHT, ...HUES_LIGHT },
@@ -58,7 +59,7 @@ export const THEMES: Theme[] = [
       'bubble-bg': '#1f2a1c', 'bubble-border': '#8fd07a', 'bubble-text': '#e8f3e1', ...TONES_DARK, ...HUES_DARK },
   },
   {
-    id: 'boba', name: 'Trà sữa', icon: 'theme-boba', radius: 20,
+    id: 'boba', name: 'Trà sữa', icon: 'theme-boba',
     light: { bg: '#fbf6f0', 'bg-2': '#f5ece1', surface: '#fffdf9', 'surface-2': '#f7efe5', border: '#ead9c6', text: '#3a2a1f', 'text-2': '#735f50',
       primary: '#946645', 'primary-2': '#855c3d', 'on-primary': '#ffffff', accent: '#e9cfb4', good: '#247e35', bad: '#c53d41', shadow: '0 6px 24px rgba(122,81,54,.10)',
       'bubble-bg': '#fffdf9', 'bubble-border': '#d6b18f', 'bubble-text': '#3a2a1f', ...TONES_LIGHT, ...HUES_LIGHT },
@@ -67,7 +68,7 @@ export const THEMES: Theme[] = [
       'bubble-bg': '#2a211b', 'bubble-border': '#e0a77c', 'bubble-text': '#f6ebe1', ...TONES_DARK, ...HUES_DARK },
   },
   {
-    id: 'ocean', name: 'Biển xanh', icon: 'theme-ocean', radius: 14,
+    id: 'ocean', name: 'Biển xanh', icon: 'theme-ocean',
     light: { bg: '#f2f8fd', 'bg-2': '#e8f2fb', surface: '#ffffff', 'surface-2': '#ebf4fc', border: '#cfe2f3', text: '#1d2b3a', 'text-2': '#526578',
       primary: '#3872b9', 'primary-2': '#3166a7', 'on-primary': '#ffffff', accent: '#bfe0f7', good: '#247e35', bad: '#c53d41', shadow: '0 6px 24px rgba(47,103,173,.10)',
       'bubble-bg': '#ffffff', 'bubble-border': '#8ebce8', 'bubble-text': '#1d2b3a', ...TONES_LIGHT, ...HUES_LIGHT },
@@ -76,7 +77,7 @@ export const THEMES: Theme[] = [
       'bubble-bg': '#182434', 'bubble-border': '#7cb4f2', 'bubble-text': '#e4eef8', ...TONES_DARK, ...HUES_DARK },
   },
   {
-    id: 'night', name: 'Đêm sao', icon: 'theme-night', radius: 18,
+    id: 'night', name: 'Đêm sao', icon: 'theme-night',
     light: { bg: '#f6f5ff', 'bg-2': '#eeecff', surface: '#ffffff', 'surface-2': '#f0eeff', border: '#dcd8fb', text: '#272347', 'text-2': '#635e83',
       primary: '#6c63c9', 'primary-2': '#5850b0', 'on-primary': '#ffffff', accent: '#ffe07a', good: '#247e35', bad: '#c53d41', shadow: '0 6px 24px rgba(88,80,176,.10)',
       'bubble-bg': '#ffffff', 'bubble-border': '#aaa3ef', 'bubble-text': '#272347', ...TONES_LIGHT, ...HUES_LIGHT },
@@ -86,4 +87,11 @@ export const THEMES: Theme[] = [
   },
 ];
 
-export const themeById = (id: string) => THEMES.find((t) => t.id === id) ?? THEMES[0];
+/** The theme grown from the user's own colour. */
+export const customTheme = (seed: string): Theme => ({
+  id: 'custom', name: 'Màu của bạn', icon: 'brush',
+  light: { ...THEMES[0].light, ...paletteFrom(seed, false), ...TONES_LIGHT, ...HUES_LIGHT },
+  dark: { ...THEMES[0].dark, ...paletteFrom(seed, true), ...TONES_DARK, ...HUES_DARK },
+});
+
+export const themeById = (id: string, seed = ''): Theme => (id === 'custom' ? customTheme(seed) : THEMES.find((t) => t.id === id) ?? THEMES[0]);

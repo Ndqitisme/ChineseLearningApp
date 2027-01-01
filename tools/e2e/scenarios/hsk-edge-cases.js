@@ -128,9 +128,9 @@ export default async function (t) {
     const h1 = await main.$eval('h1', (el) => Math.round(el.getBoundingClientRect().top));
     console.log(`      course h1 top ${h1}`);
     check(h1 >= 0, `course h1 at ${h1}`);
-    await main.evaluate(() => history.back());
+    await main.click('.back-btn');
     await wait(main, 400);
-    console.log(`      back to topics: scrollTop ${await main.$eval('main.content', (m) => m.scrollTop)}`);
+    console.log(`      back to topics: scrollTop ${await main.$eval('.content', (m) => m.scrollTop)}`);
   });
 
   await t.step('R9 bubble never shows a pack word that is not core while 1–3 are open', async () => {

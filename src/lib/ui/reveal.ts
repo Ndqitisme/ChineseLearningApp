@@ -12,7 +12,7 @@ export function revealRow(el: Element | undefined) {
 }
 
 function reveal(el: Element) {
-  const box = el.closest('main');
+  const box = el.closest('.content');
   if (!box) return el.scrollIntoView({ block: 'nearest' });
   const b = box.getBoundingClientRect(), r = el.getBoundingClientRect();
   if (r.top < b.top) el.scrollIntoView({ block: 'nearest' });
