@@ -125,6 +125,9 @@ pub fn run() {
     app.run(|app, event| match event {
         // Closing every window must not quit: the app lives in the tray.
         RunEvent::ExitRequested { code: None, api, .. } => api.prevent_exit(),
+        // The Dock icon stays after the learning window closes; a click on it should bring the window back.
+        #[cfg(target_os = "macos")]
+        RunEvent::Reopen { .. } => show_main_later(app),
         RunEvent::Exit => app.state::<store::Stores>().save_all(),
         _ => {}
     });

@@ -4,6 +4,12 @@ on:
   push:
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      platform:
+        description: Hệ điều hành cần build
+        type: choice
+        options: [all, windows, macos, linux]
+        default: all
 
 # tauri-action creates the draft release and uploads the installers to it.
 permissions:
@@ -14,11 +20,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - platform: windows-latest
-          - platform: macos-latest
-            args: --target universal-apple-darwin
-          - platform: ubuntu-24.04
+        # A tag has no input and builds everything.
+        platform: ${{ fromJSON(inputs.platform == 'windows' && '["windows-latest"]'
+          || inputs.platform == 'macos' && '["macos-latest"]'
+          || inputs.platform == 'linux' && '["ubuntu-24.04"]'
+          || '["windows-latest","macos-latest","ubuntu-24.04"]') }}
     runs-on: ${{ matrix.platform }}
     steps:
       - uses: actions/checkout@v4
@@ -43,17 +49,28 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          args: ${{ matrix.args }}
+          args: ${{ matrix.platform == 'macos-latest' && '--target universal-apple-darwin' || '' }}
           tagName: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
           releaseName: 'Tiểu Mai ${{ github.ref_name }}'
           releaseDraft: true
+      - name: Open the installed app (macOS)
+        if: matrix.platform == 'macos-latest'
+        run: bash tools/ci/macos-smoke.sh src-tauri/target/universal-apple-darwin/release/bundle/dmg/*.dmg
+      - if: always() && matrix.platform == 'macos-latest'
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-smoke
+          path: smoke/
+          if-no-files-found: ignore
       # A manual run has no tag, so no release: keep the installers as run artifacts instead.
       - if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
           name: tieumai-${{ matrix.platform }}
+          # The bare .app loses its executable bit in an artifact, so only the .dmg is kept.
           # target/<triple>/ when a --target is passed (the macOS universal build).
           path: |
             src-tauri/target/release/bundle/
             src-tauri/target/*/release/bundle/
+            !src-tauri/target/*/release/bundle/macos/
           if-no-files-found: error
