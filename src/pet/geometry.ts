@@ -1,7 +1,8 @@
 // Pet window placement. Positions are physical pixels; sizes ending in Css are CSS pixels.
 
 export interface Rect { x: number; y: number; w: number; h: number }
-/** Screen side she stands on; she faces the other way and the bubble leans toward the middle. */
+/** Side of the bubble she stands on; she faces it. Dropped somewhere new she takes the side nearer the screen's edge, so
+ * the bubble leans toward the middle; a swing along the bubble takes her to the other side. */
 export interface Anchor { h: 'left' | 'right' }
 export interface Size { w: number; h: number }
 
@@ -16,8 +17,7 @@ export const BUBBLE_BASE_W = 264;
 export const BUBBLE_ZOOM = { min: 0.8, max: 1.6, step: 0.05 } as const;
 export const clampZoom = (z: number) =>
   Math.min(BUBBLE_ZOOM.max, Math.max(BUBBLE_ZOOM.min, Math.round((Number.isFinite(z) ? z : 1) / BUBBLE_ZOOM.step) * BUBBLE_ZOOM.step));
-/** Bubble width plus the shadow margin on its far side, CSS px. */
-const bubbleW = (zoom: number) => Math.ceil(BUBBLE_BASE_W * zoom) + 16;
+const bubbleW = (zoom: number) => Math.ceil(BUBBLE_BASE_W * zoom);
 /** Her eyes sit this far down the frame; the bubble's tail points at them. */
 const EYES = 0.12;
 /** The tail is a rotated 16 px square. */
@@ -30,9 +30,13 @@ export const TAIL_REACH = 11;
 export const FRAME_OVERLAP = 0.1;
 const bubbleSide = (sprite: Size) => Math.round(sprite.w * (1 - FRAME_OVERLAP) + TAIL_REACH);
 
-/** Window size in CSS px: the sprite with the bubble beside her, toward the middle of the screen. */
+/** Room above the bubble for her head and hands while she swings from its top edge, as a share of her height. */
+export const HEADROOM = 0.14;
+
+/** Window size in CSS px: the bubble with a place for her on either side, so a swing from one to the other neither
+ * moves nor resizes the window. The empty side is clear and lets clicks through. */
 export function windowSize(sprite: Size, room = BASE_BUBBLE_ROOM, zoom = 1): Size {
-  return { w: bubbleSide(sprite) + bubbleW(zoom), h: Math.round(Math.max(sprite.h, room)) };
+  return { w: 2 * bubbleSide(sprite) + bubbleW(zoom), h: Math.round(Math.max(sprite.h, room) + sprite.h * HEADROOM) };
 }
 
 /** Where the bubble sits (CSS px from the window's anchor side and top): its top level with her head,
@@ -81,6 +85,9 @@ export interface SnapInput {
   anchor: Anchor;             // anchor the window currently uses
   workArea: Rect;
   snapDistanceCss?: number;
+  /** She stays on her side of the bubble as long as the bubble fits on screen there; otherwise, and always when this
+   * is off, she takes the side nearer the screen's edge. */
+  keepSide?: boolean;
 }
 
 /**
@@ -105,12 +112,23 @@ export function snap(input: SnapInput): { pos: { x: number; y: number }; anchor:
   sx = Math.min(Math.max(sx, left), right);
   sy = Math.min(Math.max(sy, top), bottom);
 
-  const anchor = anchorFor({ x: sx, y: sy, w: sw, h: sh }, workArea);
+  const near = anchorFor({ x: sx, y: sy, w: sw, h: sh }, workArea);
+  // from her frame's outer edge to the bubble's far edge and its shadow
+  const reach = (winCss.w - bubbleSide(spriteCss) + SHADOW_PAD) * scale;
+  const fits = input.anchor.h === 'left' ? sx + reach <= right + sw : sx + sw - reach >= left;
+  const anchor: Anchor = input.keepSide && fits ? { h: input.anchor.h } : near;
   const newOff = spriteOffset(anchor, winCss, spriteCss);
   return {
     pos: { x: Math.round(sx - newOff.x * scale), y: Math.round(sy - newOff.y * scale) },
     anchor,
   };
+}
+
+/** Can she cross to the bubble's other side with the window where it is, and stand there on screen? */
+export function canCross(input: Omit<SnapInput, 'snapDistanceCss' | 'keepSide'>): boolean {
+  const anchor: Anchor = { h: input.anchor.h === 'left' ? 'right' : 'left' };
+  const r = snap({ ...input, anchor, keepSide: true, snapDistanceCss: 0 });
+  return r.anchor.h === anchor.h && Math.abs(r.pos.x - input.windowPos.x) <= 1 && Math.abs(r.pos.y - input.windowPos.y) <= 1;
 }
 
 /** Default spot: standing on the taskbar in the bottom-right corner, against the screen edge. */

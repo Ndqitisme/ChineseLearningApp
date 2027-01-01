@@ -54,6 +54,10 @@ export class RigPlayer {
   section(name: string, part?: string): Section | undefined;
   resetMotion(): void;
   settled(): boolean;
+  /** Resizes the drawing area to w x h frame px. */
+  setStage(w: number, h: number): void;
+  addTexture(name: string, src: AtlasSource): void;
+  addRibbon(name: string, mesh: { tex: string; uv: Float32Array; idx: Uint16Array }): void;
   paint(items: DrawItem[], id?: false | 'all' | number): void;
   build(P: Pose, opts?: BuildOpts): BuildResult;
   draw(P: Pose, opts?: BuildOpts): BuildResult;

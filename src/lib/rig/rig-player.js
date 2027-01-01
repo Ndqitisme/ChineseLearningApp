@@ -84,8 +84,12 @@ void main() {
 // uSharp: the parts are 2x textures; magnified (4x offline frames) bilinear spreads a 1-texel edge over 4 px of
 // partial alpha, which reads as a see-through rim inside the outline. The alpha ramp is steepened by the
 // magnification so an edge stays about one device px wide at every scale.
-const FS = `precision mediump float; uniform sampler2D uTex; uniform float uAlpha; uniform float uSharp; varying vec2 vUv;
-void main() { vec4 t = texture2D(uTex, vUv); float a2 = clamp((t.a - 0.5) * uSharp + 0.5, 0.0, 1.0);
+// uHole: a rounded rectangle in device px (centre, half size; uHoleR its corner radius) that hides the drawing: an arm
+// that passes behind the word panel, which is page content under this canvas.
+const FS = `precision mediump float; uniform sampler2D uTex; uniform float uAlpha; uniform float uSharp; uniform highp vec4 uHole; uniform highp float uHoleR; varying vec2 vUv;
+void main() {
+  if (uHole.z > 0.0) { highp vec2 q = abs(gl_FragCoord.xy - uHole.xy) - uHole.zw + uHoleR; if (length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) < uHoleR) discard; }
+  vec4 t = texture2D(uTex, vUv); float a2 = clamp((t.a - 0.5) * uSharp + 0.5, 0.0, 1.0);
   gl_FragColor = (t.a > 0.0 ? t * (a2 / t.a) : t) * uAlpha; }`;
 // Seam fill (post pass over the composited frame, premultiplied): where two soft part edges meet inside the body
 // their alphas multiply to a pale see-through line, and a limb lying a hair off the flank leaves a 1-2 px sliver
@@ -293,7 +297,7 @@ export class RigPlayer {
     const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
     const pg = gl.createProgram(); gl.attachShader(pg, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(pg, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(pg); gl.useProgram(pg);
     const U = (n) => gl.getUniformLocation(pg, n);
-    this.loc = { pos: gl.getAttribLocation(pg, 'aPos'), uv: gl.getAttribLocation(pg, 'aUv'), w: gl.getAttribLocation(pg, 'aW'), t: gl.getAttribLocation(pg, 'aT'), M: U('uM'), view: U('uView'), tex: U('uTex'), alpha: U('uAlpha'), sharp: U('uSharp'), sway: U('uSway'), box: U('uBox'), warp: U('uWarp'), turn: U('uTurn'), sig: U('uSig'), chin: U('uChin') };
+    this.loc = { pos: gl.getAttribLocation(pg, 'aPos'), uv: gl.getAttribLocation(pg, 'aUv'), w: gl.getAttribLocation(pg, 'aW'), t: gl.getAttribLocation(pg, 'aT'), M: U('uM'), view: U('uView'), tex: U('uTex'), alpha: U('uAlpha'), sharp: U('uSharp'), sway: U('uSway'), box: U('uBox'), warp: U('uWarp'), turn: U('uTurn'), sig: U('uSig'), chin: U('uChin'), hole: U('uHole'), holeR: U('uHoleR') };
     this.prog = pg;
     // seam-fill pass: the parts are drawn into an offscreen texture, then copied to the canvas through FILL_FS
     {
@@ -305,7 +309,7 @@ export class RigPlayer {
       const fb = gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER, fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, t, 0);
       gl.bindFramebuffer(gl.FRAMEBUFFER, null);
       const q = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, q); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
-      this.fill = { prog: fp, tex: t, fb, quad: q, aQ: gl.getAttribLocation(fp, 'aQ'), src: gl.getUniformLocation(fp, 'uSrc'), px: gl.getUniformLocation(fp, 'uPx'), r: gl.getUniformLocation(fp, 'uR'), r0: gl.getUniformLocation(fp, 'uR0') };
+      this.fill = { w: W, h: H, prog: fp, tex: t, fb, quad: q, aQ: gl.getAttribLocation(fp, 'aQ'), src: gl.getUniformLocation(fp, 'uSrc'), px: gl.getUniformLocation(fp, 'uPx'), r: gl.getUniformLocation(fp, 'uR'), r0: gl.getUniformLocation(fp, 'uR0') };
       gl.useProgram(fp); gl.uniform1i(this.fill.src, 0); gl.uniform2f(this.fill.px, 1 / W, 1 / H); gl.uniform1f(this.fill.r, Math.ceil(FILL_R * this.scale)); gl.uniform1f(this.fill.r0, Math.ceil(FILL_R0 * this.scale));
       gl.useProgram(pg);
     }
@@ -316,6 +320,7 @@ export class RigPlayer {
       for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v);
       return t;
     };
+    this.upload = tex;
     this.tex = { atlas: tex(atlas), comp: tex(this.compCanvas) };
     if (this.idAtlas) this.tex.id = tex(this.idAtlas);
     this.compCanvas.width = this.compCanvas.height = 1;   // the GPU copy is all we keep
@@ -325,6 +330,32 @@ export class RigPlayer {
     gl.uniform2f(this.loc.view, this.rig.frame.w, this.rig.frame.h);
     gl.uniform1i(this.loc.tex, 0);
     for (const k of ['pos', 'uv', 'w', 't']) gl.enableVertexAttribArray(this.loc[k]);
+  }
+  /** Resizes the drawing area: `w` x `h` frame px. The acrobatics (acro.ts) need the whole pet window, the other clips
+   * only the frame, which is what the player starts with. */
+  setStage(w, h) {
+    const gl = this.gl, F = this.fill, W = Math.round(w * this.scale), H = Math.round(h * this.scale);
+    if (this.canvas.width !== W) this.canvas.width = W;
+    if (this.canvas.height !== H) this.canvas.height = H;
+    if (F.w !== W || F.h !== H) {
+      gl.bindTexture(gl.TEXTURE_2D, F.tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, W, H, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+      F.w = W; F.h = H;
+      gl.useProgram(F.prog); gl.uniform2f(F.px, 1 / W, 1 / H);
+    }
+    gl.useProgram(this.prog); gl.uniform2f(this.loc.view, w, h);
+  }
+  /** Uploads a texture under a name that a mesh can point at. */
+  addTexture(name, src) { this.tex[name] ??= this.upload(src); }
+  /** A mesh whose vertices are replaced every frame: `uv` and `idx` stay, positions come with the draw item (item.pos). */
+  addRibbon(name, { tex, uv, idx }) {
+    if (this.meshes[name]) return;
+    const gl = this.gl, n = uv.length / 2, one = new Float32Array(3 * n);
+    for (let i = 0; i < n; i++) one[3 * i] = 1;
+    const buf = (data, target, use) => { const b = gl.createBuffer(); gl.bindBuffer(target, b); gl.bufferData(target, data, use); return b; };
+    const A = gl.ARRAY_BUFFER, S = gl.STATIC_DRAW;
+    this.meshes[name] = { tex, pos: new Float32Array(2 * n), uv, wt: one, wtT: new Float32Array(n), idx,
+      gl: { pos: buf(new Float32Array(2 * n), A, gl.DYNAMIC_DRAW), uv: buf(uv, A, S), wt: buf(one, A, S), wtT: buf(new Float32Array(n), A, S), idx: buf(idx, gl.ELEMENT_ARRAY_BUFFER, S), n: idx.length } };
   }
   /** items: [{ z, mesh, mats: [m0, m1?, m2?], alpha?, sway?: [x, y0, depth], box?, turn?: [yaw, pitch] rad, warp? }] */
   /** id: false (colour), or the offline ID pass: 'all' (head and every left-arm drawing) or a number k (the head
@@ -354,6 +385,10 @@ export class RigPlayer {
       if ((it.alpha ?? 1) <= 0) continue;
       const m = this.meshes[it.mesh];
       gl.bindTexture(gl.TEXTURE_2D, this.tex[isId ? 'id' : m.tex]);
+      if (it.pos) { gl.bindBuffer(gl.ARRAY_BUFFER, m.gl.pos); gl.bufferSubData(gl.ARRAY_BUFFER, 0, it.pos); }
+      const hole = it.hole;
+      gl.uniform4fv(L.hole, hole ? hole.slice(0, 4).map((v) => v * this.scale) : [0, 0, 0, 0]);
+      gl.uniform1f(L.holeR, hole ? hole[4] * this.scale : 0);
       attr(m.gl.pos, L.pos, 2); attr(m.gl.uv, L.uv, 2); attr(m.gl.wt, L.w, 3); attr(m.gl.wtT, L.t, 1);
       for (let i = 0; i < 4; i++) { const mm = (i === 3 ? it.tm : it.mats[i]) ?? it.mats[0]; u.set([mm[0], mm[2], mm[4], mm[1], mm[3], mm[5]], i * 6); }
       gl.uniform3fv(L.M, u);

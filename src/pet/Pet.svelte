@@ -1,6 +1,6 @@
 <script lang="ts">
   import Icon from '../lib/ui/Icon.svelte';
-  import { onMount, tick } from 'svelte';
+  import { flushSync, onMount, tick } from 'svelte';
   import { listen } from '@tauri-apps/api/event';
   import {
     getCurrentWindow, LogicalSize, monitorFromPoint, PhysicalPosition, primaryMonitor, type Monitor,
@@ -20,8 +20,9 @@
   import { boxHeight, boxWidth } from './frames/meadow.ts';
   import { frameWind } from './frames/sway.ts';
   import {
-    BASE_BUBBLE_ROOM, SHADOW_PAD, bubbleInset, defaultPlacement, snap, spotOf, spriteOffset, windowAt, windowSize, type Anchor, type Rect, type Spot,
+    BASE_BUBBLE_ROOM, SHADOW_PAD, bubbleInset, canCross, defaultPlacement, snap, spotOf, spriteOffset, windowAt, windowSize, type Anchor, type Rect, type Spot,
   } from './geometry.ts';
+  import { createMovePlan, type Move } from './moves.ts';
   import { inQuietWindow, quietWindowEnd } from './quiet.ts';
   import HoverPinyin from '../lib/ui/HoverPinyin.svelte';
 
@@ -116,12 +117,13 @@
     return (await monitorFromPoint(cx, cy)) ?? (await primaryMonitor());
   }
 
-  async function settle() {
+  /** Puts the window where it belongs and remembers the spot. She keeps her side of the bubble while it fits there. */
+  async function settle(snapDistanceCss?: number) {
     const pos = await win.outerPosition();
     const scale = await win.scaleFactor();
     const monitor = await monitorForSprite(pos, scale);
     if (!monitor) return;
-    const r = snap({ windowPos: pos, scale, winCss, spriteCss, anchor, workArea: workRect(monitor) });
+    const r = snap({ windowPos: pos, scale, winCss, spriteCss, anchor, workArea: workRect(monitor), keepSide: character, snapDistanceCss });
     anchor = r.anchor;
     if (Math.abs(r.pos.x - pos.x) > 1 || Math.abs(r.pos.y - pos.y) > 1) {
       await win.setPosition(new PhysicalPosition(r.pos.x, r.pos.y));
@@ -144,7 +146,7 @@
       anchor = saved.anchor;
       const pos = windowAt(saved.spot, scale, winCss, spriteCss, saved.anchor);
       await win.setPosition(new PhysicalPosition(pos.x, pos.y));
-      await settle();
+      await settle(0);
       return;
     }
     const monitor = await primaryMonitor();
@@ -152,6 +154,56 @@
     const r = defaultPlacement(workRect(monitor), scale, winCss, spriteCss);
     anchor = r.anchor;
     await win.setPosition(new PhysicalPosition(r.pos.x, r.pos.y));
+  }
+
+  // ------------------------------------------------------------------ moves with the bubble
+  const plan = createMovePlan();
+  const stillness = matchMedia('(prefers-reduced-motion: reduce)');
+  /** There is room on screen on the bubble's other side. Checked before each word and when the menu opens. */
+  let roomAcross = $state(false);
+  async function lookAcross() {
+    const pos = await win.outerPosition();
+    const scale = await win.scaleFactor();
+    const monitor = await monitorForSprite(pos, scale);
+    return (roomAcross = !!monitor && character && canCross({ windowPos: pos, scale, winCss, spriteCss, anchor, workArea: workRect(monitor) }));
+  }
+  /** Plays a move if she is at rest beside an open bubble. `onrelease` runs as she lets go of the bubble. */
+  async function play(name: Move, { onrelease, patience }: { onrelease?: () => void; patience?: number } = {}): Promise<boolean> {
+    if (!rig || !drawing) return false;
+    let el: HTMLElement | undefined, origin = '';
+    return rig.perform({
+      name,
+      place: () => {
+        const box = bubbleEl?.querySelector<HTMLElement>('.bubble');
+        if (!box || !bubble || sleeping || dragging || !visible) return null;
+        el = bubbleEl!;
+        const slot = el.getBoundingClientRect(), b = box.getBoundingClientRect();
+        origin = `${b.x + b.width / 2 - slot.x}px ${b.y + b.height / 2 - slot.y}px`;
+        return { stage: { w: winCss.w, h: winCss.h }, panel: { x: b.x, y: b.y, w: b.width, h: b.height, r: (parseFloat(getComputedStyle(box).borderTopLeftRadius) || 0) * zoom } };
+      },
+      onpanel: (x, y, rot) => {
+        if (!el) return;
+        el.style.transformOrigin = origin;
+        el.style.transform = x || y || rot ? `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) rotate(${rot.toFixed(3)}deg)` : '';
+      },
+      onrelease,
+      patience,
+      ondone: (crossed, cut) => {
+        if (!crossed) return;
+        anchor = { h: anchor.h === 'left' ? 'right' : 'left' };
+        // in this task, so the sprite's slot and mirroring change in the same paint as the canvas; not allowed in the
+        // effects that cut a move short
+        if (!cut) flushSync();
+        settle(0);
+      },
+    });
+  }
+  /** To the bubble's other side: along its top edge, or at once when the system asks for less motion. */
+  async function swingAcross() {
+    if (!(await lookAcross())) return;
+    if (!stillness.matches) { await play('swing', { patience: 8000 }); return; }
+    anchor = { h: anchor.h === 'left' ? 'right' : 'left' };
+    await settle(0);
   }
 
   // ------------------------------------------------------------------ click-through regions
@@ -210,6 +262,7 @@
     // Open from the context menu; closed by an item, a blur or a drag start. She glances at the menu meanwhile.
     if (menuOpen === menuWas) return;
     menuWas = menuOpen;
+    if (menuOpen) lookAcross();
     emit(menuOpen ? 'menuOpen' : 'menuClose');
   });
 
@@ -277,13 +330,32 @@
 
   /** Next word: straight in if no bubble is open, otherwise a short fade inside the open bubble.
    * `seen`: someone is at the computer, so the showing counts. */
-  function advance(seen: boolean) {
+  async function advance(seen: boolean) {
     clearTimeout(swapTimer);
+    clearTimeout(hugTimer);
     scheduleTick(settings.wordSec * 1000 + (bubble ? SWAP_MS : 0));
     if (!bubble) return showNext(seen);
     swapping = true;
     swapTimer = setTimeout(() => { showNext(seen); swapping = false; }, SWAP_MS);
+    if (!seen || !drawing || stillness.matches || rig?.moving()) return;
+    const move = plan.next({ swing: await lookAcross() });
+    if (!move || !swapping) return;
+    if (move === 'hug') { hugNext = true; return; }
+    // She swings across while the bubble is blank, and the next word appears as she lets go.
+    const waiting = swapTimer;
+    const playing = await play('swing', { onrelease: () => {
+      if (!swapping || swapTimer !== waiting) return;
+      showNext(seen);
+      swapping = false;
+      scheduleTick(settings.wordSec * 1000);
+    } });
+    if (playing && swapTimer === waiting) { clearTimeout(swapTimer); scheduleTick(settings.wordSec * 1000 + 8000); }
   }
+
+  /** The next word gets a hug instead of her presenting it. */
+  let hugNext = false;
+  let hugTimer: ReturnType<typeof setTimeout> | undefined;
+  const HUG_AFTER_MS = 600;
 
   function showNext(seen: boolean) {
     const now = nowMin();
@@ -314,7 +386,9 @@
     recent = [...recent.slice(-9), pick.id];
 
     // Guess mode: she ponders (chin on hand) while the learner tries to recall the meaning.
-    emit(revealed ? 'wordShownRevealed' : 'wordShownGuess');
+    const hug = hugNext && revealed;
+    if (hug) { hugNext = false; clearTimeout(hugTimer); hugTimer = setTimeout(() => play('hug'), HUG_AFTER_MS); }
+    else emit(revealed ? 'wordShownRevealed' : 'wordShownGuess');
     clearTimeout(revealTimer);
     if (!revealed) {
       // A long wait still leaves the meaning on screen for a while before the next word.
@@ -352,6 +426,8 @@
 
   function closeBubble() {
     clearTimeout(swapTimer);
+    clearTimeout(hugTimer);
+    rig?.cancelMove();
     swapping = false;
     bubble = null;
   }
@@ -391,6 +467,7 @@
     dragging = true;
     movedSinceDrag = false;
     released = false;
+    rig?.cancelMove();
     emit('dragStart');
     frameWind.dragStart();
     watchDrop();
@@ -412,7 +489,21 @@
       if (movedSinceDrag) await settle();
       dragging = false;
       emit('dragEnd');
+      if (movedSinceDrag) backToEdge();
     }, 50);
+  }
+  /** Dropped on the other half of the screen she keeps her side of the bubble, then swings to the one nearer the edge. */
+  let edgeTimer: ReturnType<typeof setTimeout> | undefined;
+  const EDGE_AFTER_MS = 1600;
+  function backToEdge() {
+    clearTimeout(edgeTimer);
+    edgeTimer = setTimeout(async () => {
+      if (!character || dragging) return;
+      const pos = await win.outerPosition(), scale = await win.scaleFactor(), m = await monitorForSprite(pos, scale);
+      if (!m) return;
+      const w = workRect(m), mid = pos.x + (winCss.w / 2) * scale;
+      if ((mid > w.x + w.w / 2 ? 'right' : 'left') !== anchor.h) await swingAcross();
+    }, EDGE_AFTER_MS);
   }
   function onSpriteUp() {
     if (!down) return;
@@ -563,6 +654,8 @@
       clearInterval(dropWatch);
       clearTimeout(tickTimer);
       clearTimeout(swapTimer);
+      clearTimeout(hugTimer);
+      clearTimeout(edgeTimer);
     };
   });
 </script>
@@ -597,7 +690,7 @@
         onhandledown={onDragDown}
         onhandlemove={onDragMove}
         onknown={() => { if (bubble) patchExposure(bubble.word.id, { known: true }); emit('known'); nextNow(); }}
-        onstar={() => bubble && patchExposure(bubble.word.id, { starred: !starred })}
+        onstar={() => { if (!bubble) return; const save = !starred; patchExposure(bubble.word.id, { starred: save }); if (save && !stillness.matches) play('hug', { patience: 3000 }); }}
         onreveal={reveal}
         onhover={(inside) => { hoveringBubble = inside; if (inside) { emit('hoverBubble'); frameWind.gust(5); } }}
         {zoom}
@@ -628,6 +721,9 @@
         <button role="menuitem" onclick={() => pauseFor(0)}><Icon name="play" /> Tiếp tục</button>
       {:else}
         <button role="menuitem" onclick={() => pauseFor(30)}><Icon name="pet-sleep" /> Tạm dừng 30 phút</button>
+      {/if}
+      {#if character && bubble}
+        <button role="menuitem" disabled={!roomAcross} onclick={() => { menuOpen = false; swingAcross(); }}><Icon name="pet-swing" /> Đu sang bên kia</button>
       {/if}
       <button role="menuitem" onclick={() => { menuOpen = false; ipc.openMain(); }}><Icon name="pet-open" /> Mở Tiểu Mai</button>
       <button role="menuitem" onclick={toggleSkin}><Icon name={settings.petSkinOn ? 'pet-hide-character' : 'pet-show-character'} /> {settings.petSkinOn ? 'Tắt Skin' : 'Bật Skin'}</button>
@@ -728,6 +824,7 @@
   /* 6 px in from a 20 px corner. */
   .menu button { display: flex; align-items: center; gap: var(--s2); height: 32px; padding: 0 10px; border: 0; border-radius: calc(var(--radius) - 6px); background: none; color: var(--bubble-text); font-size: 14px; line-height: 20px; font-weight: 700; text-align: left; white-space: nowrap; transition: background var(--fade) linear; }
   .menu button:hover { background: color-mix(in srgb, var(--primary) 14%, transparent); }
+  .menu button:disabled { opacity: .45; background: none; }
   .menu button:active { background: color-mix(in srgb, var(--primary) 22%, transparent); }
   .menu button:focus-visible { outline: 2px solid var(--primary-ink); outline-offset: -2px; }
   @keyframes pop { from { transform: scale(.96); opacity: 0; } }

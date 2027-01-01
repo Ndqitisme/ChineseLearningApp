@@ -15,6 +15,7 @@ Cửa sổ chính có các bài luyện và lịch ôn tập.
 - **Bảng gợi ý và trợ lý chạy nền:**
   - Bảng gợi ý luôn hiện một từ ở cạnh màn hình.
   - Skin cho bảng: trợ lý đứng cạnh bảng, viền hoa lá, gấu trúc với cây trúc, tu tiên với kiếm bay, sách vở.
+  - Trợ lý ôm bảng khi bạn lưu từ, và đu sang bên kia bảng khi đổi từ hoặc khi bạn chọn trong menu chuột phải.
   - Bật, tắt bảng và Skin ngay ở thanh bên của app.
   - Kéo được tới bất kỳ đâu trên màn hình.
   - Ngủ trong giờ yên lặng.
