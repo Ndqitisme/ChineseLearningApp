@@ -46,7 +46,7 @@ if args[1] == "windows" {
   let image = NSImage(contentsOfFile: args[2])!.cgImage(forProposedRect: nil, context: nil, hints: nil)!
   let request = VNRecognizeTextRequest()
   request.recognitionLevel = .accurate
-  request.recognitionLanguages = ["zh-Hans", "vi-VN", "en-US"]
+  request.recognitionLanguages = try request.supportedRecognitionLanguages().filter { $0 == "zh-Hans" || $0.hasPrefix("vi") }
   try VNImageRequestHandler(cgImage: image).perform([request])
   for line in request.results ?? [] { print(line.topCandidates(1)[0].string) }
 }
