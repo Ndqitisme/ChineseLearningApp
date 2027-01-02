@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { BASE_BUBBLE_ROOM, FRAME_OVERLAP, SHADOW_PAD, TAIL_REACH, bubbleInset, canCross, defaultPlacement, snap, spotOf, spriteOffset, windowAt, windowSize, type Anchor } from './geometry.ts';
+import {
+  BASE_BUBBLE_ROOM, FRAME_OVERLAP, SHADOW_PAD, TAIL_REACH,
+  bubbleInset, canCross, defaultPlacement, snap, spotOf, spriteOffset, windowAt, windowSize, type Anchor,
+} from './geometry.ts';
+import { PET_SKINS, PLAIN_PAD, skinFrame, skinPad } from './skins.ts';
 
 const workArea = { x: 0, y: 0, w: 1920, h: 1040 };
 const spriteCss = { w: 115, h: 210 };
@@ -46,7 +50,6 @@ describe('snap', () => {
 });
 
 describe('bubbleInset', () => {
-  // Every pet size (frame 139x340 scaled to 160/210/270 px tall), short and tall bubbles.
   const sprites = [160, 210, 270].map((h) => ({ w: Math.round((139 * h) / 340), h }));
   const bubbleHeights = [150, 222, 300, 420];
 
@@ -82,14 +85,12 @@ describe('bubbleInset', () => {
 });
 
 describe('saved placement', () => {
-  it('keeps her feet on the taskbar when the window comes back with another height', () => {
+  it('keeps the panel bottom anchored on the taskbar when the window comes back with another height', () => {
     for (const scale of [1, 1.25, 1.5]) {
-      // Saved while a tall bubble made the window 460 px high, standing on the taskbar.
       const tall = { w: 300, h: 460 };
       const placed = defaultPlacement(workArea, scale, tall, spriteCss);
       const saved = spotOf(placed.pos, scale, tall, spriteCss, placed.anchor);
       expect(saved.bottom).toBe(workArea.y + workArea.h);
-      // Restored with the base bubble: a shorter window.
       const short = windowSize(spriteCss, BASE_BUBBLE_ROOM);
       const pos = windowAt(saved, scale, short, spriteCss, placed.anchor);
       const r = snap({ windowPos: pos, scale, winCss: short, spriteCss, anchor: placed.anchor, workArea });
@@ -133,7 +134,21 @@ describe('sides of the bubble', () => {
     const home = defaultPlacement(workArea, 1, win, sprite);
     expect(cross(home.pos.x, home.anchor.h)).toBe(true);
     expect(cross(800, 'left')).toBe(true);
-    // standing at the right edge of the screen on the bubble's left, there is no floor beyond the bubble
     expect(cross(1920 - win.w + 40, 'left')).toBe(false);
+  });
+});
+
+describe('hint-panel border skins', () => {
+  it('excludes the assistant character skin and provides frames and margins for all 4 border skins', () => {
+    expect(PET_SKINS.map((s) => s.id)).toEqual(['leaf', 'panda', 'swords', 'books']);
+    expect(PET_SKINS.some((s) => (s.id as string) === 'assistant' || s.label.includes('Trợ lý') || s.label.includes('Tiểu Mai'))).toBe(false);
+    for (const s of PET_SKINS) {
+      expect(skinFrame(s.id)).toBe(s.frame);
+      expect(skinPad(s.id)).toEqual(s.pad);
+      expect(s.pad.top).toBeGreaterThanOrEqual(SHADOW_PAD);
+      expect(s.pad.side).toBeGreaterThanOrEqual(SHADOW_PAD);
+      expect(s.pad.bottom).toBeGreaterThanOrEqual(SHADOW_PAD);
+    }
+    expect(skinPad(undefined)).toEqual(PLAIN_PAD);
   });
 });

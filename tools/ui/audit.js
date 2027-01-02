@@ -27,8 +27,14 @@ export default function audit() {
     const r = box(el), top = el.closest('.content') ? r.top + el.closest('.content').scrollTop : r.top;
     if (!whole(top) || !whole(r.height)) say(el, `off the pixel grid (${top.toFixed(2)}, ${r.height.toFixed(2)})`);
   }
-  for (const el of all('.btn:not(.card, .say), .seg, .select-trigger, .page input:is([type=text], [type=url], [type=password], [type=time], [type=search]:not(.search))')) {
-    if (box(el).height !== 36) say(el, `height ${box(el).height} is not 36`);
+  const rootCss = css(document.documentElement);
+  const ctrlH = parseFloat(rootCss.getPropertyValue('--control')) || 36;
+  const ctrlLgH = parseFloat(rootCss.getPropertyValue('--control-lg')) || 44;
+  for (const el of all('.btn:not(.card, .say, .lg), .seg, .select-trigger, .page input:is([type=text], [type=url], [type=password], [type=time], [type=search]:not(.search))')) {
+    if (box(el).height !== ctrlH) say(el, `height ${box(el).height} is not ${ctrlH}`);
+  }
+  for (const el of all('.btn.lg:not(.card, .say)')) {
+    if (box(el).height !== ctrlLgH) say(el, `height ${box(el).height} is not ${ctrlLgH}`);
   }
 
   // 3. What stands side by side shares its middle line.
@@ -60,6 +66,24 @@ export default function audit() {
     const last = list.at(-1);
     if (last.length < widest && !(last.length === 1 && Math.abs(box(last[0]).width - box(grid).width) < 1)) say(grid, `last row holds ${last.length} of ${widest}`);
   }
+  for (const split of all('.phi-split')) {
+    const cells = [...split.children].filter(seen);
+    if (css(split).display !== 'grid' || cells.length < 2) continue;
+    const rows = [];
+    for (const el of cells) {
+      const r = box(el), row = rows.find((g) => r.top < g.bottom - 1 && r.bottom > g.top + 1);
+      if (row) { row.top = Math.min(row.top, r.top); row.bottom = Math.max(row.bottom, r.bottom); row.els.push(el); }
+      else rows.push({ top: r.top, bottom: r.bottom, els: [el] });
+    }
+    for (const { els } of rows) {
+      if (els.length !== 2) continue;
+      const [a, b] = els.map(box).sort((x, y) => x.left - y.left);
+      const gap = b.left - a.right;
+      if (gap < 4 || Math.abs(gap - Math.round(gap / 4) * 4) > 0.5) say(split, `phi-split gap ${gap.toFixed(1)} is not a multiple of 4`);
+      const ratio = Math.max(a.width, b.width) / Math.min(a.width, b.width);
+      if (ratio < 1.45 || ratio > 1.78) say(split, `phi-split ratio ${ratio.toFixed(2)} outside 1.45-1.78`);
+    }
+  }
 
   // 5. Nested corners share a centre: inner radius = outer radius - the gap between them. Where that leaves less than
   //    8 px, the gap is wide enough that the two corners no longer read as a pair, and the inner one keeps its own.
@@ -88,8 +112,11 @@ export default function audit() {
     for (let n = el; n; n = n.parentElement) {
       const c = rgba(css(n).backgroundColor);
       if (c[3]) layers.push(c);
-      // The chosen part of a segmented control and the tab in front lie on a sliding sibling.
-      const thumb = n.matches('.seg > .on') ? n.parentElement.querySelector('.thumb') : n.matches('.tab.on') ? n.parentElement.querySelector('.pill') : null;
+      // The chosen part of a segmented control, the tab in front and the active sidebar link lie on a sliding sibling.
+      const thumb = n.matches('.seg > .on') ? n.parentElement?.querySelector('.thumb')
+        : n.matches('.tab.on') ? n.parentElement?.querySelector('.pill')
+        : n.matches('.line.on') ? n.parentElement?.querySelector('.nav-pill')
+        : null;
       if (thumb) layers.push(rgba(css(thumb).backgroundColor));
       if (layers.at(-1)?.[3] === 1) break;
     }
@@ -119,5 +146,16 @@ export default function audit() {
     if (el.scrollWidth > el.clientWidth + 1 && css(el).overflowX !== 'visible' && css(el).textOverflow !== 'ellipsis' && !el.matches('input, textarea, .progress, .avatar, .plot, .qr') && !el.closest('svg, .avatar')) say(el, `cut off by ${el.scrollWidth - el.clientWidth}`);
   }
   for (const page of all('.content')) if (page.scrollWidth > page.clientWidth) say(page, `scrolls sideways by ${page.scrollWidth - page.clientWidth}`);
+
+  // 9. No emoji or pictographic icon-substitute symbols in visible UI text: icons come from <Icon>.
+  const forbidden = /\p{Extended_Pictographic}|[\u2605\u2606\u2713\u2717\u2715]/u;
+  const flagged = new Set();
+  const uiTexts = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (uiTexts.nextNode()) {
+    const el = uiTexts.currentNode.parentElement;
+    if (!el || flagged.has(el) || !seen(el) || el.closest('svg, style, script, option')) continue;
+    const m = uiTexts.currentNode.data.match(forbidden);
+    if (m) { flagged.add(el); say(el, `emoji or symbol “${m[0]}”`); }
+  }
   return found;
 }

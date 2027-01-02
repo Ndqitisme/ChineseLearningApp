@@ -19,8 +19,10 @@
 </svelte:element>
 
 <style>
-  .set { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s4); min-height: 52px; padding: var(--s2) var(--s5); transition: color var(--quick) linear; }
+  .set { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s4); min-height: 52px; padding: var(--s2) var(--s5);
+    transition: background var(--fade) var(--ease-out, var(--ease-in)), color var(--quick) var(--ease-out, var(--ease-in)); }
   .press { cursor: pointer; }
+  .press:hover:not(.off) { background: color-mix(in srgb, var(--primary) 4%, transparent); }
   .text { flex: 1 1 136px; display: flex; flex-direction: column; min-width: 0; text-wrap: pretty; overflow-wrap: anywhere; }
   .name { font-weight: 600; }
   .control { flex: 0 1 auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); min-width: 0; }

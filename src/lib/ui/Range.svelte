@@ -14,9 +14,10 @@
     background: linear-gradient(to right, var(--primary-fill) var(--end), var(--field) 0) center / 100% 4px no-repeat;
   }
   .range::-webkit-slider-runnable-track { height: 24px; }
-  .range::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: 2px; border-radius: 50%; background: var(--surface); border: 6px solid var(--primary-fill); box-shadow: 0 0 0 2px var(--surface); transition: border-width var(--quick) var(--ease-in); }
-  .range:hover:not(:disabled)::-webkit-slider-thumb { border-width: 5px; }
-  .range:active:not(:disabled)::-webkit-slider-thumb { border-width: 7px; }
+  .range::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: 2px; border-radius: 50%; background: var(--surface); border: 6px solid var(--primary-fill); box-shadow: 0 0 0 2px var(--surface), 0 1px 4px rgb(0 0 0 / .18); transition: border-width var(--quick) var(--ease-spring), box-shadow var(--fade) var(--ease-out); }
+  :global([data-theme='dark']) .range::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--surface), 0 2px 6px rgb(0 0 0 / .45); }
+  .range:hover:not(:disabled)::-webkit-slider-thumb { border-width: 5px; box-shadow: 0 0 0 2px var(--surface), 0 2px 6px rgb(0 0 0 / .22); }
+  .range:active:not(:disabled)::-webkit-slider-thumb { border-width: 7px; transition-duration: var(--press); }
   .range:focus-visible { outline: 2px solid var(--primary-ink); outline-offset: 2px; }
   .range:disabled { cursor: default; --primary-fill: var(--field); opacity: .6; }
 </style>

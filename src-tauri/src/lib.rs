@@ -15,7 +15,7 @@ pub const PET_LABEL: &str = "pet";
 unsafe extern "C" {}
 
 const AUTOSTART_FLAG: &str = "--autostart";
-const MAIN_SIZE: (f64, f64) = (1120.0, 760.0);
+const MAIN_SIZE: (f64, f64) = (1232.0, 760.0);
 const MAIN_MIN_SIZE: (f64, f64) = (860.0, 600.0);
 
 /// Opens the learning window, creating it if it was destroyed on close.

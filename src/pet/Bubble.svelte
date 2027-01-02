@@ -16,15 +16,16 @@
     anchor: Anchor;
     starred: boolean;
     canSpeak: boolean;
-    /** false when the character is hidden: no tail pointing at her head. */
+    /** false for border skins and the peeking assistant: no side tail. */
     tail: boolean;
-    /** Tail offset from the bubble's top, CSS px (level with her eyes). */
+    /** Tail offset from the bubble's top, CSS px (when tail is shown). */
     tailTop?: number;
     showHanviet: boolean;
     showExample: boolean;
     onopen: () => void;
     onspeak: () => void;
     onsetupvoice: () => void;
+    onpractice: () => void;
     onhandledown: (e: PointerEvent) => void;
     onhandlemove: (e: PointerEvent) => void;
     onknown: () => void;
@@ -88,13 +89,24 @@
   onpointerdown={(e) => { if (!onControl(e.target)) p.onhandledown(e); }}
   onpointermove={p.onhandlemove}
 >
-  <!-- Tail outside the bubble box, in the body's fill; its base covers the body's ring and only its two slanted sides
-       are stroked. -->
+  <!-- Tail outside the bubble box, in the body's fill; hidden when `tail` is false. -->
   <svg class="tail" viewBox="0 0 15 20" aria-hidden="true"><polygon points="15,0 1.5,10 15,20" /><polyline points="12,1 1.5,10 12,19" /></svg>
   <div class="content" class:out={p.swapping}>
   <div class="meta">
     {#if topic}<span class="topic" style:--h={hueVar(topicHue(topic))}><Icon name={topic.icon} size="16px" /> {topic.title}</span>{/if}
-    {#if level}<span class="hsk" style:--h={hueVar(HSK_HUE)}>HSK {level}</span>{/if}
+    {#if (p.revealed && p.word.trap) || level}
+      <span class="meta-right">
+        {#if p.revealed && p.word.trap}
+          <button
+            class="trap-dot"
+            style:--h={hueVar(HUE_OF.trap)}
+            onclick={p.onopen}
+            title="Bẫy Hán Việt: dễ nhầm với “{p.word.trap.vi}”"
+          ><Icon name="trap" size="12px" /> Dễ nhầm</button>
+        {/if}
+        {#if level}<span class="hsk" style:--h={hueVar(HSK_HUE)}>HSK {level}</span>{/if}
+      </span>
+    {/if}
   </div>
 
   <!-- Hover pinyin stays off until the meaning is revealed, so it cannot give the answer away. -->
@@ -120,14 +132,23 @@
       <button class="known" onclick={p.onknown} title="Đánh dấu đã biết"><Icon name="done" size="16px" /> Biết rồi</button>
       <button class="star" class:on={p.starred} onclick={p.onstar} title="Lưu vào sổ tay" aria-label="Lưu vào sổ tay" aria-pressed={p.starred}><Icon name="nav-notebook" size="16px" /></button>
     </div>
-    <button
-      class="speak"
-      class:off={!p.canSpeak}
-      style:--h={hueVar(HUE_OF.listen)}
-      onclick={p.canSpeak ? p.onspeak : p.onsetupvoice}
-      title={p.canSpeak ? 'Nghe phát âm' : 'Chưa cài giọng đọc, bấm để cài'}
-      aria-label="Nghe phát âm"
-    ><Icon name="speaker" size="16px" /></button>
+    <div class="tools">
+      <button
+        class="quick-practice"
+        style:--h={hueVar(HUE_OF.practice)}
+        onclick={p.onpractice}
+        title="Luyện nhanh 2 phút"
+        aria-label="Luyện nhanh"
+      ><Icon name="nav-practice" size="16px" /></button>
+      <button
+        class="speak"
+        class:off={!p.canSpeak}
+        style:--h={hueVar(HUE_OF.listen)}
+        onclick={p.canSpeak ? p.onspeak : p.onsetupvoice}
+        title={p.canSpeak ? 'Nghe phát âm' : 'Chưa cài giọng đọc, bấm để cài'}
+        aria-label="Nghe phát âm"
+      ><Icon name="speaker" size="16px" /></button>
+    </div>
   </div>
   </div>
   <button
@@ -151,16 +172,20 @@
     background: var(--bubble-bg);
     color: var(--bubble-text);
     border-radius: var(--radius);
-    box-shadow: inset 0 0 0 2px var(--bubble-border);
+    /* Crisp 2 px ring on top of a subtle 1 px inner specular top edge. */
+    box-shadow: inset 0 0 0 2px var(--bubble-border), inset 0 3px 0 0 rgb(255 255 255 / .55);
     /* One shadow for the body and the tail together: a box-shadow ran straight past the tail. */
     filter: drop-shadow(0 2px 4px rgb(0 0 0 / .22));
     text-align: center;
     cursor: grab;
     /* No overshoot past scale 1: Chrome can keep a will-change: transform layer at a raster scale it took during the
        pop, and one above 1 was then drawn downsampled, soft. */
-    animation: pop var(--move) var(--ease-in);
+    animation: pop var(--move) var(--ease-out);
     transform-origin: top left;
     will-change: transform;
+  }
+  :global(:root[data-theme='dark']) .bubble {
+    box-shadow: inset 0 0 0 2px var(--bubble-border), inset 0 3px 0 0 rgb(255 255 255 / .08);
   }
   .bubble.right { transform-origin: top right; }
   .bubble :global(button) { cursor: pointer; }
@@ -180,7 +205,7 @@
   .bubble.right .tail { left: auto; right: -11px; transform: scaleX(-1); }
   .bubble.notail .tail { display: none; }
   /* In the bottom corner away from her, its two strokes inside the corner's curve. */
-  .grip { position: absolute; right: 0; bottom: 0; width: 20px; height: 20px; padding: 0; border: 0; background: none; color: var(--text-2); opacity: .55; touch-action: none; }
+  .grip { position: absolute; right: 0; bottom: 0; width: 20px; height: 20px; padding: 0; border: 0; background: none; color: var(--text-2); opacity: .55; touch-action: none; transition: opacity var(--fade) var(--ease-out), color var(--fade) var(--ease-out); }
   .bubble .grip { cursor: nwse-resize; }
   .bubble.right .grip { right: auto; left: 0; transform: scaleX(-1); cursor: nesw-resize; }
   .grip:hover, .grip:active, .grip:focus-visible { opacity: 1; color: var(--primary-ink); }
@@ -188,38 +213,43 @@
   .grip path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
   @keyframes pop { from { transform: scale(.9); opacity: 0; } }
 
-  .content { transition: opacity .45s ease; }
+  .content { transition: opacity var(--move) var(--ease-out); }
   .content.out { opacity: 0; pointer-events: none; }
   .meta { display: flex; justify-content: space-between; align-items: center; gap: var(--s2); min-height: 20px; font-size: 12px; line-height: 16px; font-weight: 700; }
+  .meta-right { display: inline-flex; align-items: center; gap: var(--s1); flex: none; margin-left: auto; }
   /* Small text in a hue is mixed toward the text colour so it keeps 4.5:1 on the bubble and on its tint. */
   .topic { display: inline-flex; align-items: center; gap: var(--s1); min-width: 0; text-align: left; color: color-mix(in srgb, var(--h) 60%, var(--bubble-text)); }
-  .hsk { flex: none; margin-left: auto; padding: 2px var(--s2); border-radius: 10px; background: color-mix(in srgb, var(--h) 12%, var(--bubble-bg)); color: color-mix(in srgb, var(--h) 55%, var(--bubble-text)); }
+  .trap-dot { display: inline-flex; align-items: center; gap: 3px; border: 0; padding: 2px 6px; border-radius: 10px; font-size: 11px; line-height: 16px; font-weight: 700; white-space: nowrap; background: color-mix(in srgb, var(--h) 14%, var(--bubble-bg)); color: color-mix(in srgb, var(--h) 55%, var(--bubble-text)); transition: background var(--fade) var(--ease-out), transform var(--press) var(--ease-spring); }
+  .trap-dot:hover { background: color-mix(in srgb, var(--h) 24%, var(--bubble-bg)); }
+  .trap-dot:active { transform: scale(.94); }
+  .hsk { flex: none; padding: 2px var(--s2); border-radius: 10px; background: color-mix(in srgb, var(--h) 12%, var(--bubble-bg)); color: color-mix(in srgb, var(--h) 55%, var(--bubble-text)); }
   .head { display: flex; align-items: center; justify-content: center; margin-top: var(--s1); }
-  .hanzi { display: block; padding: 0 var(--s2); border: 0; border-radius: var(--r-control); background: none; font-size: 48px; line-height: 56px; color: var(--bubble-text); transition: background var(--fade) linear; }
+  .hanzi { display: block; padding: 0 var(--s2); border: 0; border-radius: var(--r-control); background: none; font-size: 48px; line-height: 56px; color: var(--bubble-text); transition: background var(--fade) var(--ease-out), transform var(--press) var(--ease-spring); }
   .hanzi.long { font-size: 32px; line-height: 40px; }
   .hanzi:hover { background: color-mix(in srgb, var(--primary) 12%, transparent); }
-  .hanzi:active { background: color-mix(in srgb, var(--primary) 20%, transparent); }
-  .reveal { animation: reveal var(--move) var(--ease-in); }
+  .hanzi:active { background: color-mix(in srgb, var(--primary) 20%, transparent); transform: scale(.98); }
+  .reveal { animation: reveal var(--move) var(--ease-out); }
   @keyframes reveal { from { opacity: 0; transform: translateY(4px); } }
   .pinyin { font-size: 16px; line-height: 24px; }
   .vi { font-weight: 800; font-size: 20px; line-height: 24px; text-wrap: balance; }
   .hv, .ex-vi { color: color-mix(in srgb, var(--text-2) 60%, var(--bubble-text)); }
   .hv { margin-top: var(--s1); font-size: 14px; line-height: 20px; }
-  .ex { margin-top: var(--s2); padding-top: var(--s2); box-shadow: inset 0 1px 0 var(--border); font-size: 12px; line-height: 20px; }
-  .ex .han { font-size: 16px; line-height: 24px; }
+  .ex { margin-top: var(--s2); padding: var(--s2) var(--s3); border-radius: var(--r-control); background: color-mix(in srgb, var(--surface-2) 65%, var(--bubble-bg)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--border) 70%, transparent); font-size: 12px; line-height: 20px; }
+  .ex .han { font-size: 16px; line-height: 28px; }
 
   /* The controls share one height, and both ends sit 16 px in from the bubble's edge. */
   .actions { display: flex; justify-content: space-between; align-items: center; margin-top: var(--s3); }
-  .marks { display: flex; gap: var(--s2); }
-  .marks button, .speak, .guess { display: inline-flex; align-items: center; justify-content: center; gap: var(--s1); height: var(--part); min-width: var(--part); padding: 0; border: 0; border-radius: var(--r-control); font-size: 12px; line-height: 16px; font-weight: 700; transition: background var(--fade) linear, transform var(--quick) var(--ease-in); }
-  :is(.marks button, .speak, .guess) { --c: var(--text-2); background: color-mix(in srgb, var(--c) 12%, var(--bubble-bg)); color: color-mix(in srgb, var(--c) 60%, var(--bubble-text)); }
-  :is(.marks button, .speak, .guess):hover { background: color-mix(in srgb, var(--c) 24%, var(--bubble-bg)); }
-  :is(.marks button, .speak):active { transform: scale(.94); }
+  .marks, .tools { display: flex; gap: var(--s2); }
+  .marks button, .tools button, .guess { display: inline-flex; align-items: center; justify-content: center; gap: var(--s1); height: var(--part); min-width: var(--part); padding: 0; border: 0; border-radius: var(--r-control); font-size: 12px; line-height: 16px; font-weight: 700; transition: background var(--fade) var(--ease-out), color var(--fade) var(--ease-out), transform var(--press) var(--ease-spring); }
+  :is(.marks button, .tools button, .guess) { --c: var(--text-2); background: color-mix(in srgb, var(--c) 12%, var(--bubble-bg)); color: color-mix(in srgb, var(--c) 60%, var(--bubble-text)); }
+  :is(.marks button, .tools button, .guess):hover { background: color-mix(in srgb, var(--c) 24%, var(--bubble-bg)); }
+  :is(.marks button, .tools button, .guess):active { transform: scale(.94); }
   .marks .known { --c: var(--good); padding: 0 10px 0 var(--s2); }
   .marks .star.on { --c: var(--hue-amber); background: var(--c); color: var(--bubble-bg); }
+  .quick-practice { --c: var(--h); }
   .speak:not(.off) { --c: var(--h); }
   .guess { --c: var(--primary); margin-top: var(--s2); padding: 0 var(--s3); color: var(--bubble-text); font-weight: 600; }
   .guess b { color: color-mix(in srgb, var(--primary-ink) 80%, var(--bubble-text)); }
-  .hanzi:focus-visible, .guess:focus-visible, .speak:focus-visible, .marks button:focus-visible { outline: 2px solid var(--primary-ink); outline-offset: 2px; }
+  .hanzi:focus-visible, .guess:focus-visible, .trap-dot:focus-visible, .tools button:focus-visible, .marks button:focus-visible { outline: 2px solid var(--primary-ink); outline-offset: 2px; }
   .grip:focus-visible { outline: 2px solid var(--primary-ink); outline-offset: -2px; border-radius: 6px; }
 </style>

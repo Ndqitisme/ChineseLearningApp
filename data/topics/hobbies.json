@@ -320,6 +320,106 @@
         "py": "Yéye měi tiān hé péngyou xiàqí.",
         "vi": "Ngày nào ông cũng chơi cờ với bạn."
       }
+    },
+    {
+      "hanzi": "追剧",
+      "pinyin": "zhuījù",
+      "vi": "cày phim, theo dõi phim bộ",
+      "ex": {
+        "zh": "周末在家吃零食追剧真爽。",
+        "py": "Zhōumò zài jiā chī língshí zhuījù zhēn shuǎng.",
+        "vi": "Cuối tuần ở nhà ăn vặt cày phim thật đã."
+      }
+    },
+    {
+      "hanzi": "露营",
+      "pinyin": "lùyíng",
+      "vi": "cắm trại",
+      "ex": {
+        "zh": "秋天天气凉快，很适合去露营。",
+        "py": "Qiūtiān tiānqì liángkuai, hěn shìhé qù lùyíng.",
+        "vi": "Mùa thu trời mát mẻ, rất thích hợp đi cắm trại."
+      }
+    },
+    {
+      "hanzi": "瑜伽",
+      "pinyin": "yújiā",
+      "vi": "yoga",
+      "ex": {
+        "zh": "她下班后常在家练瑜伽。",
+        "py": "Tā xiàbān hòu cháng zài jiā liàn yújiā.",
+        "vi": "Tan làm chị ấy thường tập yoga ở nhà."
+      }
+    },
+    {
+      "hanzi": "骑行",
+      "pinyin": "qíxíng",
+      "vi": "đạp xe thể thao, đạp xe dạo",
+      "ex": {
+        "zh": "周末我喜欢沿着湖边骑行。",
+        "py": "Zhōumò wǒ xǐhuan yánzhe húbiān qíxíng.",
+        "vi": "Cuối tuần tôi thích đạp xe dọc bờ hồ."
+      }
+    },
+    {
+      "hanzi": "摄影",
+      "pinyin": "shèyǐng",
+      "vi": "nhiếp ảnh, chụp ảnh nghệ thuật",
+      "ex": {
+        "zh": "他对街头摄影特别感兴趣。",
+        "py": "Tā duì jiētóu shèyǐng tèbié gǎn xìngqù.",
+        "vi": "Anh ấy đặc biệt hứng thú với nhiếp ảnh đường phố."
+      }
+    },
+    {
+      "hanzi": "剪辑",
+      "pinyin": "jiǎnjí",
+      "vi": "dựng phim, biên tập video",
+      "ex": {
+        "zh": "我正在学怎么剪辑短视频。",
+        "py": "Wǒ zhèngzài xué zěnme jiǎnjí duǎnshìpín.",
+        "vi": "Tôi đang học cách dựng video ngắn."
+      }
+    },
+    {
+      "hanzi": "展览",
+      "pinyin": "zhǎnlǎn",
+      "vi": "triển lãm",
+      "ex": {
+        "zh": "博物馆这周有个艺术展览。",
+        "py": "Bówùguǎn zhè zhōu yǒu ge yìshù zhǎnlǎn.",
+        "vi": "Bảo tàng tuần này có một triển lãm nghệ thuật."
+      }
+    },
+    {
+      "hanzi": "门票",
+      "pinyin": "ménpiào",
+      "vi": "vé vào cửa",
+      "ex": {
+        "zh": "景点门票需要提前在网上买。",
+        "py": "Jǐngdiǎn ménpiào xūyào tíqián zài wǎngshàng mǎi.",
+        "vi": "Vé vào điểm tham quan cần đặt mua trước trên mạng."
+      }
+    },
+    {
+      "hanzi": "动漫",
+      "pinyin": "dòngmàn",
+      "vi": "hoạt hình và truyện tranh",
+      "ex": {
+        "zh": "弟弟从小就爱看日本动漫。",
+        "py": "Dìdi cóngxiǎo jiù ài kàn Rìběn dòngmàn.",
+        "vi": "Em trai từ nhỏ đã thích xem hoạt hình truyện tranh Nhật."
+      }
+    },
+    {
+      "hanzi": "自拍",
+      "pinyin": "zìpāi",
+      "vi": "chụp ảnh tự sướng (selfie)",
+      "ex": {
+        "zh": "风景这么好，大家来张自拍吧！",
+        "py": "Fēngjǐng zhème hǎo, dàjiā lái zhāng zìpāi ba!",
+        "vi": "Cảnh đẹp thế này, mọi người chụp kiểu tự sướng đi!"
+      }
     }
   ]
 }

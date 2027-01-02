@@ -320,6 +320,146 @@
         "py": "Wǒ mílù le, zhè shì nǎr?",
         "vi": "Tôi bị lạc rồi, đây là đâu vậy?"
       }
+    },
+    {
+      "hanzi": "导航",
+      "pinyin": "dǎoháng",
+      "vi": "dẫn đường, định vị",
+      "ex": {
+        "zh": "不认识路就打开手机导航吧。",
+        "py": "Bú rènshi lù jiù dǎkāi shǒujī dǎoháng ba.",
+        "vi": "Không biết đường thì mở dẫn đường trên điện thoại đi."
+      }
+    },
+    {
+      "hanzi": "网约车",
+      "pinyin": "wǎngyuēchē",
+      "vi": "xe công nghệ, xe đặt qua app",
+      "ex": {
+        "zh": "现在用手机叫网约车很方便。",
+        "py": "Xiànzài yòng shǒujī jiào wǎngyuēchē hěn fāngbiàn.",
+        "vi": "Bây giờ đặt xe công nghệ qua điện thoại rất tiện."
+      }
+    },
+    {
+      "hanzi": "拼车",
+      "pinyin": "pīnchē",
+      "vi": "đi chung xe, ghép xe",
+      "ex": {
+        "zh": "去机场挺远，咱们拼车便宜点。",
+        "py": "Qù jīchǎng tǐng yuǎn, zánmen pīnchē piányi diǎn.",
+        "vi": "Ra sân bay khá xa, mình ghép xe cho rẻ hơn chút."
+      }
+    },
+    {
+      "hanzi": "安检",
+      "pinyin": "ānjiǎn",
+      "vi": "kiểm tra an ninh",
+      "ex": {
+        "zh": "过安检时请把电脑拿出来。",
+        "py": "Guò ānjiǎn shí qǐng bǎ diànnǎo náchūlái.",
+        "vi": "Khi qua cửa an ninh vui lòng lấy máy tính ra."
+      }
+    },
+    {
+      "hanzi": "登机牌",
+      "pinyin": "dēngjīpái",
+      "vi": "thẻ lên máy bay",
+      "ex": {
+        "zh": "请收好护照和登机牌。",
+        "py": "Qǐng shōuhǎo hùzhào hé dēngjīpái.",
+        "vi": "Vui lòng cất kỹ hộ chiếu và thẻ lên máy bay."
+      }
+    },
+    {
+      "hanzi": "登机口",
+      "pinyin": "dēngjīkǒu",
+      "vi": "cửa lên máy bay",
+      "ex": {
+        "zh": "我们的登机口在二号航站楼。",
+        "py": "Wǒmen de dēngjīkǒu zài èr hào hángzhànlóu.",
+        "vi": "Cửa lên máy bay của chúng ta ở nhà ga số 2."
+      }
+    },
+    {
+      "hanzi": "值机",
+      "pinyin": "zhíjī",
+      "vi": "làm thủ tục bay (check-in)",
+      "ex": {
+        "zh": "提前在网上值机能省很多时间。",
+        "py": "Tíqián zài wǎngshàng zhíjī néng shěng hěn duō shíjiān.",
+        "vi": "Làm thủ tục bay online trước giúp tiết kiệm nhiều thời gian."
+      }
+    },
+    {
+      "hanzi": "托运",
+      "pinyin": "tuōyùn",
+      "vi": "ký gửi (hành lý, hàng hóa)",
+      "ex": {
+        "zh": "大箱子太重了，需要办理托运。",
+        "py": "Dà xiāngzi tài zhòng le, xūyào bànlǐ tuōyùn.",
+        "vi": "Vali to nặng quá, cần làm thủ tục ký gửi."
+      }
+    },
+    {
+      "hanzi": "延误",
+      "pinyin": "yánwù",
+      "vi": "trễ chuyến, chậm trễ (delay)",
+      "ex": {
+        "zh": "因为下大雨，航班延误一小时。",
+        "py": "Yīnwèi xià dàyǔ, hángbān yánwù yì xiǎoshí.",
+        "vi": "Do mưa lớn nên chuyến bay bị trễ một tiếng."
+      }
+    },
+    {
+      "hanzi": "改签",
+      "pinyin": "gǎiqiān",
+      "vi": "đổi vé, đổi chuyến",
+      "ex": {
+        "zh": "没赶上火车，我得去改签。",
+        "py": "Méi gǎnshàng huǒchē, wǒ děi qù gǎiqiān.",
+        "vi": "Không kịp chuyến tàu rồi, tôi phải đi đổi vé."
+      }
+    },
+    {
+      "hanzi": "退票",
+      "pinyin": "tuìpiào",
+      "vi": "trả vé, hoàn vé",
+      "ex": {
+        "zh": "行程取消了，手机上就能退票。",
+        "py": "Xíngchéng qǔxiāo le, shǒujī shang jiù néng tuìpiào.",
+        "vi": "Lịch trình bị hủy rồi, trả vé ngay trên điện thoại được."
+      }
+    },
+    {
+      "hanzi": "驾照",
+      "pinyin": "jiàzhào",
+      "vi": "bằng lái xe",
+      "ex": {
+        "zh": "他刚考到驾照，还不敢上高速。",
+        "py": "Tā gāng kǎodào jiàzhào, hái bù gǎn shàng gāosù.",
+        "vi": "Anh ấy vừa thi đỗ bằng lái, vẫn chưa dám lên cao tốc."
+      }
+    },
+    {
+      "hanzi": "安全带",
+      "pinyin": "ānquándài",
+      "vi": "dây an toàn",
+      "ex": {
+        "zh": "坐后排也要系好安全带。",
+        "py": "Zuò hòupái yě yào jìhǎo ānquándài.",
+        "vi": "Ngồi hàng ghế sau cũng phải thắt dây an toàn."
+      }
+    },
+    {
+      "hanzi": "高峰期",
+      "pinyin": "gāofēngqī",
+      "vi": "giờ cao điểm",
+      "ex": {
+        "zh": "早晚高峰期坐地铁比开车快。",
+        "py": "Zǎowǎn gāofēngqī zuò dìtiě bǐ kāichē kuài.",
+        "vi": "Giờ cao điểm sáng tối đi tàu điện nhanh hơn lái xe."
+      }
     }
   ]
 }

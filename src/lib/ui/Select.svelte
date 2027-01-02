@@ -11,6 +11,7 @@
 
   const id = `select-${Math.random().toString(36).slice(2, 9)}`;
   let open = $state(false);
+  let up = $state(false);
   let active = $state(0);
   let root: HTMLDivElement;
   let trigger: HTMLButtonElement;
@@ -22,6 +23,10 @@
   const current = $derived(options[selectedIndex]?.label ?? '');
 
   function show() {
+    const r = trigger.getBoundingClientRect();
+    const below = innerHeight - r.bottom;
+    const above = r.top;
+    up = below < 240 && above > below;
     active = selectedIndex;
     open = true;
     queueMicrotask(() => { panel?.focus(); scrollActive(); });
@@ -95,6 +100,7 @@
   {#if open}
     <div
       class="panel"
+      class:up
       role="listbox"
       {id}
       tabindex="-1"
@@ -131,11 +137,12 @@
   .sizer { display: grid; visibility: hidden; height: 0; overflow: hidden; }
   .sizer > span { grid-area: 1 / 1; }
   .select-trigger:disabled { color: var(--text-2); cursor: default; box-shadow: inset 0 0 0 1px var(--border); }
-  .panel { position: absolute; z-index: 30; top: calc(100% + 4px); left: 0; width: 100%; max-height: 228px; overflow-y: auto; padding: var(--s1); border-radius: var(--r-control); background: var(--surface); box-shadow: inset 0 0 0 1px var(--border), var(--lift); outline: none; animation: open var(--quick) var(--ease-in); }
-  @keyframes open { from { opacity: 0; transform: translateY(-4px); } }
+  .panel { position: absolute; z-index: 30; top: calc(100% + 4px); left: 0; width: 100%; max-height: 228px; overflow-y: auto; padding: var(--s1); border-radius: var(--r-control); background: var(--surface); box-shadow: inset 0 1px 0 rgb(255 255 255 / .09), inset 0 0 0 1px var(--border), var(--lift); outline: none; transform-origin: top center; --slide: -4px; animation: open var(--quick) var(--ease-out); }
+  .panel.up { top: auto; bottom: calc(100% + 4px); transform-origin: bottom center; --slide: 4px; }
+  @keyframes open { from { opacity: 0; transform: translateY(var(--slide)) scale(.97); } }
   /* 4 + 8 = the trigger's 12: a label in the list stands right under the chosen one. */
-  .option { padding: 6px var(--s2); border-radius: var(--r-part); font-size: 14px; line-height: 20px; white-space: nowrap; cursor: pointer; }
+  .option { padding: 6px var(--s2); border-radius: var(--r-part); font-size: var(--fs-sm); line-height: var(--lh-sm); white-space: nowrap; cursor: pointer; transition: background var(--fade) var(--ease-out); }
   .option.active { background: color-mix(in srgb, var(--primary) 12%, transparent); }
-  .option.selected { background: var(--primary); color: var(--on-primary); font-weight: 700; }
+  .option.selected { background: var(--primary); color: var(--on-primary); font-weight: var(--fw-strong); }
   .panel:focus-visible .option.active { outline: 2px solid var(--primary-ink); outline-offset: -2px; }
 </style>

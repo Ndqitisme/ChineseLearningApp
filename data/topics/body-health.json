@@ -320,6 +320,186 @@
         "py": "Wǒ duì hǎixiān guòmǐn.",
         "vi": "Tôi bị dị ứng hải sản."
       }
+    },
+    {
+      "hanzi": "嗓子疼",
+      "pinyin": "sǎngzi téng",
+      "vi": "đau họng",
+      "ex": {
+        "zh": "我最近嗓子疼，说不出话。",
+        "py": "Wǒ zuìjìn sǎngzi téng, shuōbuchū huà.",
+        "vi": "Dạo này tôi đau họng, nói không ra tiếng."
+      }
+    },
+    {
+      "hanzi": "头晕",
+      "pinyin": "tóuyūn",
+      "vi": "chóng mặt, hoa mắt",
+      "ex": {
+        "zh": "熬夜太晚，早上有点儿头晕。",
+        "py": "Áoyè tài wǎn, zǎoshang yǒudiǎnr tóuyūn.",
+        "vi": "Thức khuya quá nên sáng nay hơi chóng mặt."
+      }
+    },
+    {
+      "hanzi": "拉肚子",
+      "pinyin": "lā dùzi",
+      "vi": "tiêu chảy, đau bụng đi ngoài",
+      "ex": {
+        "zh": "吃坏了东西，昨晚一直拉肚子。",
+        "py": "Chīhuàile dōngxi, zuówǎn yìzhí lā dùzi.",
+        "vi": "Ăn phải đồ hỏng nên tối qua bị tiêu chảy suốt."
+      }
+    },
+    {
+      "hanzi": "胃疼",
+      "pinyin": "wèi téng",
+      "vi": "đau dạ dày",
+      "ex": {
+        "zh": "不吃早饭很容易引起胃疼。",
+        "py": "Bù chī zǎofàn hěn róngyì yǐnqǐ wèi téng.",
+        "vi": "Bỏ bữa sáng rất dễ bị đau dạ dày."
+      }
+    },
+    {
+      "hanzi": "失眠",
+      "pinyin": "shīmián",
+      "vi": "mất ngủ",
+      "ex": {
+        "zh": "喝浓茶以后晚上经常失眠。",
+        "py": "Hē nóngchá yǐhòu wǎnshang jīngcháng shīmián.",
+        "vi": "Sau khi uống trà đặc tối hay bị mất ngủ."
+      }
+    },
+    {
+      "hanzi": "上火",
+      "pinyin": "shànghuǒ",
+      "vi": "nóng trong người",
+      "ex": {
+        "zh": "辣的吃多了，我有点儿上火。",
+        "py": "Là de chī duō le, wǒ yǒudiǎnr shànghuǒ.",
+        "vi": "Ăn đồ cay nhiều quá, tôi hơi bị nóng trong."
+      }
+    },
+    {
+      "hanzi": "门诊",
+      "pinyin": "ménzhěn",
+      "vi": "phòng khám ngoại trú",
+      "ex": {
+        "zh": "这家医院周末也开普通门诊。",
+        "py": "Zhè jiā yīyuàn zhōumò yě kāi pǔtōng ménzhěn.",
+        "vi": "Bệnh viện này cuối tuần vẫn mở khám ngoại trú."
+      }
+    },
+    {
+      "hanzi": "急诊",
+      "pinyin": "jízhěn",
+      "vi": "cấp cứu, phòng cấp cứu",
+      "ex": {
+        "zh": "他半夜发高烧，马上去挂急诊。",
+        "py": "Tā bànyè fā gāoshāo, mǎshàng qù guà jízhěn.",
+        "vi": "Nửa đêm anh ấy sốt cao, phải đi cấp cứu ngay."
+      }
+    },
+    {
+      "hanzi": "住院",
+      "pinyin": "zhùyuàn",
+      "vi": "nhập viện, nằm viện",
+      "ex": {
+        "zh": "情况不算严重，不用住院。",
+        "py": "Qíngkuàng bú suàn yánzhòng, búyòng zhùyuàn.",
+        "vi": "Tình hình không nghiêm trọng lắm, không cần nhập viện."
+      }
+    },
+    {
+      "hanzi": "医保",
+      "pinyin": "yībǎo",
+      "vi": "bảo hiểm y tế",
+      "ex": {
+        "zh": "结账的时候可以刷医保卡。",
+        "py": "Jiézhàng de shíhou kěyǐ shuā yībǎo kǎ.",
+        "vi": "Lúc thanh toán có thể quẹt thẻ bảo hiểm y tế."
+      }
+    },
+    {
+      "hanzi": "处方",
+      "pinyin": "chǔfāng",
+      "vi": "đơn thuốc, toa thuốc",
+      "ex": {
+        "zh": "请拿这张处方去一楼取药。",
+        "py": "Qǐng ná zhè zhāng chǔfāng qù yīlóu qǔ yào.",
+        "vi": "Vui lòng mang đơn thuốc này xuống tầng một lấy thuốc."
+      }
+    },
+    {
+      "hanzi": "化验",
+      "pinyin": "huàyàn",
+      "vi": "xét nghiệm",
+      "ex": {
+        "zh": "医生让我先去抽血化验。",
+        "py": "Yīshēng ràng wǒ xiān qù chōuxuè huàyàn.",
+        "vi": "Bác sĩ bảo tôi đi lấy máu xét nghiệm trước."
+      }
+    },
+    {
+      "hanzi": "体检",
+      "pinyin": "tǐjiǎn",
+      "vi": "khám sức khỏe tổng quát",
+      "ex": {
+        "zh": "公司每年秋天都安排体检。",
+        "py": "Gōngsī měinián qiūtiān dōu ānpái tǐjiǎn.",
+        "vi": "Mùa thu hằng năm công ty đều tổ chức khám sức khỏe."
+      }
+    },
+    {
+      "hanzi": "输液",
+      "pinyin": "shūyè",
+      "vi": "truyền dịch, truyền nước",
+      "ex": {
+        "zh": "高烧不退，只好在医院输液。",
+        "py": "Gāoshāo bú tuì, zhǐhǎo zài yīyuàn shūyè.",
+        "vi": "Sốt cao không hạ, đành phải truyền dịch ở viện."
+      }
+    },
+    {
+      "hanzi": "止痛药",
+      "pinyin": "zhǐtòngyào",
+      "vi": "thuốc giảm đau",
+      "ex": {
+        "zh": "牙疼得睡不着，吃片止痛药吧。",
+        "py": "Yá téng de shuìbuzháo, chī piàn zhǐtòngyào ba.",
+        "vi": "Đau răng không ngủ được, uống viên thuốc giảm đau đi."
+      }
+    },
+    {
+      "hanzi": "消炎药",
+      "pinyin": "xiāoyányào",
+      "vi": "thuốc kháng viêm",
+      "ex": {
+        "zh": "消炎药一定要饭后再吃。",
+        "py": "Xiāoyányào yídìng yào fànhòu zài chī.",
+        "vi": "Thuốc kháng viêm nhất định phải uống sau khi ăn."
+      }
+    },
+    {
+      "hanzi": "体温计",
+      "pinyin": "tǐwēnjì",
+      "vi": "nhiệt kế, cặp nhiệt độ",
+      "ex": {
+        "zh": "感觉发烧了，快用体温计量一下。",
+        "py": "Gǎnjué fāshāo le, kuài yòng tǐwēnjì liáng yíxià.",
+        "vi": "Thấy như bị sốt rồi, mau dùng nhiệt kế đo thử đi."
+      }
+    },
+    {
+      "hanzi": "口罩",
+      "pinyin": "kǒuzhào",
+      "vi": "khẩu trang",
+      "ex": {
+        "zh": "感冒出门时请戴好口罩。",
+        "py": "Gǎnmào chūmén shí qǐng dàihǎo kǒuzhào.",
+        "vi": "Khi bị cảm ra ngoài nhớ đeo khẩu trang cẩn thận."
+      }
     }
   ]
 }

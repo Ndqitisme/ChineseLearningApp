@@ -1,9 +1,9 @@
-// HSK 4–6 surfaces at the minimum (860x600) and default (1120x760) window sizes, light and dark:
-// no horizontal scroll, nothing pokes out of the window, and text keeps contrast.
+// HSK 4–6 surfaces at the minimum (860x600), 1120x760 and golden default (1232x760) window sizes,
+// light and dark: no horizontal scroll, nothing pokes out of the window, and text keeps contrast.
 import { mkdirSync } from 'node:fs';
 
 export const seed = { 'settings.json': { settings: { hskOpen: 6, hsk: [1], settingsVersion: 3, onboarded: true, mode: 'light' } } };
-const SIZES = [{ width: 860, height: 600 }, { width: 1120, height: 760 }];
+const SIZES = [{ width: 860, height: 600 }, { width: 1120, height: 760 }, { width: 1232, height: 760 }];
 const PAGES = ['#/topics', '#/hsk/5', '#/quiz/meaning/hsk/6/1', '#/quiz/hanzi/hsk/4/3', '#/word/激烈', '#/word/嘴巴', '#/word/一般来说', '#/write/hsk/6/2', '#/tones/hsk/4', '#/search/lihai', '#/settings/hsk'];
 const OUT = '.cache/e2e/content-layout/pages';
 

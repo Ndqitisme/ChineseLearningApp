@@ -59,14 +59,39 @@ export default async function (t) {
   });
 
   await t.step('the divider moves by keyboard and keeps both panes usable', async () => {
+    const widths = () => main.$$eval('.pane', (ps) => ps.map((p) => p.getBoundingClientRect().width));
+    const settled = () => main.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+    const waitRatio = (want, label) => main.waitForFunction(
+      (target) => {
+        const [a, b] = [...document.querySelectorAll('.pane')].map((p) => p.getBoundingClientRect().width);
+        return b > 0 && Math.abs(a / (a + b) - target) < 0.01;
+      },
+      { timeout: 3000 },
+      want,
+    ).catch(async () => {
+      const [a, b] = await widths();
+      t.assert(false, `${label}: ${a} and ${b}`);
+    });
+
+    await waitRatio(0.618, 'default golden split');
+    const [a0, b0] = await widths();
+    t.assert(a0 > b0, `default golden split ${a0} and ${b0}`);
     await main.focus('.divider');
     await main.keyboard.press('ArrowLeft');
     await main.keyboard.press('ArrowLeft');
-    const widths = () => main.$$eval('.pane', (ps) => ps.map((p) => p.getBoundingClientRect().width));
-    const [a, b] = await widths();
-    t.assert(a < b, `panes ${a} and ${b}`);
+    await settled();
+    const [a1, b1] = await widths();
+    t.assert(a1 < a0 && b1 > b0, `panes ${a1} / ${b1} from ${a0} / ${b0}`);
     await main.keyboard.press('Home');
-    t.assert((await widths())[0] >= 359, `smallest pane ${(await widths())[0]}`);
+    await settled();
+    const [aMin] = await widths();
+    t.assert(aMin >= 359 && aMin < a1, `smallest pane ${aMin} (was ${a1})`);
+    await main.click('.divider', { count: 2 });
+    await waitRatio(0.618, 'golden split');
+    await main.click('.divider', { count: 2 });
+    await waitRatio(0.5, 'even split');
+    await main.click('.divider', { count: 2 });
+    await waitRatio(0.618, 'golden split again');
   });
 
   await t.step('the next start brings the panes, tabs and search back', async () => {

@@ -1,0 +1,405 @@
+{
+  "id": "housing-utilities",
+  "words": [
+    {
+      "hanzi": "租房",
+      "pinyin": "zūfáng",
+      "vi": "thuê nhà; thuê phòng",
+      "ex": {
+        "zh": "毕业后我在公司附近租房住。",
+        "py": "Bìyè hòu wǒ zài gōngsī fùjìn zūfáng zhù.",
+        "vi": "Tốt nghiệp xong tôi thuê nhà ở gần công ty."
+      }
+    },
+    {
+      "hanzi": "房东",
+      "pinyin": "fángdōng",
+      "vi": "chủ nhà (cho thuê)",
+      "ex": {
+        "zh": "我们的房东人很好，很热情。",
+        "py": "Wǒmen de fángdōng rén hěn hǎo, hěn rèqíng.",
+        "vi": "Chủ nhà của chúng tôi rất tốt bụng và nhiệt tình."
+      }
+    },
+    {
+      "hanzi": "房客",
+      "pinyin": "fángkè",
+      "vi": "người thuê nhà",
+      "ex": {
+        "zh": "上一个房客把屋子打扫得很干净。",
+        "py": "Shàng yí ge fángkè bǎ wūzi dǎsǎo de hěn gānjìng.",
+        "vi": "Người thuê trước dọn dẹp căn phòng rất sạch sẽ."
+      }
+    },
+    {
+      "hanzi": "中介",
+      "pinyin": "zhōngjiè",
+      "vi": "môi giới nhà đất",
+      "ex": {
+        "zh": "找中介看房一般要收中介费。",
+        "py": "Zhǎo zhōngjiè kànfáng yìbān yào shōu zhōngjièfèi.",
+        "vi": "Nhờ môi giới dẫn xem nhà thường mất phí môi giới."
+      }
+    },
+    {
+      "hanzi": "押金",
+      "pinyin": "yājīn",
+      "vi": "tiền đặt cọc",
+      "ex": {
+        "zh": "租房通常要押一付三交押金。",
+        "py": "Zūfáng tōngcháng yào yā yī fù sān jiāo yājīn.",
+        "vi": "Thuê nhà thường phải đặt cọc một tháng, trả trước ba tháng."
+      }
+    },
+    {
+      "hanzi": "合租",
+      "pinyin": "hézū",
+      "vi": "thuê chung nhà; ở ghép",
+      "ex": {
+        "zh": "和朋友合租能省不少房租。",
+        "py": "Hé péngyou hézū néng shěng bùshǎo fángzū.",
+        "vi": "Thuê nhà ở ghép với bạn tiết kiệm được khá nhiều tiền nhà."
+      }
+    },
+    {
+      "hanzi": "整租",
+      "pinyin": "zhěngzū",
+      "vi": "thuê nguyên căn",
+      "ex": {
+        "zh": "一家人住还是整租比较方便。",
+        "py": "Yì jiā rén zhù háishi zhěngzū bǐjiào fāngbiàn.",
+        "vi": "Cả gia đình ở thì thuê nguyên căn vẫn tiện hơn."
+      }
+    },
+    {
+      "hanzi": "租房合同",
+      "pinyin": "zūfáng hétong",
+      "vi": "hợp đồng thuê nhà",
+      "ex": {
+        "zh": "签租房合同前一定要看清条款。",
+        "py": "Qiān zūfáng hétong qián yídìng yào kànqīng tiáokuǎn.",
+        "vi": "Trước khi ký hợp đồng thuê nhà nhất định phải đọc kỹ điều khoản."
+      }
+    },
+    {
+      "hanzi": "续租",
+      "pinyin": "xùzū",
+      "vi": "gia hạn thuê nhà",
+      "ex": {
+        "zh": "这套房子住得舒服，我打算续租。",
+        "py": "Zhè tào fángzi zhù de shūfu, wǒ dǎsuàn xùzū.",
+        "vi": "Căn hộ này ở thoải mái nên tôi định gia hạn thuê tiếp."
+      }
+    },
+    {
+      "hanzi": "退租",
+      "pinyin": "tuìzū",
+      "vi": "trả phòng; chấm dứt thuê",
+      "ex": {
+        "zh": "提前一个月告诉房东要退租。",
+        "py": "Tíqián yí ge yuè gàosu fángdōng yào tuìzū.",
+        "vi": "Báo trước cho chủ nhà một tháng là sẽ trả phòng."
+      }
+    },
+    {
+      "hanzi": "水电费",
+      "pinyin": "shuǐdiànfèi",
+      "vi": "tiền điện nước",
+      "ex": {
+        "zh": "每个月的水电费在手机上交。",
+        "py": "Měi ge yuè de shuǐdiànfèi zài shǒujī shang jiāo.",
+        "vi": "Tiền điện nước hằng tháng đóng ngay trên điện thoại."
+      }
+    },
+    {
+      "hanzi": "物业费",
+      "pinyin": "wùyèfèi",
+      "vi": "phí quản lý chung cư",
+      "ex": {
+        "zh": "这里的房租包含物业费吗？",
+        "py": "Zhèli de fángzū bāohán wùyèfèi ma?",
+        "vi": "Tiền thuê nhà ở đây đã bao gồm phí quản lý chưa?"
+      }
+    },
+    {
+      "hanzi": "宽带",
+      "pinyin": "kuāndài",
+      "vi": "mạng internet cáp quang",
+      "ex": {
+        "zh": "搬进来第一天就装好了宽带。",
+        "py": "Bānjìnlái dì yī tiān jiù zhuānghǎo le kuāndài.",
+        "vi": "Ngày đầu chuyển vào là lắp xong mạng cáp quang luôn."
+      }
+    },
+    {
+      "hanzi": "暖气",
+      "pinyin": "nuǎnqì",
+      "vi": "hệ thống sưởi ấm",
+      "ex": {
+        "zh": "北方冬天家里都有暖气。",
+        "py": "Běifāng dōngtiān jiāli dōu yǒu nuǎnqì.",
+        "vi": "Mùa đông miền Bắc trong nhà đều có hệ thống sưởi."
+      }
+    },
+    {
+      "hanzi": "燃气",
+      "pinyin": "ránqì",
+      "vi": "khí ga; gas đun nấu",
+      "ex": {
+        "zh": "出门前记得检查燃气关好没有。",
+        "py": "Chūmén qián jìde jiǎnchá ránqì guānhǎo méiyǒu.",
+        "vi": "Trước khi ra khỏi nhà nhớ kiểm tra xem đã khóa ga chưa."
+      }
+    },
+    {
+      "hanzi": "热水器",
+      "pinyin": "rèshuǐqì",
+      "vi": "bình nóng lạnh",
+      "ex": {
+        "zh": "卫生间的热水器好像坏了。",
+        "py": "Wèishēngjiān de rèshuǐqì hǎoxiàng huài le.",
+        "vi": "Bình nóng lạnh trong phòng tắm hình như hỏng rồi."
+      }
+    },
+    {
+      "hanzi": "停电",
+      "pinyin": "tíngdiàn",
+      "vi": "mất điện; cúp điện",
+      "ex": {
+        "zh": "昨晚小区突然停电半小时。",
+        "py": "Zuówǎn xiǎoqū tūrán tíngdiàn bàn xiǎoshí.",
+        "vi": "Tối qua khu chung cư đột ngột mất điện nửa tiếng."
+      }
+    },
+    {
+      "hanzi": "停水",
+      "pinyin": "tíngshuǐ",
+      "vi": "mất nước; cúp nước",
+      "ex": {
+        "zh": "物业通知明天上午停水维修。",
+        "py": "Wùyè tōngzhī míngtiān shàngwǔ tíngshuǐ wéixiū.",
+        "vi": "Ban quản lý báo sáng mai cúp nước để sửa chữa."
+      }
+    },
+    {
+      "hanzi": "漏水",
+      "pinyin": "lòushuǐ",
+      "vi": "rò rỉ nước; dột nước",
+      "ex": {
+        "zh": "厨房的水管有点儿漏水。",
+        "py": "Chúfáng de shuǐguǎn yǒudiǎnr lòushuǐ.",
+        "vi": "Ống nước trong bếp bị rò rỉ nước một chút."
+      }
+    },
+    {
+      "hanzi": "报修",
+      "pinyin": "bàoxiū",
+      "vi": "báo sửa chữa",
+      "ex": {
+        "zh": "空调不制冷，我找物业报修了。",
+        "py": "Kōngtiáo bú zhìlěng, wǒ zhǎo wùyè bàoxiū le.",
+        "vi": "Điều hòa không mát, tôi đã báo ban quản lý sửa rồi."
+      }
+    },
+    {
+      "hanzi": "门禁卡",
+      "pinyin": "ménjìnkǎ",
+      "vi": "thẻ ra vào tòa nhà",
+      "ex": {
+        "zh": "进小区大门需要刷门禁卡。",
+        "py": "Jìn xiǎoqū dàmén xūyào shuā ménjìnkǎ.",
+        "vi": "Vào cổng chung cư cần quẹt thẻ ra vào."
+      }
+    },
+    {
+      "hanzi": "保安",
+      "pinyin": "bǎo'ān",
+      "vi": "bảo vệ; nhân viên an ninh",
+      "ex": {
+        "zh": "小区门口二十四小时有保安。",
+        "py": "Xiǎoqū ménkǒu èrshísì xiǎoshí yǒu bǎo'ān.",
+        "vi": "Cổng khu chung cư có bảo vệ trực 24/24."
+      }
+    },
+    {
+      "hanzi": "隔音",
+      "pinyin": "géyīn",
+      "vi": "cách âm",
+      "ex": {
+        "zh": "这间房子的隔音效果不错。",
+        "py": "Zhè jiān fángzi de géyīn xiàoguǒ búcuò.",
+        "vi": "Căn phòng này cách âm khá tốt."
+      }
+    },
+    {
+      "hanzi": "采光",
+      "pinyin": "cǎiguāng",
+      "vi": "ánh sáng tự nhiên (của phòng)",
+      "ex": {
+        "zh": "朝南的房间采光特别好。",
+        "py": "Cháonán de fángjiān cǎiguāng tèbié hǎo.",
+        "vi": "Phòng hướng Nam đón ánh sáng tự nhiên cực tốt."
+      }
+    },
+    {
+      "hanzi": "插座",
+      "pinyin": "chāzuò",
+      "vi": "ổ cắm điện",
+      "ex": {
+        "zh": "床头旁边正好有一个插座。",
+        "py": "Chuángtóu pángbiān zhènghǎo yǒu yí ge chāzuò.",
+        "vi": "Ngay cạnh đầu giường có một ổ cắm điện."
+      }
+    },
+    {
+      "hanzi": "插头",
+      "pinyin": "chātóu",
+      "vi": "phích cắm điện",
+      "ex": {
+        "zh": "出门前把电器插头拔下来。",
+        "py": "Chūmén qián bǎ diànqì chātóu bá xiàlái.",
+        "vi": "Trước khi ra ngoài nhớ rút phích cắm đồ điện ra."
+      }
+    },
+    {
+      "hanzi": "开关",
+      "pinyin": "kāiguān",
+      "vi": "công tắc",
+      "ex": {
+        "zh": "客厅灯的开关在门口右边。",
+        "py": "Kètīng dēng de kāiguān zài ménkǒu yòubiān.",
+        "vi": "Công tắc đèn phòng khách ở bên phải cửa ra vào."
+      }
+    },
+    {
+      "hanzi": "拖把",
+      "pinyin": "tuōbǎ",
+      "vi": "cây lau nhà",
+      "ex": {
+        "zh": "我拿拖把把客厅拖干净了。",
+        "py": "Wǒ ná tuōbǎ bǎ kètīng tuō gānjìng le.",
+        "vi": "Tôi lấy cây lau nhà lau sạch phòng khách rồi."
+      }
+    },
+    {
+      "hanzi": "垃圾桶",
+      "pinyin": "lājītǒng",
+      "vi": "thùng rác",
+      "ex": {
+        "zh": "书桌下面放着一个小垃圾桶。",
+        "py": "Shūzhuō xiàmiàn fàngzhe yí ge xiǎo lājītǒng.",
+        "vi": "Dưới bàn làm việc đặt một chiếc thùng rác nhỏ."
+      }
+    },
+    {
+      "hanzi": "晾衣架",
+      "pinyin": "liàngyījià",
+      "vi": "giá phơi quần áo",
+      "ex": {
+        "zh": "洗完的衣服挂在晾衣架上。",
+        "py": "Xǐwán de yīfu guà zài liàngyījià shang.",
+        "vi": "Quần áo giặt xong treo lên giá phơi."
+      }
+    },
+    {
+      "hanzi": "窗帘",
+      "pinyin": "chuānglián",
+      "vi": "rèm cửa",
+      "ex": {
+        "zh": "早上起床先把窗帘拉开。",
+        "py": "Zǎoshang qǐchuáng xiān bǎ chuānglián lākāi.",
+        "vi": "Sáng ngủ dậy kéo rèm cửa ra trước đã."
+      }
+    },
+    {
+      "hanzi": "抽油烟机",
+      "pinyin": "chōuyóuyānjī",
+      "vi": "máy hút mùi bếp",
+      "ex": {
+        "zh": "炒菜的时候记得开抽油烟机。",
+        "py": "Chǎocài de shíhou jìde kāi chōuyóuyānjī.",
+        "vi": "Lúc xào nấu nhớ bật máy hút mùi lên."
+      }
+    },
+    {
+      "hanzi": "电饭煲",
+      "pinyin": "diànfànbāo",
+      "vi": "nồi cơm điện",
+      "ex": {
+        "zh": "这个电饭煲还能定时煮粥。",
+        "py": "Zhège diànfànbāo hái néng dìngshí zhǔzhōu.",
+        "vi": "Nồi cơm điện này còn hẹn giờ nấu cháo được nữa."
+      }
+    },
+    {
+      "hanzi": "扫地",
+      "pinyin": "sǎodì",
+      "vi": "quét nhà",
+      "ex": {
+        "zh": "我每天下班都会简单扫地。",
+        "py": "Wǒ měitiān xiàbān dōu huì jiǎndān sǎodì.",
+        "vi": "Mỗi ngày tan làm về tôi đều quét nhà qua một lượt."
+      }
+    },
+    {
+      "hanzi": "垃圾分类",
+      "pinyin": "lājī fēnlèi",
+      "vi": "phân loại rác",
+      "ex": {
+        "zh": "小区要求大家做好垃圾分类。",
+        "py": "Xiǎoqū yāoqiú dàjiā zuòhǎo lājī fēnlèi.",
+        "vi": "Khu chung cư yêu cầu mọi người phân loại rác đúng quy định."
+      }
+    },
+    {
+      "hanzi": "牙刷",
+      "pinyin": "yáshuā",
+      "vi": "bàn chải đánh răng",
+      "ex": {
+        "zh": "牙刷每三个月换一次比较好。",
+        "py": "Yáshuā měi sān ge yuè huàn yí cì bǐjiào hǎo.",
+        "vi": "Bàn chải đánh răng cứ ba tháng thay một lần là tốt nhất."
+      }
+    },
+    {
+      "hanzi": "毛巾",
+      "pinyin": "máojīn",
+      "vi": "khăn mặt; khăn tắm",
+      "ex": {
+        "zh": "洗完脸用干净毛巾擦干。",
+        "py": "Xǐwán liǎn yòng gānjìng máojīn cāgān.",
+        "vi": "Rửa mặt xong dùng khăn sạch lau khô."
+      }
+    },
+    {
+      "hanzi": "洗发水",
+      "pinyin": "xǐfàshuǐ",
+      "vi": "dầu gội đầu",
+      "ex": {
+        "zh": "家里的洗发水快用完了。",
+        "py": "Jiāli de xǐfàshuǐ kuài yòngwán le.",
+        "vi": "Dầu gội đầu ở nhà sắp hết rồi."
+      }
+    },
+    {
+      "hanzi": "沐浴露",
+      "pinyin": "mùyùlù",
+      "vi": "sữa tắm",
+      "ex": {
+        "zh": "这瓶沐浴露的味道很清香。",
+        "py": "Zhè píng mùyùlù de wèidao hěn qīngxiāng.",
+        "vi": "Chai sữa tắm này mùi thơm rất dịu nhẹ."
+      }
+    },
+    {
+      "hanzi": "洗衣液",
+      "pinyin": "xǐyīyè",
+      "vi": "nước giặt quần áo",
+      "ex": {
+        "zh": "超市的洗衣液今天在打折。",
+        "py": "Chāoshì de xǐyīyè jīntiān zài dǎzhé.",
+        "vi": "Nước giặt ở siêu thị hôm nay đang giảm giá."
+      }
+    }
+  ]
+}

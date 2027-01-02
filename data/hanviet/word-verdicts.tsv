@@ -540,7 +540,7 @@ word	verdict	hanviet	reason
 工人	show	công nhân	từ HV có trong tiếng Việt
 工业	show	công nghiệp	từ HV có trong tiếng Việt
 工资	hide		nghĩa tiếng Việt khác
-工作	show	công tác	từ HV có trong tiếng Việt
+工作	hide		nghĩa tiếng Việt khác (false friend): công tác = đi công tác, 工作 = làm việc
 公布	show	công bố	từ HV có trong tiếng Việt
 公共	show	công cộng	từ HV có trong tiếng Việt
 公共汽车	hide		ghép từng chữ, không phải từ tiếng Việt
@@ -6300,3 +6300,413 @@ word	verdict	hanviet	reason
 走廊	hide		ghép từng chữ, tiếng Việt nói hành lang
 阻挡	hide		ghép từng chữ, không phải từ tiếng Việt
 祖先	show	tổ tiên	từ HV thông dụng, cùng nghĩa
+储蓄卡	hide		ghép từng chữ, không phải từ tiếng Việt
+开户	hide		ghép từng chữ, tiếng Việt nói mở tài khoản
+销户	hide		ghép từng chữ, tiếng Việt nói đóng tài khoản
+换汇	hide		ghép từng chữ, tiếng Việt nói đổi ngoại tệ
+分期	hide		nghĩa tiếng Việt khác (phân kỳ ≠ trả góp)
+还款	hide		ghép từng chữ, tiếng Việt nói trả nợ
+透支	show	thấu chi	từ HV có trong tiếng Việt
+提现	hide		ghép từng chữ, tiếng Việt nói rút tiền mặt
+充值	hide		ghép từng chữ, tiếng Việt nói nạp tiền
+限额	hide		nghĩa tiếng Việt lệch (hạn ngạch = quota, 限额 là hạn mức)
+冻结	hide		hiếm trong tiếng Việt hiện đại, nói đóng băng
+收款	hide		ghép từng chữ, tiếng Việt nói nhận tiền
+付款	hide		ghép từng chữ, tiếng Việt nói thanh toán
+越南盾	hide		ghép từng chữ và phiên âm, không phải từ HV
+居留证	hide		đảo trật tự, tiếng Việt nói thẻ cư trú
+挂失	hide		ghép từng chữ, tiếng Việt nói báo mất thẻ
+公证	show	công chứng	từ HV có trong tiếng Việt
+网银	hide		từ viết tắt hiện đại TQ, không phải từ HV
+凭证	hide		nghĩa tiếng Việt lệch (bằng chứng = chứng cứ, 凭证 là chứng từ)
+流水	hide		nghĩa tiếng Việt khác (lưu thủy = nước chảy, 流水 là sao kê)
+利率	hide		tiếng Việt nói lãi suất, lợi suất hẹp nghĩa hơn
+记账	hide		ghép từng chữ, tiếng Việt nói ghi chép chi tiêu
+电商	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+下单	hide		ghép từng chữ, không phải từ tiếng Việt
+购物车	hide		ghép từng chữ, không phải từ tiếng Việt
+优惠券	hide		ghép từng chữ, không phải từ tiếng Việt
+满减	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+包邮	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+运费	hide		hiếm, tiếng Việt nói phí vận chuyển
+运费险	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+现货	hide		ghép từng chữ, không phải từ tiếng Việt
+预售	hide		ghép từng chữ, không phải từ tiếng Việt
+缺货	hide		ghép từng chữ, không phải từ tiếng Việt
+断码	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+秒杀	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+凑单	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+拼单	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+催单	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+揽收	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+派送	hide		ghép từng chữ, không phải từ tiếng Việt
+签收	hide		ghép từng chữ, không phải từ tiếng Việt
+拒收	hide		ghép từng chữ, không phải từ tiếng Việt
+自提	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+快递柜	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+退款	hide		ghép từng chữ, tiếng Việt nói hoàn tiền
+换货	hide		ghép từng chữ, không phải từ tiếng Việt
+售后	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+客服	hide		từ viết tắt hiện đại TQ, không phải từ HV
+差评	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+追评	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+直播间	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+带货	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+种草	hide		tiếng lóng hiện đại TQ, không phải từ HV
+拔草	hide		tiếng lóng hiện đại TQ, không phải từ HV
+正品	hide		hiếm trong tiếng Việt hiện đại, nói hàng chính hãng
+假货	hide		ghép từng chữ, không phải từ tiếng Việt
+物流单号	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+拆箱	hide		ghép từng chữ, không phải từ tiếng Việt
+返现	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+租房	hide		ghép từng chữ, không phải từ tiếng Việt
+房客	hide		nghĩa tiếng Việt khác (phòng khách ≠ người thuê nhà)
+合租	hide		ghép từng chữ, không phải từ tiếng Việt
+整租	hide		ghép từng chữ, không phải từ tiếng Việt
+租房合同	hide		ghép từng chữ, không phải từ tiếng Việt
+续租	hide		ghép từng chữ, không phải từ tiếng Việt
+退租	hide		ghép từng chữ, không phải từ tiếng Việt
+水电费	hide		ghép từng chữ, không phải từ tiếng Việt
+物业费	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+宽带	hide		ghép từng chữ, không phải từ tiếng Việt
+燃气	hide		ghép từng chữ, không phải từ tiếng Việt
+停电	hide		ghép từng chữ, không phải từ tiếng Việt
+停水	hide		ghép từng chữ, không phải từ tiếng Việt
+漏水	hide		ghép từng chữ, không phải từ tiếng Việt
+报修	hide		ghép từng chữ, không phải từ tiếng Việt
+门禁卡	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+隔音	show	cách âm	từ HV có trong tiếng Việt
+采光	hide		ghép từng chữ, không phải từ tiếng Việt
+插座	hide		ghép từng chữ, không phải từ tiếng Việt
+插头	hide		ghép từng chữ, không phải từ tiếng Việt
+拖把	hide		ghép từng chữ, không phải từ tiếng Việt
+垃圾桶	hide		ghép từng chữ, không phải từ tiếng Việt
+晾衣架	hide		ghép từng chữ, không phải từ tiếng Việt
+抽油烟机	hide		ghép từng chữ, không phải từ tiếng Việt
+电饭煲	hide		ghép từng chữ, không phải từ tiếng Việt
+扫地	hide		ghép từng chữ, không phải từ tiếng Việt
+垃圾分类	hide		ghép từng chữ, không phải từ tiếng Việt
+洗发水	hide		ghép từng chữ, không phải từ tiếng Việt
+沐浴露	hide		ghép từng chữ, không phải từ tiếng Việt
+洗衣液	hide		ghép từng chữ, không phải từ tiếng Việt
+朋友圈	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+点赞	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+转发	hide		nghĩa tiếng Việt khác (chuyển phát ≠ chia sẻ lại)
+取关	hide		từ viết tắt hiện đại TQ, không phải từ HV
+粉丝	hide		phiên âm tiếng Anh (fans), không phải từ HV
+博主	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+网红	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+热搜	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+群聊	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+拉群	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+私信	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+表情包	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+置顶	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+静音	hide		hiếm trong tiếng Việt hiện đại, nói tắt tiếng
+免打扰	hide		ghép từng chữ, không phải từ tiếng Việt
+拉黑	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+屏蔽	hide		ghép từng chữ, tiếng Việt nói chặn hoặc ẩn
+撤回	hide		ghép từng chữ, tiếng Việt nói thu hồi
+已读	hide		ghép từng chữ, không phải từ tiếng Việt
+截图	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+录屏	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+链接	hide		nghĩa tiếng Việt khác (liên tiếp ≠ đường dẫn)
+验证码	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+绑定	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+解绑	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+实名认证	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+刷脸	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+指纹	hide		hiếm, tiếng Việt nói vân tay
+无线网	hide		ghép từng chữ, không phải từ tiếng Việt
+断网	hide		ghép từng chữ, không phải từ tiếng Việt
+卡顿	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+闪退	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+死机	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+重启	hide		ghép từng chữ, tiếng Việt nói khởi động lại
+续航	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+快充	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+靠谱	hide		khẩu ngữ hiện đại TQ, không phải từ HV
+纠结	hide		khẩu ngữ hiện đại TQ, không phải từ HV
+崩溃	hide		hiếm trong tiếng Việt hiện đại, nói suy sụp
+治愈	hide		ghép từng chữ, tiếng Việt nói chữa lành
+吐槽	hide		tiếng lóng hiện đại TQ, không phải từ HV
+没问题	hide		ghép từng chữ, không phải từ tiếng Việt
+太好了	hide		ghép từng chữ, không phải từ tiếng Việt
+真的吗	hide		khẩu ngữ, không phải từ tiếng Việt
+拜托	hide		không phải từ tiếng Việt thông dụng
+保重	show	bảo trọng	từ HV thông dụng, cùng nghĩa
+哪里哪里	hide		khẩu ngữ, không phải từ tiếng Việt
+单身	show	đơn thân	từ HV thông dụng, cùng nghĩa
+雨伞	hide		ghép từng chữ, không phải từ tiếng Việt
+谈恋爱	hide		ghép từng chữ, không phải từ tiếng Việt
+室友	hide		ghép từng chữ, không phải từ tiếng Việt
+闺蜜	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+吹风机	hide		ghép từng chữ, không phải từ tiếng Việt
+餐桌	hide		ghép từng chữ, không phải từ tiếng Việt
+嗓子疼	hide		khẩu ngữ, không phải từ tiếng Việt
+头晕	hide		ghép từng chữ, không phải từ tiếng Việt
+拉肚子	hide		khẩu ngữ, không phải từ tiếng Việt
+胃疼	hide		ghép từng chữ, không phải từ tiếng Việt
+上火	hide		khẩu ngữ TQ, không phải từ tiếng Việt
+医保	hide		viết tắt TQ, không phải từ tiếng Việt
+处方	hide		ghép từng chữ, tiếng Việt nói đơn thuốc
+化验	hide		ít dùng thường ngày, tiếng Việt nói xét nghiệm
+输液	hide		ghép từng chữ, tiếng Việt nói truyền dịch
+止痛药	hide		ghép từng chữ, không phải từ tiếng Việt
+消炎药	hide		ghép từng chữ, không phải từ tiếng Việt
+体温计	hide		ghép từng chữ, tiếng Việt nói nhiệt kế
+口罩	hide		ghép từng chữ, tiếng Việt nói khẩu trang
+尺码	hide		ghép từng chữ, không phải từ tiếng Việt
+试穿	hide		ghép từng chữ, không phải từ tiếng Việt
+试衣间	hide		ghép từng chữ, không phải từ tiếng Việt
+宽松	hide		ghép từng chữ, không phải từ tiếng Việt
+运动鞋	hide		ghép từng chữ, không phải từ tiếng Việt
+化妆品	hide		không phải từ tiếng Việt thông dụng, tiếng Việt nói mỹ phẩm
+护肤品	hide		ghép từng chữ, không phải từ tiếng Việt
+导航	hide		hiếm, tiếng Việt nói dẫn đường
+网约车	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+拼车	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+登机牌	hide		ghép từng chữ, không phải từ tiếng Việt
+登机口	hide		ghép từng chữ, không phải từ tiếng Việt
+值机	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+延误	hide		ghép từng chữ, không phải từ tiếng Việt
+改签	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+安全带	hide		ghép từng chữ, không phải từ tiếng Việt
+高峰期	hide		ghép từng chữ, không phải từ tiếng Việt
+高铁站	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+快递驿站	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+追剧	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+露营	hide		ghép từng chữ, không phải từ tiếng Việt
+瑜伽	hide		phiên âm
+骑行	hide		ghép từng chữ, không phải từ tiếng Việt
+剪辑	hide		ghép từng chữ, không phải từ tiếng Việt
+动漫	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+自拍	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+蓝牙	hide		dịch ý từ tiếng Anh, không phải từ tiếng Việt
+数据线	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+内存	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+摄像头	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+路由器	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+硬盘	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+麻辣烫	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+小笼包	hide		ghép từng chữ, không phải từ tiếng Việt
+馄饨	hide		tiếng Việt gọi hoành thánh (âm Quảng Đông), không phải âm HV chuẩn
+油条	hide		ghép từng chữ, không phải từ tiếng Việt
+拉面	hide		ghép từng chữ, không phải từ tiếng Việt
+炸鸡	hide		ghép từng chữ, không phải từ tiếng Việt
+披萨	hide		phiên âm tiếng Anh (pizza), không phải từ HV
+冰淇淋	hide		phiên âm (ice cream), không phải từ HV
+甜品	hide		ghép từng chữ, tiếng Việt nói món tráng miệng
+夜宵	hide		ghép từng chữ, không phải từ tiếng Việt
+下午茶	hide		ghép từng chữ, không phải từ tiếng Việt
+排骨	hide		ghép từng chữ, không phải từ tiếng Việt
+五花肉	hide		ghép từng chữ, không phải từ tiếng Việt
+鸡翅	hide		ghép từng chữ, không phải từ tiếng Việt
+三文鱼	hide		phiên âm (salmon), không phải từ HV
+螃蟹	hide		không phải từ tiếng Việt thông dụng
+生菜	hide		nghĩa tiếng Việt khác (sinh thái ≠ rau xà lách)
+蘑菇	hide		nghĩa tiếng Việt khác, không phải từ HV cho nấm
+红薯	hide		ghép từng chữ, không phải từ tiếng Việt
+柠檬	hide		phiên âm (lemon), không phải từ HV
+榴莲	hide		phiên âm (durian), không phải từ HV
+姜	show	khương	1 chữ
+美式	hide		ghép từng chữ, không phải từ tiếng Việt
+冰美式	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+乌龙茶	hide		đảo trật tự, tiếng Việt nói trà ô long
+茉莉花茶	hide		ghép từng chữ, tiếng Việt nói trà hoa nhài
+水果茶	hide		ghép từng chữ, không phải từ tiếng Việt
+气泡水	hide		ghép từng chữ, không phải từ tiếng Việt
+三分糖	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+七分糖	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+大杯	hide		ghép từng chữ, không phải từ tiếng Việt
+中杯	hide		ghép từng chữ, không phải từ tiếng Việt
+奶盖	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+椰果	hide		ghép từng chữ, không phải từ tiếng Việt
+清蒸	hide		ghép từng chữ, không phải từ tiếng Việt
+凉拌	hide		ghép từng chữ, không phải từ tiếng Việt
+炖	show	đốn	1 chữ
+煎	show	tiên	1 chữ
+嫩	show	nộn	1 chữ
+腥	show	tinh	1 chữ
+生抽	hide		ghép từng chữ, không phải từ tiếng Việt
+蚝油	hide		đảo trật tự, tiếng Việt nói dầu hào
+花椒	hide		dễ nhầm với 'hoa tiêu' (người dẫn đường), tiếng Việt gọi tiêu Tứ Xuyên
+料酒	hide		ghép từng chữ, không phải từ tiếng Việt
+拼桌	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+加菜	hide		ghép từng chữ, không phải từ tiếng Việt
+催菜	hide		ghép từng chữ, không phải từ tiếng Việt
+退菜	hide		ghép từng chữ, không phải từ tiếng Việt
+中辣	hide		ghép từng chữ, không phải từ tiếng Việt
+特辣	hide		ghép từng chữ, không phải từ tiếng Việt
+免辣	hide		ghép từng chữ, không phải từ tiếng Việt
+纸巾	hide		ghép từng chữ, không phải từ tiếng Việt
+牙签	hide		ghép từng chữ, không phải từ tiếng Việt
+团购	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+备注	hide		ghép từng chữ, tiếng Việt nói ghi chú
+餐具	hide		ghép từng chữ, không phải từ tiếng Việt
+骑手	hide		nghĩa tiếng Việt khác (kỵ thủ = người cưỡi ngựa, 骑手 ở đây là shipper)
+准时达	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+发票抬头	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+扫码点餐	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+餐盒费	hide		ghép từng chữ, không phải từ tiếng Việt
+免密支付	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+节点	hide		ghép từng chữ, tiếng Việt nói mốc / điểm nút
+排期	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+立项	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+跟进	hide		ghép từng chữ, tiếng Việt nói theo sát
+对接	hide		ghép từng chữ, không phải từ tiếng Việt thông dụng
+对齐	hide		ghép từng chữ, tiếng Việt nói thống nhất / căn chỉnh
+交付	hide		nghĩa tiếng Việt lệch (giao phó = ủy thác, 交付 = bàn giao)
+验收	show	nghiệm thu	từ HV có trong tiếng Việt
+上线	hide		từ hiện đại TQ, tiếng Việt nói chạy chính thức
+复盘	hide		từ hiện đại TQ, tiếng Việt nói rút kinh nghiệm
+加急	hide		ghép từng chữ, tiếng Việt nói làm gấp
+赶工	hide		ghép từng chữ, tiếng Việt nói chạy tiến độ
+预案	hide		nghĩa tiếng Việt khác (false friend: dự án = 项目, 预案 = phương án dự phòng)
+预算	show	dự toán	từ HV có trong tiếng Việt
+审核	hide		không phải từ tiếng Việt thông dụng, nói xét duyệt
+优先级	hide		đảo trật tự, tiếng Việt nói mức độ ưu tiên
+里程碑	hide		ghép từng chữ, tiếng Việt nói cột mốc
+洽谈	hide		không phải từ tiếng Việt thông dụng, nói trao đổi hợp tác
+询价	hide		ghép từng chữ, tiếng Việt nói hỏi giá
+报价	show	báo giá	từ HV có trong tiếng Việt
+报价单	hide		đảo trật tự, tiếng Việt nói bảng báo giá
+议价	hide		hiếm, tiếng Việt nói thương lượng giá
+让步	show	nhượng bộ	từ HV có trong tiếng Việt
+底价	hide		ghép từng chữ, tiếng Việt nói giá sàn
+条款	show	điều khoản	từ HV có trong tiếng Việt
+意向书	hide		đảo trật tự, tiếng Việt nói biên bản ghi nhớ / thư ý định
+续约	hide		ghép từng chữ, tiếng Việt nói gia hạn hợp đồng
+解约	hide		ghép từng chữ, tiếng Việt nói hủy hợp đồng
+违约	hide		ghép từng chữ, tiếng Việt nói vi phạm hợp đồng
+违约金	hide		ghép từng chữ, tiếng Việt nói tiền phạt vi phạm
+定金	hide		ghép từng chữ, tiếng Việt nói tiền đặt cọc
+尾款	hide		ghép từng chữ, tiếng Việt nói tiền thanh toán đợt cuối
+账期	hide		từ hiện đại TQ, tiếng Việt nói thời hạn công nợ
+结款	hide		từ hiện đại TQ, tiếng Việt nói quyết toán / thanh toán
+催款	hide		từ hiện đại TQ, tiếng Việt nói giục thanh toán / đòi nợ
+对账	hide		ghép từng chữ, tiếng Việt nói đối chiếu công nợ
+开票	hide		ghép từng chữ, tiếng Việt nói xuất hóa đơn
+含税	hide		ghép từng chữ, tiếng Việt nói đã gồm thuế
+不含税	hide		ghép từng chữ, tiếng Việt nói chưa gồm thuế
+公章	hide		ghép từng chữ, tiếng Việt nói con dấu công ty
+授权	hide		đọc là thụ quyền, không phải từ tiếng Việt (ủy quyền)
+招标	hide		ghép từng chữ, tiếng Việt nói mời thầu
+投标	hide		ghép từng chữ, tiếng Việt nói đấu thầu / dự thầu
+中标	hide		ghép từng chữ, tiếng Việt nói trúng thầu
+质保	hide		từ viết tắt hiện đại TQ, tiếng Việt nói bảo hành
+口碑	hide		không phải từ tiếng Việt thông dụng, nói uy tín
+双赢	hide		ghép từng chữ, tiếng Việt nói đôi bên cùng có lợi
+录用	hide		không phải từ tiếng Việt thông dụng, nói trúng tuyển / nhận vào làm
+入职	hide		ghép từng chữ, không phải từ tiếng Việt (nhận việc)
+试用期	hide		ghép từng chữ và đảo trật tự, tiếng Việt nói thời gian thử việc
+转正	hide		từ hiện đại TQ, tiếng Việt nói lên chính thức
+绩效	hide		từ hiện đại TQ, ghép từng chữ, tiếng Việt nói hiệu suất công việc
+晋升	hide		hiếm, tiếng Việt nói thăng chức / thăng tiến
+升职	show	thăng chức	từ HV có trong tiếng Việt
+加薪	hide		ghép từng chữ, tiếng Việt nói tăng lương
+调岗	hide		từ hiện đại TQ, tiếng Việt nói chuyển vị trí công tác
+轮岗	hide		từ hiện đại TQ, tiếng Việt nói luân chuyển vị trí
+考勤	hide		ghép từng chữ, tiếng Việt nói chấm công
+病假	hide		ghép từng chữ, tiếng Việt nói nghỉ ốm
+事假	hide		ghép từng chữ, tiếng Việt nói nghỉ việc riêng
+调休	hide		từ hiện đại TQ, tiếng Việt nói nghỉ bù
+产假	hide		ghép từng chữ, tiếng Việt nói nghỉ thai sản
+薪资	hide		ghép từng chữ, tiếng Việt nói tiền lương
+底薪	hide		ghép từng chữ, tiếng Việt nói lương cơ bản
+提成	hide		từ hiện đại TQ, tiếng Việt nói hoa hồng
+税前	hide		đảo trật tự, tiếng Việt nói trước thuế
+税后	hide		đảo trật tự, tiếng Việt nói sau thuế
+五险一金	hide		từ chuyên ngành hiện đại TQ, không phải từ tiếng Việt
+跳槽	hide		khẩu ngữ TQ, tiếng Việt nói nhảy việc
+裁员	hide		ghép từng chữ, tiếng Việt nói cắt giảm nhân sự
+解雇	hide		ghép từng chữ, tiếng Việt nói sa thải
+猎头	hide		dịch ý từ tiếng Anh, tiếng Việt nói săn đầu người
+劳动合同	hide		đảo trật tự, tiếng Việt nói hợp đồng lao động
+凝聚力	hide		đảo trật tự, tiếng Việt nói sức gắn kết
+企业文化	hide		đảo trật tự, tiếng Việt nói văn hóa doanh nghiệp
+职业规划	hide		đảo trật tự, tiếng Việt nói định hướng nghề nghiệp
+竞争力	hide		đảo trật tự, tiếng Việt nói năng lực cạnh tranh
+服务器	hide		ghép từng chữ, tiếng Việt nói máy chủ
+数据库	hide		ghép từng chữ, tiếng Việt nói cơ sở dữ liệu
+接口	hide		ghép từng chữ, tiếng Việt nói giao diện / cổng kết nối
+代码	hide		ghép từng chữ, tiếng Việt nói mã nguồn
+前端	hide		ghép từng chữ, tiếng Việt nói frontend / giao diện người dùng
+后端	hide		ghép từng chữ, tiếng Việt nói backend / hệ thống máy chủ
+报错	hide		ghép từng chữ, tiếng Việt nói báo lỗi
+调试	hide		ghép từng chữ, tiếng Việt nói gỡ lỗi / hiệu chỉnh
+部署	hide		ghép từng chữ, tiếng Việt nói triển khai
+迭代	hide		hiếm, tiếng Việt nói cập nhật lặp
+原型	hide		nghĩa tiếng Việt lệch (nguyên hình = hình dạng gốc, 原型 là bản mẫu thiết kế)
+运维	hide		từ viết tắt hiện đại TQ, không phải từ HV trong tiếng Việt
+备份	hide		ghép từng chữ, tiếng Việt nói sao lưu
+同步	show	đồng bộ	từ HV thông dụng, cùng nghĩa
+权限	show	quyền hạn	từ HV thông dụng, cùng nghĩa
+加密	hide		ghép từng chữ, tiếng Việt nói mã hóa
+防火墙	hide		ghép từng chữ, tiếng Việt nói tường lửa
+云盘	hide		từ hiện đại TQ, tiếng Việt nói lưu trữ đám mây
+解压	hide		ghép từng chữ, tiếng Việt nói giải nén
+格式	hide		nghĩa tiếng Việt lệch (cách thức = phương pháp, 格式 là định dạng)
+导出	hide		ghép từng chữ, tiếng Việt nói xuất (dữ liệu)
+导入	hide		ghép từng chữ, tiếng Việt nói nhập (dữ liệu)
+汇总	hide		ghép từng chữ, tiếng Việt nói tổng hợp
+快捷键	hide		ghép từng chữ, tiếng Việt nói phím tắt
+兼容	hide		không phải từ tiếng Việt thông dụng, tiếng Việt nói tương thích
+供应商	hide		ghép từng chữ, tiếng Việt nói nhà cung cấp
+样品	hide		ghép từng chữ, tiếng Việt nói hàng mẫu
+打样	hide		từ chuyên ngành TQ, không phải từ HV trong tiếng Việt
+量产	hide		từ viết tắt hiện đại TQ, tiếng Việt nói sản xuất hàng loạt
+代工	hide		từ hiện đại TQ, tiếng Việt nói gia công
+生产线	hide		ghép từng chữ, tiếng Việt nói dây chuyền sản xuất
+质检	hide		từ viết tắt hiện đại TQ, tiếng Việt nói kiểm định chất lượng
+次品	hide		hiếm, tiếng Việt nói hàng lỗi / hàng kém chất lượng
+返工	hide		nghĩa tiếng Việt khác (phản công = đánh trả, 返工 là làm lại hàng lỗi)
+贴标	hide		ghép từng chữ, tiếng Việt nói dán nhãn
+仓储	hide		không phải từ tiếng Việt thông dụng, tiếng Việt nói kho bãi / lưu kho
+库存	hide		đảo trật tự, tiếng Việt nói tồn kho
+盘点	hide		ghép từng chữ, tiếng Việt nói kiểm kê
+入库	hide		ghép từng chữ, tiếng Việt nói nhập kho
+出库	hide		ghép từng chữ, tiếng Việt nói xuất kho
+补货	hide		ghép từng chữ, tiếng Việt nói bổ sung hàng
+备货	hide		ghép từng chữ, tiếng Việt nói chuẩn bị hàng
+物流	hide		không phải từ tiếng Việt thông dụng, tiếng Việt nói vận chuyển / logistics
+货运	hide		không phải từ tiếng Việt thông dụng, tiếng Việt nói vận tải hàng hóa
+集装箱	hide		ghép từng chữ, tiếng Việt nói container
+海运	hide		ít dùng, tiếng Việt nói vận tải đường biển
+空运	hide		ít dùng trong đời thường, tiếng Việt nói vận tải hàng không
+陆运	hide		không phải từ tiếng Việt thông dụng, tiếng Việt nói vận tải đường bộ
+跨境	hide		ghép từng chữ, tiếng Việt nói xuyên biên giới
+外贸	hide		từ viết tắt TQ, tiếng Việt nói ngoại thương
+报关	hide		ghép từng chữ, tiếng Việt nói khai báo hải quan
+清关	hide		ghép từng chữ, tiếng Việt nói thông quan
+关税	hide		đảo trật tự, tiếng Việt hiện đại nói thuế quan
+提单	hide		ghép từng chữ, tiếng Việt nói vận đơn
+装箱单	hide		ghép từng chữ, tiếng Việt nói phiếu đóng gói
+产地证	hide		ghép từng chữ, tiếng Việt nói chứng nhận xuất xứ
+交期	hide		từ viết tắt hiện đại TQ, tiếng Việt nói thời hạn giao hàng
+产品经理	hide		nghĩa lệch (kinh lý ≠ quản lý), tiếng Việt nói quản lý sản phẩm
+主播	hide		từ hiện đại TQ, không phải từ HV trong tiếng Việt
+法务	hide		không phải từ tiếng Việt thông dụng, tiếng Việt nói pháp chế
+行政	show	hành chính	từ HV thông dụng, cùng nghĩa
+自由职业	hide		ghép từng chữ, tiếng Việt nói nghề tự do
+审批	hide		đảo trật tự, tiếng Việt nói phê duyệt / xét duyệt
+交接	hide		nghĩa tiếng Việt khác (giao tiếp = trò chuyện, 交接 là bàn giao)
+盖章	hide		ghép từng chữ, tiếng Việt nói đóng dấu
+请示	hide		ít dùng trong công sở hiện đại, tiếng Việt nói xin ý kiến / chỉ thị
+协作	hide		hiếm, tiếng Việt nói phối hợp / cộng tác
+周报	hide		ghép từng chữ, tiếng Việt nói báo cáo tuần
+月报	hide		nghĩa tiếng Việt lệch (nguyệt báo = tạp chí tháng, 月报 là báo cáo tháng)
+抄送	hide		ghép từng chữ, tiếng Việt nói gửi đồng kính chuyển (CC)
+纪要	hide		nghĩa tiếng Việt khác (kỷ yếu = tập lưu niệm, 纪要 là biên bản tóm tắt)
+议程	hide		hiếm, tiếng Việt nói chương trình cuộc họp
+演示	hide		ghép từng chữ, tiếng Việt nói trình chiếu / giới thiệu mẫu
+幻灯片	hide		ghép từng chữ, tiếng Việt nói trang trình chiếu (slide)
+共享屏幕	hide		ghép từng chữ, tiếng Việt nói chia sẻ màn hình
+投屏	hide		từ hiện đại TQ, tiếng Việt nói chiếu màn hình
+定稿	hide		ghép từng chữ, tiếng Việt nói chốt bản cuối
+业绩	hide		không phải từ tiếng Việt thông dụng, tiếng Việt nói thành tích / doanh số
+营收	show	doanh thu	từ HV thông dụng, cùng nghĩa
+融资	hide		không phải từ tiếng Việt thông dụng, tiếng Việt nói gọi vốn
+合作伙伴	hide		ghép từng chữ, tiếng Việt nói đối tác hợp tác
+展会	hide		từ viết tắt TQ, tiếng Việt nói hội chợ triển lãm
+分公司	hide		ghép từng chữ, tiếng Việt nói chi nhánh / công ty con

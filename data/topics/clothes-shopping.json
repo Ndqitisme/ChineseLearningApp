@@ -320,6 +320,106 @@
         "py": "Qǐng dào shōuyíntái fùkuǎn.",
         "vi": "Mời ra quầy thu ngân thanh toán."
       }
+    },
+    {
+      "hanzi": "尺码",
+      "pinyin": "chǐmǎ",
+      "vi": "kích cỡ, size",
+      "ex": {
+        "zh": "这款外套的尺码有点儿偏小。",
+        "py": "Zhè kuǎn wàitào de chǐmǎ yǒudiǎnr piān xiǎo.",
+        "vi": "Mẫu áo khoác này kích cỡ hơi nhỏ một chút."
+      }
+    },
+    {
+      "hanzi": "试穿",
+      "pinyin": "shìchuān",
+      "vi": "mặc thử, đi thử",
+      "ex": {
+        "zh": "这双鞋我可以试穿一下吗？",
+        "py": "Zhè shuāng xié wǒ kěyǐ shìchuān yíxià ma?",
+        "vi": "Đôi giày này tôi đi thử một chút được không?"
+      }
+    },
+    {
+      "hanzi": "试衣间",
+      "pinyin": "shìyījiān",
+      "vi": "phòng thử đồ",
+      "ex": {
+        "zh": "请问，试衣间在哪个方向？",
+        "py": "Qǐngwèn, shìyījiān zài nǎge fāngxiàng?",
+        "vi": "Xin hỏi, phòng thử đồ ở hướng nào ạ?"
+      }
+    },
+    {
+      "hanzi": "宽松",
+      "pinyin": "kuānsōng",
+      "vi": "rộng rãi, thoáng (quần áo)",
+      "ex": {
+        "zh": "我喜欢穿宽松一点儿的裤子。",
+        "py": "Wǒ xǐhuan chuān kuānsōng yìdiǎnr de kùzi.",
+        "vi": "Tôi thích mặc quần rộng rãi một chút."
+      }
+    },
+    {
+      "hanzi": "羽绒服",
+      "pinyin": "yǔróngfú",
+      "vi": "áo phao, áo lông vũ",
+      "ex": {
+        "zh": "北方冬天出门要穿羽绒服。",
+        "py": "Běifāng dōngtiān chūmén yào chuān yǔróngfú.",
+        "vi": "Mùa đông miền Bắc ra ngoài phải mặc áo phao."
+      }
+    },
+    {
+      "hanzi": "牛仔裤",
+      "pinyin": "niúzǎikù",
+      "vi": "quần bò, quần jean",
+      "ex": {
+        "zh": "这条蓝色牛仔裤很百搭。",
+        "py": "Zhè tiáo lánsè niúzǎikù hěn bǎidā.",
+        "vi": "Chiếc quần jean xanh này rất dễ phối đồ."
+      }
+    },
+    {
+      "hanzi": "运动鞋",
+      "pinyin": "yùndòngxié",
+      "vi": "giày thể thao",
+      "ex": {
+        "zh": "去旅游穿运动鞋最舒服。",
+        "py": "Qù lǚyóu chuān yùndòngxié zuì shūfu.",
+        "vi": "Đi du lịch mang giày thể thao là thoải mái nhất."
+      }
+    },
+    {
+      "hanzi": "化妆品",
+      "pinyin": "huàzhuāngpǐn",
+      "vi": "mỹ phẩm, đồ trang điểm",
+      "ex": {
+        "zh": "机场免税店的化妆品挺便宜。",
+        "py": "Jīchǎng miǎnshuìdiàn de huàzhuāngpǐn tǐng piányi.",
+        "vi": "Mỹ phẩm ở cửa hàng miễn thuế sân bay khá rẻ."
+      }
+    },
+    {
+      "hanzi": "护肤品",
+      "pinyin": "hùfūpǐn",
+      "vi": "đồ dưỡng da, mỹ phẩm chăm da",
+      "ex": {
+        "zh": "秋天干燥，该换保湿护肤品了。",
+        "py": "Qiūtiān gānzào, gāi huàn bǎoshī hùfūpǐn le.",
+        "vi": "Mùa thu hanh khô, đến lúc đổi đồ dưỡng ẩm rồi."
+      }
+    },
+    {
+      "hanzi": "眼镜",
+      "pinyin": "yǎnjìng",
+      "vi": "kính mắt",
+      "ex": {
+        "zh": "不戴眼镜我看黑板很模糊。",
+        "py": "Bú dài yǎnjìng wǒ kàn hēibǎn hěn móhu.",
+        "vi": "Không đeo kính tôi nhìn bảng rất mờ."
+      }
     }
   ]
 }

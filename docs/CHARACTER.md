@@ -37,7 +37,7 @@ Bản vẽ không thể giống ảnh 100%; mức giống báo bằng số đo c
 
 - Bộ động tác: thở, chớp mắt, nhìn quanh, vén tóc, suy nghĩ, nói, vẫy tay, vui, bị kéo, tiếp đất khi thả, ngủ.
 - Mọi động tác đi ra từ khung nghỉ và về đúng khung nghỉ qua các khung trung gian. Không giật về khung nghỉ, không có bước nhảy tư thế trong một khung.
-- Cử chỉ dùng tay trái. Tay phải luôn nằm trong bóng dáng lúc nghỉ, vì app lật hình khi nhân vật đứng bên phải bảng. Ôm bảng và đu bảng là ngoại lệ: hai động tác này dùng cả hai tay.
+- Cử chỉ dùng tay trái. Tay phải luôn nằm trong bóng dáng lúc nghỉ, vì app có thể lật ngang khung nhân vật (`mirror`).
 - Chân gồm đùi, cẳng chân, bàn chân; khớp hông, gối, cổ chân; gối là bản lề.
   - Vui: nhún gối nhẹ.
   - Bị kéo: chân đung đưa như con lắc, có quán tính.
@@ -49,43 +49,11 @@ Bản vẽ không thể giống ảnh 100%; mức giống báo bằng số đo c
 - Kính gắn với đầu: cùng xoay, ngẩng và uốn như mặt, không trượt khỏi mắt, gọng đọc rõ.
 - Tay áo đi theo cánh tay, không có vạt rời hay lỗ. Nơ, tóc và váy theo sau với chuyển động phụ, không tách khỏi thân.
 
-### Với bảng gợi ý
+### Ảnh đại diện trong cửa sổ chính (`Sidebar.svelte`)
 
-- **Đu bảng:** nắm mép trên của bảng bằng hai tay, đu từng nhịp sang bên kia, tiếp đất bằng gối rồi về tư thế nghỉ, lật mặt vào bảng.
-  - Cửa sổ và bảng đứng yên; bảng chỉ nghiêng nhẹ theo sức nặng rồi thẳng lại.
-  - Tự đu khi đổi từ: cô che bảng đúng lúc nội dung đang trống, từ mới hiện khi cô buông tay.
-  - Đu khi chọn "Đu sang bên kia" trong menu chuột phải, hoặc khi được thả ở nửa màn hình kia.
-  - Chỉ đu khi bên kia còn chỗ đứng trên màn hình.
-- **Ôm bảng:** bước lại, một tay vòng trước, một tay vòng sau bảng, tựa đầu, nhắm mắt cười, co một chân. Ôm vài từ một lần và khi lưu từ vào sổ tay.
-- Tay đang nắm mép không trượt khỏi mép. Chữ trên bảng đọc được trong lúc ôm.
-- Hệ điều hành bật giảm chuyển động: không tự ôm hay đu; chọn đổi bên thì đổi ngay.
-- Kéo cửa sổ giữa chừng thì động tác dừng ngay.
-
-### Đứng yên
-
-- Giữa các sự kiện, giữ đúng một khung và không vẽ lại gì.
-- Sự kiện đứng yên:
-  - chớp mắt mỗi 2–6 giây, 15% là chớp đôi;
-  - thỉnh thoảng thở hoặc dồn trọng tâm trong vài giây;
-  - liếc nhìn, nhìn quanh;
-  - các clip đứng yên như vén tóc.
-- Mỗi sự kiện đi ra từ khung giữ và về đúng khung đó.
-- Khi ngủ: khoảng 10 fps. Khi cửa sổ trợ lý bị ẩn (có app toàn màn hình): dừng vòng vẽ.
-
-### Ngân sách khi chạy
-
-Đo trên máy yếu (i5-4570 / Intel HD 4600 là máy tham chiếu), trung vị ít nhất 3 lần, ghi cả độ lệch.
-
-| Mục | Ngưỡng |
-|---|---|
-| CPU lúc đứng yên, đo ít nhất 60 giây theo lịch sự kiện thật | Không quá mức sprite giữ một khung + 2 điểm % một nhân. Rig tốn khoảng 0,43 điểm mỗi fps hiển thị, nên trung bình nên dưới khoảng 5 fps |
-| Bộ nhớ: JS heap + atlas đã giải mã + canvas | Tối đa 9,45 MB |
-| Cử chỉ | Từ 30 fps |
-
-### Bong bóng từ
-
-Bong bóng ở cạnh nhân vật, ngang đầu (`bubbleInset` trong `src/pet/geometry.ts`). Kéo được từ mọi chỗ trên bong bóng trừ nút.
-Góc dưới phía xa nhân vật có nút kéo để phóng to, thu nhỏ (CSS `zoom` 0,8–1,6, lưu vào `bubbleScale`); cửa sổ rộng theo.
+- Nhân vật Tiểu Mai hiển thị ở góc trên thanh bên của cửa sổ ứng dụng chính (`src/main/components/Sidebar.svelte`, qua `src/lib/rig/Rig.svelte`), vẫy chào khi mở cửa sổ (`appStart`) và phản ứng khi bấm vào (`known`).
+- Bảng gợi ý ngoài màn hình (`src/pet/Pet.svelte`) chỉ dùng các skin viền trang trí (`Viền hoa lá`, `Gấu trúc`, `Tu tiên`, `Sách vở`) hoặc khung trơn khi tắt Skin, không dùng nhân vật Tiểu Mai làm skin ngoài màn hình.
+- **Ảnh đại diện thanh bên (`Rig.svelte`):** dùng `Timeline` + `startLoop` trên khung đứng 139×340; giữa các sự kiện giữ đúng 1 khung và không vẽ lại gì (chớp mắt 2–6 giây, 15% chớp đôi).
 
 ## 2. Bản đang phát hành
 
@@ -102,23 +70,11 @@ Góc dưới phía xa nhân vật có nút kéo để phóng to, thu nhỏ (CSS 
   - Đầu trộn giữa bản nhìn thẳng và các bản quay hoặc ngẩng; kính được vẽ trên đầu nên đi cùng đầu.
   - Bàn chân đang đặt được ghim vào chỗ cũ.
   - Cùng mã này vẽ các khung để bộ kiểm đọc (`tools/skins/ai2d/rig/render.mjs`), nên khung được kiểm là khung app phát.
-- **Ôm và đu bảng** (`src/lib/rig/acro.ts`, `acro-draw.ts`):
-  - Mỗi lần chạy, động tác được tính trước một lượt từ vị trí và cỡ của bảng, khoảng 5 ms, rồi phát theo thời gian.
-  - Đu là con lắc dưới mỗi chỗ nắm, giữa hai chỗ nắm là một đoạn bay ngắn. Vận tốc lúc buông và lúc nắm bằng vận tốc con lắc, nên thân không đổi tốc độ đột ngột. Cách này theo lối chuyền cành của vượn.
-  - Tay đặt vào mép bảng bằng động học ngược hai khớp. Chân, tóc, nơ, váy và bảng là lò xo có giảm chấn.
-  - Cánh tay là dải ảnh duỗi thẳng (`acro.webp`) trải theo đường cong, nên khuỷu không gãy nếp ở góc nào. Ba dải: bàn tay thả lỏng, nắm, xoè.
-  - Canvas phủ cả cửa sổ trong lúc diễn rồi thu về khung nhân vật. Cánh tay vòng sau bảng được cắt theo hình bảng.
-  - Cửa sổ trợ lý luôn chừa chỗ trống cho cô ở cả hai bên bảng (`windowSize` trong `src/pet/geometry.ts`), nên đu không dời hay đổi cỡ cửa sổ. Phần trống cho chuột đi xuyên.
-  - Nhịp tự diễn đếm theo số từ: `src/pet/moves.ts`.
 - **Gắn vào app:**
-  - `Rig.svelte` dựng canvas theo `devicePixelRatio`.
-  - `load.ts` nạp tài nguyên một lần mỗi cửa sổ.
-  - `src/pet/Pet.svelte` phát đủ 21 sự kiện trong `stateMachine.events` tại đúng chỗ gọi. `Timeline` (`behaviour.js`) quyết định clip nào chạy.
-  - Ảnh đại diện ở thanh bên của cửa sổ chính cũng là rig.
+  - `Rig.svelte` vẽ ảnh đại diện Tiểu Mai ở thanh bên của cửa sổ chính (`src/main/components/Sidebar.svelte`), kèm 2D copy fallback trên WebKit.
+  - `load.ts` nạp tài nguyên một lần mỗi cửa sổ (`loadRig`).
 - **Vòng vẽ:**
-  - Đứng yên thì không vẽ gì; chỉ chạy khi có sự kiện.
-  - Cử chỉ chạy 30 fps, sự kiện đứng yên chậm hơn, ngủ khoảng 10 fps.
-  - Cửa sổ ẩn hoặc tắt nhân vật thì dừng hẳn.
+  - Ảnh đại diện thanh bên (`Rig.svelte`): đứng yên không vẽ gì, chỉ chạy khi có sự kiện.
 
 ### Số đo
 
@@ -130,17 +86,6 @@ Góc dưới phía xa nhân vật có nút kéo để phóng to, thu nhỏ (CSS 
 | App thật, bản release, chỉ trợ lý, mỗi 16 giây một từ, `pnpm perf` 180 giây, 2 lần | CPU trung bình 3,4–3,9% một nhân, p95 15–17%; 0% giữa các lần đổi từ |
 | App thật: RAM private | Trung bình 160–171 MB, cao nhất 185 MB (nhân vật cũ: 128,6 / 165,7 MB) |
 | App thật (2026-11-07), như trên nhưng 600 giây, 1 lần, qua Remote Desktop | CPU trung bình 3,6% một nhân, p95 16%; RAM private trung bình 172 MB, cao nhất 188 MB |
-
-Ôm và đu bảng chưa đo trên máy yếu. Số đo trên máy không có GPU, Chrome headless (Linux, WebGL phần mềm), 2027-01-02:
-
-| Đo | Kết quả |
-|---|---|
-| Tính trước một động tác | 4–5 ms, trung vị 9 lần |
-| JS mỗi khung | 0,4–0,5 ms, trung vị 200 khung |
-| Luồng chính lúc ôm, so với clip nói mà nó thay | 5,0–7,1% so với 2,3–5,4%, 3 lần |
-| Khung mỗi giây | Đu tối đa 60, ôm tối đa 30 |
-
-Số này không gồm phần GPU, nên không thay được `pnpm perf`.
 
 CPU trong app cao hơn ngân sách đứng yên vì mỗi lần đổi từ chạy clip nói khoảng 5 giây ở 30 fps.
 RAM vượt 150 MB, chủ yếu do WebGL (suy luận: bộ nhớ của trình phát chỉ 7,8 MB).
@@ -196,12 +141,6 @@ pnpm skin:rig                 # thêm -- --no-gates để bỏ đo cổng; BLEND
 cp tools/skins/ai2d/rig/out/rig.json tools/skins/ai2d/rig/out/atlas.webp tools/skins/ai2d/rig/motion/motion-spec.json public/skins/assistant/
 ```
 
-Dải cánh tay cho ôm và đu bảng cắt từ atlas đã phát hành. Chạy lại sau khi atlas đổi; cần numpy, scipy, Pillow:
-
-```bash
-python -I tools/skins/ai2d/rig/acro/strips.py   # public/skins/assistant/acro.webp, acro.json
-```
-
 - `skin:rig` trả mã 1 khi một bước trượt. Với các lỗi đang chấp nhận ở trên, bước kiểm đường nối trượt là đúng.
 - Render và đo cổng dùng Chrome headless. Đường dẫn mặc định là Chrome trên Windows; đặt biến `CHROME` nếu khác.
 - Đo cổng lấy thời gian CPU của Chrome qua PowerShell, nên chỉ chạy trên Windows.
@@ -243,12 +182,6 @@ python -I tools/skins/ai2d/rig/acro/strips.py   # public/skins/assistant/acro.we
   - kính lệch khỏi mắt trong khoảng xoay đầu, đo trên khung màu;
   - bước nhảy tư thế trong một khung.
 - **Bộ kiểm nhất quán và bộ đo giống mặt** bị đóng băng: file kèm sha256 trong `FROZEN`. Kiểm sha256 trước khi chạy; không sửa.
-- **Ôm và đu bảng** không qua motion spec nên có bộ kiểm riêng, `src/lib/rig/acro.test.ts`, chạy trên 27 cỡ nhân vật và cỡ bảng:
-  - đầu và cuối đúng tư thế nghỉ;
-  - không điểm nào đổi vận tốc quá 350 px mỗi giây trong một bước 1/120 giây (mẫu lỗi lệch 4 px phải bị bắt);
-  - tay đúng trên mép bảng ở mọi nhịp, ngoài góc bo;
-  - chân không xuống dưới sàn, tay không ra ngoài cửa sổ.
-  - `tools/e2e/scenarios/pet-moves.js` chạy cả hai động tác trong app.
 - **Cổng CPU/RAM** đo bằng CDP Performance (TaskDuration + raster) trong headless Chrome cùng nhánh Chromium với WebView2, rồi đo lại trong app thật bằng `pnpm perf`.
 - Người kiểm xem từng khung của mọi clip, phóng to đầu và kính, vai và tay áo, khuỷu, cổ tay và bàn tay, hông và gấu váy, gối và bàn chân; liệt kê mọi lỗi theo clip và khung.
 - Một đợt chỉ đạt khi cả bộ kiểm tự động và phần xem bằng mắt đều sạch.

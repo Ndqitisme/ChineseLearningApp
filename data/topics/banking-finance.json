@@ -1,0 +1,405 @@
+{
+  "id": "banking-finance",
+  "words": [
+    {
+      "hanzi": "银行卡",
+      "pinyin": "yínhángkǎ",
+      "vi": "thẻ ngân hàng",
+      "ex": {
+        "zh": "我想办一张新的银行卡。",
+        "py": "Wǒ xiǎng bàn yì zhāng xīn de yínhángkǎ.",
+        "vi": "Tôi muốn làm một chiếc thẻ ngân hàng mới."
+      }
+    },
+    {
+      "hanzi": "信用卡",
+      "pinyin": "xìnyòngkǎ",
+      "vi": "thẻ tín dụng",
+      "ex": {
+        "zh": "这家店可以用信用卡吗？",
+        "py": "Zhè jiā diàn kěyǐ yòng xìnyòngkǎ ma?",
+        "vi": "Quán này có dùng thẻ tín dụng được không?"
+      }
+    },
+    {
+      "hanzi": "储蓄卡",
+      "pinyin": "chǔxùkǎ",
+      "vi": "thẻ ghi nợ; thẻ tiết kiệm",
+      "ex": {
+        "zh": "我的工资都打在这张储蓄卡里。",
+        "py": "Wǒ de gōngzī dōu dǎ zài zhè zhāng chǔxùkǎ li.",
+        "vi": "Lương của tôi đều chuyển vào thẻ ghi nợ này."
+      }
+    },
+    {
+      "hanzi": "开户",
+      "pinyin": "kāihù",
+      "vi": "mở tài khoản",
+      "ex": {
+        "zh": "带护照去银行就可以开户。",
+        "py": "Dài hùzhào qù yínháng jiù kěyǐ kāihù.",
+        "vi": "Mang hộ chiếu ra ngân hàng là mở tài khoản được."
+      }
+    },
+    {
+      "hanzi": "销户",
+      "pinyin": "xiāohù",
+      "vi": "đóng tài khoản",
+      "ex": {
+        "zh": "这张卡不用了，我想去销户。",
+        "py": "Zhè zhāng kǎ bú yòng le, wǒ xiǎng qù xiāohù.",
+        "vi": "Thẻ này không dùng nữa, tôi muốn đi đóng tài khoản."
+      }
+    },
+    {
+      "hanzi": "取款",
+      "pinyin": "qǔkuǎn",
+      "vi": "rút tiền",
+      "ex": {
+        "zh": "请问这台机器可以取款吗？",
+        "py": "Qǐngwèn zhè tái jīqì kěyǐ qǔkuǎn ma?",
+        "vi": "Cho hỏi máy này có rút tiền được không?"
+      }
+    },
+    {
+      "hanzi": "存款",
+      "pinyin": "cúnkuǎn",
+      "vi": "gửi tiền; tiền gửi tiết kiệm",
+      "ex": {
+        "zh": "我想把这笔现金办成定期存款。",
+        "py": "Wǒ xiǎng bǎ zhè bǐ xiànjīn bànchéng dìngqī cúnkuǎn.",
+        "vi": "Tôi muốn gửi số tiền mặt này thành tiết kiệm kỳ hạn."
+      }
+    },
+    {
+      "hanzi": "余额",
+      "pinyin": "yú'é",
+      "vi": "số dư (tài khoản)",
+      "ex": {
+        "zh": "先查一下卡里的余额够不够。",
+        "py": "Xiān chá yíxià kǎ li de yú'é gòu bu gòu.",
+        "vi": "Kiểm tra xem số dư trong thẻ có đủ không đã."
+      }
+    },
+    {
+      "hanzi": "账单",
+      "pinyin": "zhàngdān",
+      "vi": "hóa đơn; sao kê thẻ",
+      "ex": {
+        "zh": "每个月十号要还信用卡账单。",
+        "py": "Měi ge yuè shí hào yào huán xìnyòngkǎ zhàngdān.",
+        "vi": "Ngày 10 hằng tháng phải thanh toán sao kê thẻ tín dụng."
+      }
+    },
+    {
+      "hanzi": "汇率",
+      "pinyin": "huìlǜ",
+      "vi": "tỷ giá hối đoái",
+      "ex": {
+        "zh": "今天人民币的汇率是多少？",
+        "py": "Jīntiān rénmínbì de huìlǜ shì duōshao?",
+        "vi": "Tỷ giá Nhân dân tệ hôm nay là bao nhiêu?"
+      }
+    },
+    {
+      "hanzi": "换汇",
+      "pinyin": "huànhuì",
+      "vi": "đổi ngoại tệ",
+      "ex": {
+        "zh": "出国前我去银行换汇了。",
+        "py": "Chūguó qián wǒ qù yínháng huànhuì le.",
+        "vi": "Trước khi ra nước ngoài tôi đã ra ngân hàng đổi ngoại tệ."
+      }
+    },
+    {
+      "hanzi": "手续费",
+      "pinyin": "shǒuxùfèi",
+      "vi": "phí giao dịch; thủ tục phí",
+      "ex": {
+        "zh": "跨行转账需要交手续费吗？",
+        "py": "Kuàháng zhuǎnzhàng xūyào jiāo shǒuxùfèi ma?",
+        "vi": "Chuyển khoản liên ngân hàng có mất phí giao dịch không?"
+      }
+    },
+    {
+      "hanzi": "利息",
+      "pinyin": "lìxī",
+      "vi": "tiền lãi",
+      "ex": {
+        "zh": "定期存款的利息比活期高。",
+        "py": "Dìngqī cúnkuǎn de lìxī bǐ huóqī gāo.",
+        "vi": "Tiền lãi gửi có kỳ hạn cao hơn không kỳ hạn."
+      }
+    },
+    {
+      "hanzi": "贷款",
+      "pinyin": "dàikuǎn",
+      "vi": "vay vốn; khoản vay",
+      "ex": {
+        "zh": "买房子需要向银行申请贷款。",
+        "py": "Mǎi fángzi xūyào xiàng yínháng shēnqǐng dàikuǎn.",
+        "vi": "Mua nhà cần làm hồ sơ vay vốn ngân hàng."
+      }
+    },
+    {
+      "hanzi": "分期",
+      "pinyin": "fēnqī",
+      "vi": "trả góp theo kỳ",
+      "ex": {
+        "zh": "这台电脑可以分期付款。",
+        "py": "Zhè tái diànnǎo kěyǐ fēnqī fùkuǎn.",
+        "vi": "Chiếc máy tính này có thể trả góp theo kỳ."
+      }
+    },
+    {
+      "hanzi": "还款",
+      "pinyin": "huánkuǎn",
+      "vi": "trả nợ; thanh toán khoản vay",
+      "ex": {
+        "zh": "记得在月底前按时还款。",
+        "py": "Jìde zài yuèdǐ qián ànshí huánkuǎn.",
+        "vi": "Nhớ trả nợ đúng hạn trước cuối tháng."
+      }
+    },
+    {
+      "hanzi": "透支",
+      "pinyin": "tòuzhī",
+      "vi": "thấu chi; chi vượt hạn mức",
+      "ex": {
+        "zh": "信用卡不能随便透支太多。",
+        "py": "Xìnyòngkǎ bù néng suíbiàn tòuzhī tài duō.",
+        "vi": "Không nên tùy tiện thấu chi thẻ tín dụng quá nhiều."
+      }
+    },
+    {
+      "hanzi": "提现",
+      "pinyin": "tíxiàn",
+      "vi": "rút tiền mặt (từ ví về thẻ)",
+      "ex": {
+        "zh": "把零钱提现到银行卡要收手续费。",
+        "py": "Bǎ língqián tíxiàn dào yínhángkǎ yào shōu shǒuxùfèi.",
+        "vi": "Rút tiền từ ví về thẻ ngân hàng sẽ mất phí giao dịch."
+      }
+    },
+    {
+      "hanzi": "充值",
+      "pinyin": "chōngzhí",
+      "vi": "nạp tiền (vào tài khoản, sim)",
+      "ex": {
+        "zh": "话费用完了，我先给手机充值。",
+        "py": "Huàfèi yòngwán le, wǒ xiān gěi shǒujī chōngzhí.",
+        "vi": "Hết tiền cước rồi, tôi nạp tiền điện thoại trước đã."
+      }
+    },
+    {
+      "hanzi": "限额",
+      "pinyin": "xiàn'é",
+      "vi": "hạn mức giao dịch",
+      "ex": {
+        "zh": "这张卡每天的转账限额是多少？",
+        "py": "Zhè zhāng kǎ měitiān de zhuǎnzhàng xiàn'é shì duōshao?",
+        "vi": "Hạn mức chuyển khoản mỗi ngày của thẻ này là bao nhiêu?"
+      }
+    },
+    {
+      "hanzi": "冻结",
+      "pinyin": "dòngjié",
+      "vi": "đóng băng (tài khoản)",
+      "ex": {
+        "zh": "密码输错太多次，卡被冻结了。",
+        "py": "Mìmǎ shūcuò tài duō cì, kǎ bèi dòngjié le.",
+        "vi": "Nhập sai mật khẩu quá nhiều lần, thẻ bị đóng băng rồi."
+      }
+    },
+    {
+      "hanzi": "收款",
+      "pinyin": "shōukuǎn",
+      "vi": "nhận tiền; thu tiền",
+      "ex": {
+        "zh": "请扫这个收款码付款。",
+        "py": "Qǐng sǎo zhège shōukuǎn mǎ fùkuǎn.",
+        "vi": "Vui lòng quét mã nhận tiền này để thanh toán."
+      }
+    },
+    {
+      "hanzi": "付款",
+      "pinyin": "fùkuǎn",
+      "vi": "thanh toán; trả tiền",
+      "ex": {
+        "zh": "请核对金额后再付款。",
+        "py": "Qǐng héduì jīn'é hòu zài fùkuǎn.",
+        "vi": "Vui lòng kiểm tra kỹ số tiền rồi hãy thanh toán."
+      }
+    },
+    {
+      "hanzi": "零钱",
+      "pinyin": "língqián",
+      "vi": "tiền lẻ; tiền ví điện tử",
+      "ex": {
+        "zh": "不好意思，我身上没带零钱。",
+        "py": "Bù hǎoyìsi, wǒ shēnshang méi dài língqián.",
+        "vi": "Xin lỗi, tôi không mang tiền lẻ theo người."
+      }
+    },
+    {
+      "hanzi": "理财",
+      "pinyin": "lǐcái",
+      "vi": "quản lý tài chính; đầu tư",
+      "ex": {
+        "zh": "很多年轻人开始学着理财。",
+        "py": "Hěn duō niánqīngrén kāishǐ xuézhe lǐcái.",
+        "vi": "Nhiều bạn trẻ bắt đầu học cách quản lý tài chính."
+      }
+    },
+    {
+      "hanzi": "基金",
+      "pinyin": "jījīn",
+      "vi": "quỹ đầu tư",
+      "ex": {
+        "zh": "我每个月都会定投一点儿基金。",
+        "py": "Wǒ měi ge yuè dōu huì dìngtóu yìdiǎnr jījīn.",
+        "vi": "Mỗi tháng tôi đều đầu tư định kỳ một ít vào quỹ."
+      }
+    },
+    {
+      "hanzi": "股票",
+      "pinyin": "gǔpiào",
+      "vi": "cổ phiếu",
+      "ex": {
+        "zh": "买股票有风险，要多了解。",
+        "py": "Mǎi gǔpiào yǒu fēngxiǎn, yào duō liǎojiě.",
+        "vi": "Mua cổ phiếu có rủi ro, cần tìm hiểu kỹ."
+      }
+    },
+    {
+      "hanzi": "保险",
+      "pinyin": "bǎoxiǎn",
+      "vi": "bảo hiểm",
+      "ex": {
+        "zh": "出国旅游最好买一份保险。",
+        "py": "Chūguó lǚyóu zuìhǎo mǎi yí fèn bǎoxiǎn.",
+        "vi": "Đi du lịch nước ngoài tốt nhất nên mua một gói bảo hiểm."
+      }
+    },
+    {
+      "hanzi": "人民币",
+      "pinyin": "rénmínbì",
+      "vi": "Nhân dân tệ",
+      "ex": {
+        "zh": "这里只能用人民币结账。",
+        "py": "Zhèli zhǐ néng yòng rénmínbì jiézhàng.",
+        "vi": "Ở đây chỉ có thể thanh toán bằng Nhân dân tệ."
+      }
+    },
+    {
+      "hanzi": "越南盾",
+      "pinyin": "Yuènándùn",
+      "vi": "đồng Việt Nam (VND)",
+      "ex": {
+        "zh": "一块人民币能换多少越南盾？",
+        "py": "Yí kuài rénmínbì néng huàn duōshao Yuènándùn?",
+        "vi": "Một Nhân dân tệ đổi được bao nhiêu đồng Việt Nam?"
+      }
+    },
+    {
+      "hanzi": "身份证",
+      "pinyin": "shēnfènzhèng",
+      "vi": "căn cước công dân; CMND",
+      "ex": {
+        "zh": "办银行卡要带本人身份证。",
+        "py": "Bàn yínhángkǎ yào dài běnrén shēnfènzhèng.",
+        "vi": "Làm thẻ ngân hàng cần mang theo căn cước chính chủ."
+      }
+    },
+    {
+      "hanzi": "护照",
+      "pinyin": "hùzhào",
+      "vi": "hộ chiếu",
+      "ex": {
+        "zh": "你的护照还有多久过期？",
+        "py": "Nǐ de hùzhào hái yǒu duōjiǔ guòqī?",
+        "vi": "Hộ chiếu của bạn còn bao lâu nữa hết hạn?"
+      }
+    },
+    {
+      "hanzi": "居留证",
+      "pinyin": "jūliúzhèng",
+      "vi": "thẻ cư trú; giấy cư trú",
+      "ex": {
+        "zh": "去银行办事要带护照和居留证。",
+        "py": "Qù yínháng bànshì yào dài hùzhào hé jūliúzhèng.",
+        "vi": "Ra ngân hàng làm thủ tục cần mang hộ chiếu và thẻ cư trú."
+      }
+    },
+    {
+      "hanzi": "挂失",
+      "pinyin": "guàshī",
+      "vi": "báo mất (thẻ, giấy tờ)",
+      "ex": {
+        "zh": "银行卡丢了要马上打电话挂失。",
+        "py": "Yínhángkǎ diū le yào mǎshàng dǎ diànhuà guàshī.",
+        "vi": "Mất thẻ ngân hàng phải gọi điện báo mất ngay lập tức."
+      }
+    },
+    {
+      "hanzi": "公证",
+      "pinyin": "gōngzhèng",
+      "vi": "công chứng",
+      "ex": {
+        "zh": "这份文件需要先拿去公证。",
+        "py": "Zhè fèn wénjiàn xūyào xiān náqù gōngzhèng.",
+        "vi": "Tài liệu này cần mang đi công chứng trước."
+      }
+    },
+    {
+      "hanzi": "网银",
+      "pinyin": "wǎngyín",
+      "vi": "ngân hàng trực tuyến",
+      "ex": {
+        "zh": "用手机网银转账非常方便。",
+        "py": "Yòng shǒujī wǎngyín zhuǎnzhàng fēicháng fāngbiàn.",
+        "vi": "Chuyển khoản bằng ngân hàng trực tuyến trên điện thoại rất tiện."
+      }
+    },
+    {
+      "hanzi": "凭证",
+      "pinyin": "píngzhèng",
+      "vi": "chứng từ; biên nhận",
+      "ex": {
+        "zh": "转账成功后请保存好凭证。",
+        "py": "Zhuǎnzhàng chénggōng hòu qǐng bǎocún hǎo píngzhèng.",
+        "vi": "Chuyển khoản thành công xong nhớ lưu lại biên nhận."
+      }
+    },
+    {
+      "hanzi": "流水",
+      "pinyin": "liúshuǐ",
+      "vi": "sao kê giao dịch ngân hàng",
+      "ex": {
+        "zh": "办签证需要打印半年的银行流水。",
+        "py": "Bàn qiānzhèng xūyào dǎyìn bànnián de yínháng liúshuǐ.",
+        "vi": "Làm visa cần in sao kê ngân hàng sáu tháng gần nhất."
+      }
+    },
+    {
+      "hanzi": "利率",
+      "pinyin": "lìlǜ",
+      "vi": "lãi suất",
+      "ex": {
+        "zh": "今年银行的存款利率降了。",
+        "py": "Jīnnián yínháng de cúnkuǎn lìlǜ jiàng le.",
+        "vi": "Năm nay lãi suất tiền gửi ngân hàng đã giảm."
+      }
+    },
+    {
+      "hanzi": "记账",
+      "pinyin": "jìzhàng",
+      "vi": "ghi chép chi tiêu",
+      "ex": {
+        "zh": "我习惯每天用手机记账。",
+        "py": "Wǒ xíguàn měitiān yòng shǒujī jìzhàng.",
+        "vi": "Tôi có thói quen ghi chép chi tiêu mỗi ngày trên điện thoại."
+      }
+    }
+  ]
+}

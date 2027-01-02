@@ -1,0 +1,405 @@
+{
+  "id": "emotions-communication",
+  "words": [
+    {
+      "hanzi": "开心",
+      "pinyin": "kāixīn",
+      "vi": "vui vẻ; hạnh phúc",
+      "ex": {
+        "zh": "今天见到老朋友特别开心。",
+        "py": "Jīntiān jiàndào lǎo péngyou tèbié kāixīn.",
+        "vi": "Hôm nay gặp lại bạn cũ vui quá chừng."
+      }
+    },
+    {
+      "hanzi": "难过",
+      "pinyin": "nánguò",
+      "vi": "buồn bã; khó chịu",
+      "ex": {
+        "zh": "听到这个消息我心里很难过。",
+        "py": "Tīngdào zhège xiāoxi wǒ xīnli hěn nánguò.",
+        "vi": "Nghe tin này trong lòng tôi buồn lắm."
+      }
+    },
+    {
+      "hanzi": "紧张",
+      "pinyin": "jǐnzhāng",
+      "vi": "hồi hộp; căng thẳng",
+      "ex": {
+        "zh": "第一次上台演讲我有点儿紧张。",
+        "py": "Dì yī cì shàngtái yǎnjiǎng wǒ yǒudiǎnr jǐnzhāng.",
+        "vi": "Lần đầu lên sân khấu phát biểu tôi hơi hồi hộp."
+      }
+    },
+    {
+      "hanzi": "担心",
+      "pinyin": "dānxīn",
+      "vi": "lo lắng",
+      "ex": {
+        "zh": "路上注意安全，别让我担心。",
+        "py": "Lùshang zhùyì ānquán, bié ràng wǒ dānxīn.",
+        "vi": "Đi đường cẩn thận nhé, đừng để tôi lo lắng."
+      }
+    },
+    {
+      "hanzi": "焦虑",
+      "pinyin": "jiāolǜ",
+      "vi": "lo âu; bất an",
+      "ex": {
+        "zh": "最近工作太忙，我有点儿焦虑。",
+        "py": "Zuìjìn gōngzuò tài máng, wǒ yǒudiǎnr jiāolǜ.",
+        "vi": "Dạo này việc bận quá nên tôi hơi lo âu."
+      }
+    },
+    {
+      "hanzi": "压力",
+      "pinyin": "yālì",
+      "vi": "áp lực",
+      "ex": {
+        "zh": "周末去爬山可以缓解压力。",
+        "py": "Zhōumò qù páshān kěyǐ huǎnjiě yālì.",
+        "vi": "Cuối tuần đi leo núi giúp giải tỏa áp lực."
+      }
+    },
+    {
+      "hanzi": "放松",
+      "pinyin": "fàngsōng",
+      "vi": "thư giãn; thả lỏng",
+      "ex": {
+        "zh": "听点儿轻音乐放松一下吧。",
+        "py": "Tīng diǎnr qīngyīnyuè fàngsōng yíxià ba.",
+        "vi": "Nghe chút nhạc nhẹ thư giãn đi nào."
+      }
+    },
+    {
+      "hanzi": "感动",
+      "pinyin": "gǎndòng",
+      "vi": "cảm động",
+      "ex": {
+        "zh": "他的那番话让我非常感动。",
+        "py": "Tā de nà fān huà ràng wǒ fēicháng gǎndòng.",
+        "vi": "Những lời ấy của anh ấy làm tôi vô cùng cảm động."
+      }
+    },
+    {
+      "hanzi": "失望",
+      "pinyin": "shīwàng",
+      "vi": "thất vọng",
+      "ex": {
+        "zh": "结果没达到预期，他很失望。",
+        "py": "Jiéguǒ méi dádào yùqī, tā hěn shīwàng.",
+        "vi": "Kết quả không như mong đợi nên anh ấy rất thất vọng."
+      }
+    },
+    {
+      "hanzi": "后悔",
+      "pinyin": "hòuhuǐ",
+      "vi": "hối hận",
+      "ex": {
+        "zh": "错过那次机会我一直很后悔。",
+        "py": "Cuòguò nà cì jīhuì wǒ yìzhí hěn hòuhuǐ.",
+        "vi": "Bỏ lỡ cơ hội lần đó tôi cứ hối hận mãi."
+      }
+    },
+    {
+      "hanzi": "生气",
+      "pinyin": "shēngqì",
+      "vi": "tức giận; giận dỗi",
+      "ex": {
+        "zh": "对不起，我不是故意惹你生气。",
+        "py": "Duìbuqǐ, wǒ bú shì gùyì rě nǐ shēngqì.",
+        "vi": "Xin lỗi, tôi không cố ý chọc bạn giận đâu."
+      }
+    },
+    {
+      "hanzi": "委屈",
+      "pinyin": "wěiqu",
+      "vi": "tủi thân; oan ức",
+      "ex": {
+        "zh": "明明不是她的错，她觉得很委屈。",
+        "py": "Míngmíng bú shì tā de cuò, tā juéde hěn wěiqu.",
+        "vi": "Rõ ràng không phải lỗi của cô ấy nên cô ấy thấy rất tủi thân."
+      }
+    },
+    {
+      "hanzi": "尴尬",
+      "pinyin": "gāngà",
+      "vi": "ngại ngùng; khó xử",
+      "ex": {
+        "zh": "叫错别人的名字真是太尴尬了。",
+        "py": "Jiàocuò biérén de míngzi zhēn shì tài gāngà le.",
+        "vi": "Gọi nhầm tên người khác thật sự ngại chết đi được."
+      }
+    },
+    {
+      "hanzi": "无聊",
+      "pinyin": "wúliáo",
+      "vi": "chán; buồn tẻ",
+      "ex": {
+        "zh": "周末一个人在家太无聊了。",
+        "py": "Zhōumò yí ge rén zài jiā tài wúliáo le.",
+        "vi": "Cuối tuần ở nhà một mình chán quá."
+      }
+    },
+    {
+      "hanzi": "惊讶",
+      "pinyin": "jīngyà",
+      "vi": "ngạc nhiên; kinh ngạc",
+      "ex": {
+        "zh": "听到他辞职，大家都非常惊讶。",
+        "py": "Tīngdào tā cízhí, dàjiā dōu fēicháng jīngyà.",
+        "vi": "Nghe tin anh ấy nghỉ việc, ai cũng rất ngạc nhiên."
+      }
+    },
+    {
+      "hanzi": "羡慕",
+      "pinyin": "xiànmù",
+      "vi": "ngưỡng mộ; ước được như",
+      "ex": {
+        "zh": "我真羡慕你能说一口流利中文。",
+        "py": "Wǒ zhēn xiànmù nǐ néng shuō yì kǒu liúlì Zhōngwén.",
+        "vi": "Tôi thật ngưỡng mộ bạn nói tiếng Trung trôi chảy thế."
+      }
+    },
+    {
+      "hanzi": "佩服",
+      "pinyin": "pèifú",
+      "vi": "khâm phục; nể phục",
+      "ex": {
+        "zh": "我非常佩服你的坚持和勇气。",
+        "py": "Wǒ fēicháng pèifú nǐ de jiānchí hé yǒngqì.",
+        "vi": "Tôi rất khâm phục sự kiên trì và dũng cảm của bạn."
+      }
+    },
+    {
+      "hanzi": "放心",
+      "pinyin": "fàngxīn",
+      "vi": "yên tâm; an tâm",
+      "ex": {
+        "zh": "你放心，这件事交给我来办。",
+        "py": "Nǐ fàngxīn, zhè jiàn shì jiāogěi wǒ lái bàn.",
+        "vi": "Bạn cứ yên tâm, chuyện này cứ để tôi lo."
+      }
+    },
+    {
+      "hanzi": "耐心",
+      "pinyin": "nàixīn",
+      "vi": "kiên nhẫn",
+      "ex": {
+        "zh": "老师讲题总是非常有耐心。",
+        "py": "Lǎoshī jiǎngtí zǒngshì fēicháng yǒu nàixīn.",
+        "vi": "Cô giáo giảng bài lúc nào cũng rất kiên nhẫn."
+      }
+    },
+    {
+      "hanzi": "仔细",
+      "pinyin": "zǐxì",
+      "vi": "kỹ lưỡng; cẩn thận; tỉ mỉ",
+      "ex": {
+        "zh": "发出去之前请再仔细检查一遍。",
+        "py": "Fā chūqù zhīqián qǐng zài zǐxì jiǎnchá yí biàn.",
+        "vi": "Trước khi gửi đi nhớ kiểm tra kỹ lại một lần nữa."
+      }
+    },
+    {
+      "hanzi": "马虎",
+      "pinyin": "mǎhu",
+      "vi": "qua loa; cẩu thả",
+      "ex": {
+        "zh": "算账的时候可不能马虎。",
+        "py": "Suànzhàng de shíhou kě bù néng mǎhu.",
+        "vi": "Lúc tính toán tiền nong tuyệt đối không được cẩu thả."
+      }
+    },
+    {
+      "hanzi": "靠谱",
+      "pinyin": "kàopǔ",
+      "vi": "đáng tin cậy; chắc chắn",
+      "ex": {
+        "zh": "小王做事一直都很靠谱。",
+        "py": "Xiǎo Wáng zuòshì yìzhí dōu hěn kàopǔ.",
+        "vi": "Tiểu Vương làm việc trước giờ đều rất đáng tin cậy."
+      }
+    },
+    {
+      "hanzi": "厉害",
+      "pinyin": "lìhai",
+      "vi": "giỏi; dữ dội",
+      "ex": {
+        "zh": "你自学一年就这么厉害了！",
+        "py": "Nǐ zìxué yì nián jiù zhème lìhai le!",
+        "vi": "Bạn tự học một năm mà đã giỏi thế này rồi!"
+      }
+    },
+    {
+      "hanzi": "纠结",
+      "pinyin": "jiūjié",
+      "vi": "phân vân; lưỡng lự",
+      "ex": {
+        "zh": "买白色还是黑色，我好纠结。",
+        "py": "Mǎi báisè háishi hēisè, wǒ hǎo jiūjié.",
+        "vi": "Mua màu trắng hay màu đen đây, tôi phân vân quá."
+      }
+    },
+    {
+      "hanzi": "崩溃",
+      "pinyin": "bēngkuì",
+      "vi": "suy sụp; muốn phát điên",
+      "ex": {
+        "zh": "加班到半夜电脑死机，我快崩溃了。",
+        "py": "Jiābān dào bànyè diànnǎo sǐjī, wǒ kuài bēngkuì le.",
+        "vi": "Tăng ca đến nửa đêm mà máy tính bị treo, tôi muốn phát điên luôn."
+      }
+    },
+    {
+      "hanzi": "治愈",
+      "pinyin": "zhìyù",
+      "vi": "chữa lành; xoa dịu tâm hồn",
+      "ex": {
+        "zh": "这首温柔的歌听起来很治愈。",
+        "py": "Zhè shǒu wēnróu de gē tīng qǐlái hěn zhìyù.",
+        "vi": "Bài hát dịu dàng này nghe thấy rất chữa lành."
+      }
+    },
+    {
+      "hanzi": "抱怨",
+      "pinyin": "bàoyuàn",
+      "vi": "phàn nàn; kêu ca",
+      "ex": {
+        "zh": "与其抱怨，不如想办法解决。",
+        "py": "Yǔqí bàoyuàn, bùrú xiǎng bànfǎ jiějué.",
+        "vi": "Thay vì phàn nàn, chi bằng nghĩ cách giải quyết."
+      }
+    },
+    {
+      "hanzi": "安慰",
+      "pinyin": "ānwèi",
+      "vi": "an ủi",
+      "ex": {
+        "zh": "我难过时朋友一直在安慰我。",
+        "py": "Wǒ nánguò shí péngyou yìzhí zài ānwèi wǒ.",
+        "vi": "Lúc tôi buồn bạn bè luôn ở bên an ủi tôi."
+      }
+    },
+    {
+      "hanzi": "鼓励",
+      "pinyin": "gǔlì",
+      "vi": "động viên; khích lệ",
+      "ex": {
+        "zh": "谢谢你一直支持和鼓励我。",
+        "py": "Xièxie nǐ yìzhí zhīchí hé gǔlì wǒ.",
+        "vi": "Cảm ơn bạn đã luôn ủng hộ và động viên tôi."
+      }
+    },
+    {
+      "hanzi": "夸",
+      "pinyin": "kuā",
+      "vi": "khen; tán dương",
+      "ex": {
+        "zh": "老板今天在会上夸你做得好。",
+        "py": "Lǎobǎn jīntiān zài huìshang kuā nǐ zuò de hǎo.",
+        "vi": "Hôm nay sếp khen bạn làm tốt trong cuộc họp đấy."
+      }
+    },
+    {
+      "hanzi": "吐槽",
+      "pinyin": "tùcáo",
+      "vi": "than phiền (vui); cà khịa",
+      "ex": {
+        "zh": "大家边喝咖啡边吐槽最近的事。",
+        "py": "Dàjiā biān hē kāfēi biān tùcáo zuìjìn de shì.",
+        "vi": "Mọi người vừa uống cà phê vừa than phiền mấy chuyện dạo này."
+      }
+    },
+    {
+      "hanzi": "误会",
+      "pinyin": "wùhuì",
+      "vi": "hiểu lầm",
+      "ex": {
+        "zh": "不好意思，刚才是我误会你了。",
+        "py": "Bù hǎoyìsi, gāngcái shì wǒ wùhuì nǐ le.",
+        "vi": "Xin lỗi nhé, lúc nãy là tôi hiểu lầm bạn."
+      }
+    },
+    {
+      "hanzi": "道歉",
+      "pinyin": "dàoqiàn",
+      "vi": "xin lỗi; nhận lỗi",
+      "ex": {
+        "zh": "做错了事应该主动去道歉。",
+        "py": "Zuòcuò le shì yīnggāi zhǔdòng qù dàoqiàn.",
+        "vi": "Làm sai thì nên chủ động đi xin lỗi."
+      }
+    },
+    {
+      "hanzi": "原谅",
+      "pinyin": "yuánliàng",
+      "vi": "tha thứ",
+      "ex": {
+        "zh": "这次请你原谅我的粗心吧。",
+        "py": "Zhè cì qǐng nǐ yuánliàng wǒ de cūxīn ba.",
+        "vi": "Lần này mong bạn tha thứ cho sự bất cẩn của tôi nhé."
+      }
+    },
+    {
+      "hanzi": "商量",
+      "pinyin": "shāngliang",
+      "vi": "bàn bạc; thương lượng",
+      "ex": {
+        "zh": "这件事我回家和家人商量一下。",
+        "py": "Zhè jiàn shì wǒ huíjiā hé jiārén shāngliang yíxià.",
+        "vi": "Chuyện này tôi về nhà bàn bạc với gia đình đã."
+      }
+    },
+    {
+      "hanzi": "建议",
+      "pinyin": "jiànyì",
+      "vi": "đề xuất; góp ý; lời khuyên",
+      "ex": {
+        "zh": "谢谢你的建议，我会认真考虑。",
+        "py": "Xièxie nǐ de jiànyì, wǒ huì rènzhēn kǎolǜ.",
+        "vi": "Cảm ơn góp ý của bạn, tôi sẽ cân nhắc kỹ."
+      }
+    },
+    {
+      "hanzi": "决定",
+      "pinyin": "juédìng",
+      "vi": "quyết định",
+      "ex": {
+        "zh": "我已经决定下个月去上海工作。",
+        "py": "Wǒ yǐjīng juédìng xià ge yuè qù Shànghǎi gōngzuò.",
+        "vi": "Tôi đã quyết định tháng sau đi Thượng Hải làm việc."
+      }
+    },
+    {
+      "hanzi": "坚持",
+      "pinyin": "jiānchí",
+      "vi": "kiên trì",
+      "ex": {
+        "zh": "学中文最重要的是每天坚持。",
+        "py": "Xué Zhōngwén zuì zhòngyào de shì měitiān jiānchí.",
+        "vi": "Học tiếng Trung quan trọng nhất là kiên trì mỗi ngày."
+      }
+    },
+    {
+      "hanzi": "放弃",
+      "pinyin": "fàngqì",
+      "vi": "từ bỏ; bỏ cuộc",
+      "ex": {
+        "zh": "遇到困难也不要轻易放弃。",
+        "py": "Yùdào kùnnan yě bú yào qīngyì fàngqì.",
+        "vi": "Gặp khó khăn cũng đừng dễ dàng bỏ cuộc."
+      }
+    },
+    {
+      "hanzi": "顺便",
+      "pinyin": "shùnbiàn",
+      "vi": "nhân tiện; tiện thể",
+      "ex": {
+        "zh": "我去超市，顺便帮你买瓶水吧。",
+        "py": "Wǒ qù chāoshì, shùnbiàn bāng nǐ mǎi píng shuǐ ba.",
+        "vi": "Tôi đi siêu thị, tiện thể mua giúp bạn chai nước nhé."
+      }
+    }
+  ]
+}

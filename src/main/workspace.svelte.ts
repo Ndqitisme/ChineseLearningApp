@@ -8,6 +8,10 @@ export const MAX_TABS = 8;
 /** Narrowest useful pane, and the gutter between two. */
 export const MIN_PANE = 360;
 export const GUTTER = 8;
+/** Golden ratio split (61.8% / 38.2%): primary pane stays wide while the side pane stays readable. */
+export const PHI_RATIO = 0.618;
+/** Harmonic snap stops for the divider, within 12 px of the drop point. */
+export const SNAP_RATIOS = [0.382, 0.5, PHI_RATIO] as const;
 
 interface Entry { path: string; scroll: number }
 
@@ -74,7 +78,7 @@ export class Workspace {
   panes = $state.raw<Pane[]>([new Pane([new Tab('/')])]);
   focused = $state(0);
   /** Share of the width the first pane takes. */
-  ratio = $state(0.5);
+  ratio = $state(PHI_RATIO);
   /** The sidebar shows icons only. */
   rail = $state(false);
 
@@ -217,11 +221,19 @@ export class Workspace {
   }
 }
 
-/** First pane's share for a divider dropped at `x` of `width`: both panes stay usable, and the middle holds on. */
+/** First pane's share for a divider dropped at `x` of `width`: both panes stay usable, and harmonic stops hold on. */
 export function dividerRatio(x: number, width: number): number {
-  const usable = width - GUTTER, min = Math.min(0.5, MIN_PANE / usable);
+  const usable = width - GUTTER;
+  if (usable <= 0) return 0.5;
+  const min = Math.min(0.5, MIN_PANE / usable);
   const r = Math.min(1 - min, Math.max(min, x / usable));
-  return Math.abs(r - 0.5) * usable < 12 ? 0.5 : r;
+  let best = r, bestDist = 12;
+  for (const stop of SNAP_RATIOS) {
+    if (stop < min || stop > 1 - min) continue;
+    const dist = Math.abs(r - stop) * usable;
+    if (dist < bestDist) { best = stop; bestDist = dist; }
+  }
+  return best;
 }
 
 export const workspace = new Workspace();

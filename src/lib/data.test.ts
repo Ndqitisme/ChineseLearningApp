@@ -85,3 +85,53 @@ describe('loadLevels', () => {
     expect(words.slice(coreCount).map(minLevel)).toEqual(packs.flatMap((p) => p.words.map(() => p.level)));
   });
 });
+
+const readTsvRows = (path: string) =>
+  readFileSync(path, 'utf8').split(/\r?\n/).slice(1).filter((l) => l.trim() && !l.startsWith('#')).map((l) => l.split('\t'));
+
+describe('false friends, measure words, topics and QA', () => {
+  it('attaches valid Word.trap entries to core and packs and never pairs trap with hanviet', () => {
+    const tsvRows = readTsvRows('data/hanviet/false-friends.tsv');
+    const trapped = [...allById.values()].filter((w) => w.trap);
+    expect(trapped.length).toBe(tsvRows.length);
+    expect(trapped.some((w) => coreById.has(w.id))).toBe(true);
+    expect(trapped.some((w) => !coreById.has(w.id))).toBe(true);
+    for (const w of trapped) {
+      expect(w.hanviet, `${w.id} must not have both hanviet and trap`).toBeUndefined();
+      expect(w.trap!.vi.trim(), w.id).toBeTruthy();
+      expect(w.trap!.hv?.trim(), w.id).toBeTruthy();
+      expect(w.trap!.real?.trim(), w.id).toBeTruthy();
+      expect(w.trap!.note?.trim(), w.id).toBeTruthy();
+    }
+  });
+
+  it('attaches valid Word.mw entries across the dataset and keeps every core mw inside core', () => {
+    const tsvRows = readTsvRows('data/measure-words.tsv');
+    const withMw = [...allById.values()].filter((w) => w.mw);
+    expect(withMw.length).toBe(tsvRows.length);
+    expect(withMw.some((w) => coreById.has(w.id))).toBe(true);
+    expect(withMw.some((w) => !coreById.has(w.id))).toBe(true);
+    for (const w of withMw) {
+      expect([...w.mw!].length, w.id).toBe(1);
+      expect(allById.has(w.mw!), `${w.id} → mw "${w.mw}" must exist in dataset`).toBe(true);
+    }
+    for (const w of coreSet.words) {
+      if (w.mw) expect(coreById.has(w.mw), `core word ${w.id} → mw "${w.mw}" must be in core`).toBe(true);
+    }
+  });
+
+  it('covers all 32 topics with >= 2 QA items each and gives every topic word an example', () => {
+    expect(coreSet.topics.length).toBe(32);
+    const qaCount = new Map<string, number>();
+    for (const q of coreSet.qa) qaCount.set(q.topic, (qaCount.get(q.topic) ?? 0) + 1);
+    for (const t of coreSet.topics) {
+      expect(new Set(t.words).size, `${t.id} has duplicate words`).toBe(t.words.length);
+      expect(qaCount.get(t.id) ?? 0, `${t.id} needs >= 2 QA items`).toBeGreaterThanOrEqual(2);
+      for (const id of t.words) {
+        const w = coreById.get(id);
+        expect(w, `${t.id}: missing word ${id}`).toBeDefined();
+        expect(w!.ex?.zh?.trim() && w!.ex?.py?.trim() && w!.ex?.vi?.trim(), `${t.id}: ${id} missing ex`).toBeTruthy();
+      }
+    }
+  });
+});

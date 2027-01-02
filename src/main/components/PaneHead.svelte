@@ -2,7 +2,7 @@
   // A pane's top row: back, its tabs, a new tab, and the split.
   import Icon from '../../lib/ui/Icon.svelte';
   import { morph } from '../motion.ts';
-  import { workspace, type Pane, type Tab } from '../workspace.svelte.ts';
+  import { GUTTER, MIN_PANE, workspace, type Pane, type Tab } from '../workspace.svelte.ts';
 
   interface Props {
     pane: Pane;
@@ -45,7 +45,10 @@
     const box = strip.getBoundingClientRect(), stage = strip.closest('.stage')!.getBoundingClientRect();
     over = null;
     if (e.clientY > box.bottom + 16 && e.clientY < stage.bottom && e.clientX > stage.left && e.clientX < stage.right) {
-      const side = e.clientX > stage.left + stage.width * (workspace.split ? workspace.ratio : 0.5) ? 1 : 0;
+      const usable = stage.width - GUTTER;
+      const min = usable > 0 ? Math.min(0.5, MIN_PANE / usable) : 0.5;
+      const splitAt = Math.min(1 - min, Math.max(min, workspace.ratio));
+      const side = e.clientX > stage.left + usable * splitAt + GUTTER / 2 ? 1 : 0;
       if (workspace.split ? side !== at : pane.tabs.length > 1) over = side;
     }
     ondrop(over);
@@ -102,17 +105,18 @@
   /* 48 = 32 and 8 px around it; 8 in from the pane's 20 px corner, so the parts have 12 px corners. */
   .head { display: flex; align-items: center; gap: var(--s1); height: 48px; padding: var(--s2); box-shadow: inset 0 -1px 0 var(--border); }
   .tool, .name, .x { border: 0; background: transparent; color: var(--text-2); cursor: pointer; }
-  .tool { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border-radius: var(--r-control); transition: background var(--fade) linear, color var(--fade) linear; }
+  .tool { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border-radius: var(--r-control);
+    transition: background var(--fade) var(--ease-out, var(--ease-in)), color var(--fade) var(--ease-out, var(--ease-in)), transform var(--press, 90ms) var(--ease-out, var(--ease-in)); }
   .tool:hover:not(:disabled) { background: color-mix(in srgb, var(--primary) 12%, transparent); color: var(--text); }
-  .tool:active:not(:disabled) { background: color-mix(in srgb, var(--primary) 20%, transparent); }
+  .tool:active:not(:disabled) { background: color-mix(in srgb, var(--primary) 20%, transparent); transform: scale(.94); }
   .tool:disabled { cursor: default; opacity: .4; }
   .tool[aria-pressed='true'] { background: var(--primary-soft); color: var(--primary-ink); }
   .spacer { flex: 1; }
   .tabs { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 168px); gap: var(--s1); height: 32px; min-width: 0; }
   /* One pill glides behind the tab in front: only its transform changes. */
-  .pill { grid-area: 1 / 1; border-radius: var(--r-control); background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); transform: translateX(calc(var(--i) * (100% + 4px) + var(--dx))); transition: transform var(--move) var(--ease-move); }
+  .pill { grid-area: 1 / 1; border-radius: var(--r-control); background: var(--surface); box-shadow: var(--elev-1, inset 0 0 0 1px var(--border)); transform: translateX(calc(var(--i) * (100% + 4px) + var(--dx))); transition: transform var(--move) var(--ease-move); }
   .pill.drag { transition: none; z-index: 2; box-shadow: inset 0 0 0 1px var(--primary), var(--lift); }
-  .tab { grid-row: 1; position: relative; display: flex; align-items: center; min-width: 0; border-radius: var(--r-control); transition: background var(--fade) linear; }
+  .tab { grid-row: 1; position: relative; display: flex; align-items: center; min-width: 0; border-radius: var(--r-control); transition: background var(--fade) var(--ease-out, var(--ease-in)); }
   .tab.drag { z-index: 3; transform: translateX(var(--dx)); }
   .tab:hover:not(.on) { background: color-mix(in srgb, var(--primary) 8%, transparent); }
   .name { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--s2); height: 32px; padding: 0 var(--s2); border-radius: var(--r-control); font-size: 14px; line-height: 20px; font-weight: 600; touch-action: none; }
@@ -120,8 +124,10 @@
   .on .name { color: var(--text); font-weight: 700; }
   .label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .label.han { font-size: 16px; }
-  .x { flex: none; display: grid; place-items: center; width: 24px; height: 24px; margin-right: var(--s1); padding: 0; border-radius: var(--r-part); opacity: 0; }
+  .x { flex: none; display: grid; place-items: center; width: 24px; height: 24px; margin-right: var(--s1); padding: 0; border-radius: var(--r-part); opacity: 0;
+    transition: opacity var(--fade) var(--ease-out, var(--ease-in)), background var(--fade) var(--ease-out, var(--ease-in)), color var(--fade) var(--ease-out, var(--ease-in)), transform var(--press, 90ms) var(--ease-out, var(--ease-in)); }
   .tab:hover .x, .on .x, .tab:focus-within .x { opacity: 1; }
   .x:hover { background: color-mix(in srgb, var(--text) 12%, transparent); color: var(--text); }
+  .x:active { transform: scale(.94); }
   .name:focus-visible { outline-offset: -2px; }
 </style>

@@ -27,23 +27,24 @@ describe('settings migration', () => {
     expect(fromSaved({ tokenOverrides: { light: { primary: '#fff' } } }).tokenOverrides).toEqual({ light: { primary: '#fff' }, dark: {} });
   });
 
-  it('turns the old character switch into the skin switch with the character skin', () => {
-    expect(fromSaved({ settingsVersion: 4, petCharacter: false })).toMatchObject({ petSkinOn: false, petSkin: 'assistant' });
-    expect(fromSaved({ settingsVersion: 4, petCharacter: true })).toMatchObject({ petSkinOn: true, petSkin: 'assistant' });
+  it('turns the old character switch into the skin switch with the default leaf border skin', () => {
+    expect(fromSaved({ settingsVersion: 4, petCharacter: false })).toMatchObject({ petSkinOn: false, petSkin: 'leaf' });
+    expect(fromSaved({ settingsVersion: 4, petCharacter: true })).toMatchObject({ petSkinOn: true, petSkin: 'leaf' });
     // Never set, or damaged: the defaults.
-    expect(fromSaved({ settingsVersion: 4 })).toMatchObject({ petSkinOn: true, petSkin: 'assistant' });
-    expect(fromSaved({ settingsVersion: 4, petCharacter: 'no' })).toMatchObject({ petSkinOn: true, petSkin: 'assistant' });
+    expect(fromSaved({ settingsVersion: 4 })).toMatchObject({ petSkinOn: true, petSkin: 'leaf' });
+    expect(fromSaved({ settingsVersion: 4, petCharacter: 'no' })).toMatchObject({ petSkinOn: true, petSkin: 'leaf' });
     // The new fields win over a stale old one.
-    expect(fromSaved({ petCharacter: false, petSkinOn: true, petSkin: 'leaf' })).toMatchObject({ petSkinOn: true, petSkin: 'leaf' });
+    expect(fromSaved({ petCharacter: false, petSkinOn: true, petSkin: 'panda' })).toMatchObject({ petSkinOn: true, petSkin: 'panda' });
     expect('petCharacter' in fromSaved({ petCharacter: false })).toBe(false);
   });
 
-  it('reads the removed bamboo skin as the leaf skin', () => {
+  it('reads removed bamboo and assistant skins as the leaf skin', () => {
     expect(fromSaved({ petSkin: 'bamboo' }).petSkin).toBe('leaf');
+    expect(fromSaved({ petSkin: 'assistant' }).petSkin).toBe('leaf');
   });
 
-  it('reads an unknown skin as the character skin', () => {
-    expect(fromSaved({ petSkin: 'gold' }).petSkin).toBe('assistant');
+  it('reads an unknown skin as the default leaf skin', () => {
+    expect(fromSaved({ petSkin: 'gold' }).petSkin).toBe('leaf');
   });
 
   it('keeps a saved edition and reads a damaged one as the 2025 default', () => {

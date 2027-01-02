@@ -9,6 +9,7 @@
   import Review from '../pages/Review.svelte';
   import Search from '../pages/Search.svelte';
   import Settings from '../pages/Settings.svelte';
+  import Sprint from '../pages/Sprint.svelte';
   import Support from '../pages/Support.svelte';
   import Tones from '../pages/Tones.svelte';
   import TopicPage from '../pages/Topic.svelte';
@@ -74,6 +75,7 @@
       {:else if route.name === 'write'}<Write params={route.params} />
       {:else if route.name === 'build'}<Build params={route.params} />
       {:else if route.name === 'tones'}<Tones params={route.params} />
+      {:else if route.name === 'sprint'}<Sprint params={route.params} />
       {:else if route.name === 'search'}<Search query={route.params[0] ?? ''} />
       {:else if route.name === 'notebook'}<Notebook />
       {:else if route.name === 'settings'}<Settings section={route.params[0]} />

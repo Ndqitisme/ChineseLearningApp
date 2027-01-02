@@ -51,3 +51,17 @@ export function gradeFromAnswer(correct: boolean, ms: number): Grade {
   if (!correct) return Rating.Again;
   return ms > 8000 ? Rating.Hard : Rating.Good;
 }
+
+export type ReviewDirection = 'hanzi-to-vi' | 'vi-to-hanzi';
+
+/** Even reps (including brand-new cards) ask Hanzi → Vietnamese; odd reps ask Vietnamese → Hanzi. */
+export function reviewDirection(card: Pick<SrsCardJson, 'reps'> | undefined): ReviewDirection {
+  return (card?.reps ?? 0) % 2 === 1 ? 'vi-to-hanzi' : 'hanzi-to-vi';
+}
+
+/** Maps a typed-pinyin verdict to an FSRS grade: exact → Good, tone-only → Hard, wrong → Again. */
+export function gradeFromPinyinMatch(verdict: 'exact' | 'tone-only' | 'wrong'): Grade {
+  if (verdict === 'exact') return Rating.Good;
+  if (verdict === 'tone-only') return Rating.Hard;
+  return Rating.Again;
+}

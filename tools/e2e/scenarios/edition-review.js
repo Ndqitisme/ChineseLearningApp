@@ -46,8 +46,12 @@ export default async function (t) {
     await go('#/practice');
     await t.waitFor(main, 'a', `Ôn tập (${count})`);
     await go('#/review');
-    await t.waitFor(main, '.flash .hz');
-    const hz = await t.text(main, '.flash .hz');
+    // Seeded with odd reps (reps: 5): bidirectional review opens Nghĩa → Chữ (.vi-front, hiding .hz until flipped).
+    await t.waitFor(main, '.flash .vi-front', first.vi);
+    t.assert(!(await main.$('.flash .hz')), `${e} odd-rep review card leaked hanzi before flipping`);
+    await main.click('.flash');
+    await t.waitFor(main, '.back .hz');
+    const hz = await t.text(main, '.back .hz');
     t.assert(hz === first.hanzi, `${e} first review card ${hz}, expected ${first.hanzi}`);
     const nb = await notebook();
     t.assert(nb.includes(only2025.id) && nb.includes(only2021.id), `${e} notebook ${nb}`);
@@ -69,8 +73,9 @@ export default async function (t) {
 
   await t.step('2025: grading the 2025-only card leaves the others alone', async () => {
     await go('#/review');
-    await t.waitFor(main, '.flash .hz', only2025.hanzi);
+    await t.waitFor(main, '.flash .vi-front', only2025.vi);
     await main.click('.flash');
+    await t.waitFor(main, '.back .hz', only2025.hanzi);
     await main.keyboard.press('3');
     await main.waitForFunction((id) => JSON.parse(localStorage.getItem('e2e:store:progress.json') ?? '{}').srs?.[id]?.reps === 6, { timeout: 5000 }, only2025.id);
     const p = await t.store(main, 'progress.json');

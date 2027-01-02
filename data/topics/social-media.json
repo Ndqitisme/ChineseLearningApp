@@ -1,0 +1,405 @@
+{
+  "id": "social-media",
+  "words": [
+    {
+      "hanzi": "朋友圈",
+      "pinyin": "péngyouquān",
+      "vi": "bảng tin WeChat (Moments)",
+      "ex": {
+        "zh": "我刚在朋友圈发了几张照片。",
+        "py": "Wǒ gāng zài péngyouquān fāle jǐ zhāng zhàopiàn.",
+        "vi": "Tôi vừa đăng mấy tấm ảnh lên bảng tin WeChat."
+      }
+    },
+    {
+      "hanzi": "点赞",
+      "pinyin": "diǎnzàn",
+      "vi": "thả tim; bấm thích",
+      "ex": {
+        "zh": "看到你的动态我马上点赞了。",
+        "py": "Kàndào nǐ de dòngtài wǒ mǎshàng diǎnzàn le.",
+        "vi": "Thấy bài đăng của bạn là tôi bấm thích ngay."
+      }
+    },
+    {
+      "hanzi": "评论",
+      "pinyin": "pínglùn",
+      "vi": "bình luận",
+      "ex": {
+        "zh": "这条视频下面的评论很有意思。",
+        "py": "Zhè tiáo shìpín xiàmiàn de pínglùn hěn yǒu yìsi.",
+        "vi": "Bình luận dưới video này rất thú vị."
+      }
+    },
+    {
+      "hanzi": "转发",
+      "pinyin": "zhuǎnfā",
+      "vi": "chia sẻ lại; chuyển tiếp",
+      "ex": {
+        "zh": "这篇文章不错，我转发给你看看。",
+        "py": "Zhè piān wénzhāng búcuò, wǒ zhuǎnfā gěi nǐ kànkan.",
+        "vi": "Bài viết này hay lắm, tôi chuyển tiếp cho bạn xem thử."
+      }
+    },
+    {
+      "hanzi": "关注",
+      "pinyin": "guānzhù",
+      "vi": "theo dõi (tài khoản)",
+      "ex": {
+        "zh": "我关注了几个教中文的账号。",
+        "py": "Wǒ guānzhù le jǐ ge jiāo Zhōngwén de zhànghào.",
+        "vi": "Tôi theo dõi vài tài khoản dạy tiếng Trung."
+      }
+    },
+    {
+      "hanzi": "取关",
+      "pinyin": "qǔguān",
+      "vi": "bỏ theo dõi",
+      "ex": {
+        "zh": "广告太多了，我只好取关了。",
+        "py": "Guǎnggào tài duō le, wǒ zhǐhǎo qǔguān le.",
+        "vi": "Quảng cáo nhiều quá nên tôi đành bỏ theo dõi."
+      }
+    },
+    {
+      "hanzi": "粉丝",
+      "pinyin": "fěnsī",
+      "vi": "người hâm mộ; người theo dõi",
+      "ex": {
+        "zh": "这个美食博主有十万粉丝。",
+        "py": "Zhège měishí bózhǔ yǒu shíwàn fěnsī.",
+        "vi": "Blogger ẩm thực này có một trăm nghìn người theo dõi."
+      }
+    },
+    {
+      "hanzi": "博主",
+      "pinyin": "bózhǔ",
+      "vi": "blogger; người làm nội dung",
+      "ex": {
+        "zh": "我很喜欢看这位旅行博主。",
+        "py": "Wǒ hěn xǐhuan kàn zhè wèi lǚxíng bózhǔ.",
+        "vi": "Tôi rất thích xem blogger du lịch này."
+      }
+    },
+    {
+      "hanzi": "网红",
+      "pinyin": "wǎnghóng",
+      "vi": "người nổi tiếng trên mạng",
+      "ex": {
+        "zh": "这家网红奶茶店天天排队。",
+        "py": "Zhè jiā wǎnghóng nǎichádiàn tiāntiān páiduì.",
+        "vi": "Quán trà sữa nổi rần rần trên mạng này ngày nào cũng xếp hàng."
+      }
+    },
+    {
+      "hanzi": "热搜",
+      "pinyin": "rèsōu",
+      "vi": "top tìm kiếm; xu hướng nóng",
+      "ex": {
+        "zh": "这件事今天上了微博热搜。",
+        "py": "Zhè jiàn shì jīntiān shàngle Wēibó rèsōu.",
+        "vi": "Chuyện này hôm nay lên top tìm kiếm Weibo luôn."
+      }
+    },
+    {
+      "hanzi": "群聊",
+      "pinyin": "qúnliáo",
+      "vi": "nhóm chat; trò chuyện nhóm",
+      "ex": {
+        "zh": "大家有什么通知都发在群聊里。",
+        "py": "Dàjiā yǒu shénme tōngzhī dōu fā zài qúnliáo li.",
+        "vi": "Mọi người có thông báo gì đều gửi trong nhóm chat."
+      }
+    },
+    {
+      "hanzi": "拉群",
+      "pinyin": "lāqún",
+      "vi": "tạo nhóm chat; thêm vào nhóm",
+      "ex": {
+        "zh": "为了方便沟通，我先拉群吧。",
+        "py": "Wèile fāngbiàn gōutōng, wǒ xiān lāqún ba.",
+        "vi": "Để tiện trao đổi, tôi tạo nhóm chat trước nhé."
+      }
+    },
+    {
+      "hanzi": "私信",
+      "pinyin": "sīxìn",
+      "vi": "nhắn tin riêng; inbox",
+      "ex": {
+        "zh": "具体价格请私信我了解。",
+        "py": "Jùtǐ jiàgé qǐng sīxìn wǒ liǎojiě.",
+        "vi": "Giá cụ thể vui lòng nhắn tin riêng cho tôi để biết thêm."
+      }
+    },
+    {
+      "hanzi": "语音",
+      "pinyin": "yǔyīn",
+      "vi": "tin nhắn thoại; giọng nói",
+      "ex": {
+        "zh": "我在开车，给你发条语音。",
+        "py": "Wǒ zài kāichē, gěi nǐ fā tiáo yǔyīn.",
+        "vi": "Tôi đang lái xe, gửi bạn tin nhắn thoại nhé."
+      }
+    },
+    {
+      "hanzi": "表情包",
+      "pinyin": "biǎoqíngbāo",
+      "vi": "nhãn dán; bộ sticker",
+      "ex": {
+        "zh": "聊天时发表情包特别搞笑。",
+        "py": "Liáotiān shí fā biǎoqíngbāo tèbié gǎoxiào.",
+        "vi": "Lúc chat gửi sticker vào buồn cười lắm."
+      }
+    },
+    {
+      "hanzi": "置顶",
+      "pinyin": "zhìdǐng",
+      "vi": "ghim lên đầu",
+      "ex": {
+        "zh": "我把工作群置顶在最上面。",
+        "py": "Wǒ bǎ gōngzuòqún zhìdǐng zài zuì shàngmiàn.",
+        "vi": "Tôi ghim nhóm công việc lên trên cùng."
+      }
+    },
+    {
+      "hanzi": "静音",
+      "pinyin": "jìngyīn",
+      "vi": "tắt tiếng; chế độ im lặng",
+      "ex": {
+        "zh": "开会前请把手机调成静音。",
+        "py": "Kāihuì qián qǐng bǎ shǒujī tiáochéng jìngyīn.",
+        "vi": "Trước khi họp vui lòng chuyển điện thoại sang chế độ im lặng."
+      }
+    },
+    {
+      "hanzi": "免打扰",
+      "pinyin": "miǎndǎrǎo",
+      "vi": "tắt thông báo; không làm phiền",
+      "ex": {
+        "zh": "消息太多了，我开了免打扰。",
+        "py": "Xiāoxi tài duō le, wǒ kāile miǎndǎrǎo.",
+        "vi": "Tin nhắn nhiều quá, tôi bật chế độ tắt thông báo rồi."
+      }
+    },
+    {
+      "hanzi": "拉黑",
+      "pinyin": "lāhēi",
+      "vi": "chặn (liên hệ, tài khoản)",
+      "ex": {
+        "zh": "这个骗子已经被我拉黑了。",
+        "py": "Zhège piànzi yǐjīng bèi wǒ lāhēi le.",
+        "vi": "Kẻ lừa đảo này đã bị tôi chặn rồi."
+      }
+    },
+    {
+      "hanzi": "屏蔽",
+      "pinyin": "píngbì",
+      "vi": "ẩn bài; chặn hiển thị",
+      "ex": {
+        "zh": "我把广告账号全部屏蔽了。",
+        "py": "Wǒ bǎ guǎnggào zhànghào quánbù píngbì le.",
+        "vi": "Tôi đã ẩn hết các tài khoản quảng cáo rồi."
+      }
+    },
+    {
+      "hanzi": "撤回",
+      "pinyin": "chèhuí",
+      "vi": "thu hồi (tin nhắn)",
+      "ex": {
+        "zh": "刚发错消息，我赶紧撤回了。",
+        "py": "Gāng fācuò xiāoxi, wǒ gǎnjǐn chèhuí le.",
+        "vi": "Vừa gửi nhầm tin nhắn, tôi vội vàng thu hồi ngay."
+      }
+    },
+    {
+      "hanzi": "已读",
+      "pinyin": "yǐdú",
+      "vi": "đã xem; đã đọc",
+      "ex": {
+        "zh": "消息显示已读，他应该看到了。",
+        "py": "Xiāoxi xiǎnshì yǐdú, tā yīnggāi kàndào le.",
+        "vi": "Tin nhắn hiện đã xem, chắc anh ấy thấy rồi."
+      }
+    },
+    {
+      "hanzi": "截图",
+      "pinyin": "jiétú",
+      "vi": "chụp ảnh màn hình",
+      "ex": {
+        "zh": "付款后请把页面截图发给我。",
+        "py": "Fùkuǎn hòu qǐng bǎ yèmiàn jiétú fā gěi wǒ.",
+        "vi": "Thanh toán xong vui lòng chụp màn hình gửi tôi nhé."
+      }
+    },
+    {
+      "hanzi": "录屏",
+      "pinyin": "lùpíng",
+      "vi": "quay video màn hình",
+      "ex": {
+        "zh": "操作太快，我录屏发给你学。",
+        "py": "Cāozuò tài kuài, wǒ lùpíng fā gěi nǐ xué.",
+        "vi": "Thao tác nhanh quá, để tôi quay màn hình gửi bạn xem theo."
+      }
+    },
+    {
+      "hanzi": "链接",
+      "pinyin": "liànjiē",
+      "vi": "đường dẫn; liên kết (link)",
+      "ex": {
+        "zh": "陌生的链接千万不要随便点。",
+        "py": "Mòshēng de liànjiē qiānwàn bú yào suíbiàn diǎn.",
+        "vi": "Đường dẫn lạ tuyệt đối đừng bấm lung tung."
+      }
+    },
+    {
+      "hanzi": "验证码",
+      "pinyin": "yànzhèngmǎ",
+      "vi": "mã xác thực (OTP)",
+      "ex": {
+        "zh": "短信验证码不要告诉别人。",
+        "py": "Duǎnxìn yànzhèngmǎ bú yào gàosu biérén.",
+        "vi": "Mã xác thực qua tin nhắn đừng nói cho người khác biết."
+      }
+    },
+    {
+      "hanzi": "绑定",
+      "pinyin": "bǎngdìng",
+      "vi": "liên kết (tài khoản, thẻ)",
+      "ex": {
+        "zh": "微信可以绑定银行卡付款。",
+        "py": "Wēixìn kěyǐ bǎngdìng yínhángkǎ fùkuǎn.",
+        "vi": "WeChat có thể liên kết thẻ ngân hàng để thanh toán."
+      }
+    },
+    {
+      "hanzi": "解绑",
+      "pinyin": "jiěbǎng",
+      "vi": "hủy liên kết",
+      "ex": {
+        "zh": "换新手机号前记得先解绑旧卡。",
+        "py": "Huàn xīn shǒujīhào qián jìde xiān jiěbǎng jiù kǎ.",
+        "vi": "Trước khi đổi số điện thoại mới nhớ hủy liên kết thẻ cũ."
+      }
+    },
+    {
+      "hanzi": "实名认证",
+      "pinyin": "shímíng rènzhèng",
+      "vi": "xác thực danh tính",
+      "ex": {
+        "zh": "开通支付功能需要实名认证。",
+        "py": "Kāitōng zhīfù gōngnéng xūyào shímíng rènzhèng.",
+        "vi": "Mở tính năng thanh toán cần xác thực danh tính."
+      }
+    },
+    {
+      "hanzi": "刷脸",
+      "pinyin": "shuāliǎn",
+      "vi": "quét khuôn mặt",
+      "ex": {
+        "zh": "进站坐高铁可以直接刷脸。",
+        "py": "Jìnzhàn zuò gāotiě kěyǐ zhíjiē shuāliǎn.",
+        "vi": "Vào ga đi tàu cao tốc có thể quét khuôn mặt trực tiếp."
+      }
+    },
+    {
+      "hanzi": "指纹",
+      "pinyin": "zhǐwén",
+      "vi": "dấu vân tay",
+      "ex": {
+        "zh": "用指纹解锁手机又快又安全。",
+        "py": "Yòng zhǐwén jiěsuǒ shǒujī yòu kuài yòu ānquán.",
+        "vi": "Mở khóa điện thoại bằng vân tay vừa nhanh vừa an toàn."
+      }
+    },
+    {
+      "hanzi": "无线网",
+      "pinyin": "wúxiànwǎng",
+      "vi": "mạng không dây; Wi-Fi",
+      "ex": {
+        "zh": "请问店里的无线网密码是多少？",
+        "py": "Qǐngwèn diàn li de wúxiànwǎng mìmǎ shì duōshao?",
+        "vi": "Cho hỏi mật khẩu Wi-Fi ở quán là gì ạ?"
+      }
+    },
+    {
+      "hanzi": "热点",
+      "pinyin": "rèdiǎn",
+      "vi": "điểm phát sóng; chủ đề nóng",
+      "ex": {
+        "zh": "没网了，能开一下手机热点吗？",
+        "py": "Méi wǎng le, néng kāi yíxià shǒujī rèdiǎn ma?",
+        "vi": "Mất mạng rồi, bật điểm phát sóng điện thoại giúp tôi chút được không?"
+      }
+    },
+    {
+      "hanzi": "断网",
+      "pinyin": "duànwǎng",
+      "vi": "mất kết nối mạng",
+      "ex": {
+        "zh": "刚才突然断网，会议掉线了。",
+        "py": "Gāngcái tūrán duànwǎng, huìyì diàoxiàn le.",
+        "vi": "Vừa nãy đột ngột mất mạng nên cuộc họp bị rớt."
+      }
+    },
+    {
+      "hanzi": "卡顿",
+      "pinyin": "kǎdùn",
+      "vi": "giật lag; khựng",
+      "ex": {
+        "zh": "旧手机用久了就容易卡顿。",
+        "py": "Jiù shǒujī yòng jiǔ le jiù róngyì kǎdùn.",
+        "vi": "Điện thoại cũ dùng lâu là dễ bị giật lag."
+      }
+    },
+    {
+      "hanzi": "闪退",
+      "pinyin": "shǎntuì",
+      "vi": "văng ứng dụng đột ngột",
+      "ex": {
+        "zh": "这个软件一打开就闪退。",
+        "py": "Zhège ruǎnjiàn yì dǎkāi jiù shǎntuì.",
+        "vi": "Ứng dụng này cứ mở lên là bị văng ra ngay."
+      }
+    },
+    {
+      "hanzi": "死机",
+      "pinyin": "sǐjī",
+      "vi": "treo máy; đơ máy",
+      "ex": {
+        "zh": "电脑突然死机，文档还没保存。",
+        "py": "Diànnǎo tūrán sǐjī, wéndàng hái méi bǎocún.",
+        "vi": "Máy tính đột ngột bị treo, tài liệu còn chưa kịp lưu."
+      }
+    },
+    {
+      "hanzi": "重启",
+      "pinyin": "chóngqǐ",
+      "vi": "khởi động lại",
+      "ex": {
+        "zh": "手机卡住了，重启一下试试。",
+        "py": "Shǒujī kǎzhù le, chóngqǐ yíxià shìshi.",
+        "vi": "Điện thoại bị đơ rồi, khởi động lại thử xem."
+      }
+    },
+    {
+      "hanzi": "续航",
+      "pinyin": "xùháng",
+      "vi": "thời lượng pin",
+      "ex": {
+        "zh": "这部新手机的续航能力很强。",
+        "py": "Zhè bù xīn shǒujī de xùháng nénglì hěn qiáng.",
+        "vi": "Chiếc điện thoại mới này thời lượng pin rất trâu."
+      }
+    },
+    {
+      "hanzi": "快充",
+      "pinyin": "kuàichōng",
+      "vi": "sạc nhanh",
+      "ex": {
+        "zh": "用快充半小时就能充满电。",
+        "py": "Yòng kuàichōng bàn xiǎoshí jiù néng chōngmǎn diàn.",
+        "vi": "Dùng sạc nhanh nửa tiếng là sạc đầy pin."
+      }
+    }
+  ]
+}

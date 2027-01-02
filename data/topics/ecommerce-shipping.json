@@ -1,0 +1,405 @@
+{
+  "id": "ecommerce-shipping",
+  "words": [
+    {
+      "hanzi": "电商",
+      "pinyin": "diànshāng",
+      "vi": "thương mại điện tử",
+      "ex": {
+        "zh": "现在国内的电商发展很快。",
+        "py": "Xiànzài guónèi de diànshāng fāzhǎn hěn kuài.",
+        "vi": "Hiện nay thương mại điện tử trong nước phát triển rất nhanh."
+      }
+    },
+    {
+      "hanzi": "下单",
+      "pinyin": "xiàdān",
+      "vi": "đặt hàng; chốt đơn",
+      "ex": {
+        "zh": "我刚在网上给妈妈下单了。",
+        "py": "Wǒ gāng zài wǎngshàng gěi māma xiàdān le.",
+        "vi": "Tôi vừa đặt hàng online cho mẹ xong."
+      }
+    },
+    {
+      "hanzi": "购物车",
+      "pinyin": "gòuwùchē",
+      "vi": "giỏ hàng",
+      "ex": {
+        "zh": "喜欢的先放进购物车吧。",
+        "py": "Xǐhuan de xiān fàngjìn gòuwùchē ba.",
+        "vi": "Món nào thích thì cứ cho vào giỏ hàng trước nhé."
+      }
+    },
+    {
+      "hanzi": "收藏",
+      "pinyin": "shōucáng",
+      "vi": "lưu yêu thích; sưu tầm",
+      "ex": {
+        "zh": "这家店我早就收藏了。",
+        "py": "Zhè jiā diàn wǒ zǎo jiù shōucáng le.",
+        "vi": "Cửa hàng này tôi đã lưu yêu thích từ lâu rồi."
+      }
+    },
+    {
+      "hanzi": "优惠券",
+      "pinyin": "yōuhuìquàn",
+      "vi": "mã giảm giá; phiếu ưu đãi",
+      "ex": {
+        "zh": "别忘了先领优惠券再买。",
+        "py": "Bié wàngle xiān lǐng yōuhuìquàn zài mǎi.",
+        "vi": "Đừng quên lấy mã giảm giá trước khi mua nhé."
+      }
+    },
+    {
+      "hanzi": "满减",
+      "pinyin": "mǎnjiǎn",
+      "vi": "giảm khi đủ mức đơn",
+      "ex": {
+        "zh": "这家店有满减活动很划算。",
+        "py": "Zhè jiā diàn yǒu mǎnjiǎn huódòng hěn huásuàn.",
+        "vi": "Quán này có chương trình mua đủ mức được giảm, hời lắm."
+      }
+    },
+    {
+      "hanzi": "包邮",
+      "pinyin": "bāoyóu",
+      "vi": "miễn phí vận chuyển",
+      "ex": {
+        "zh": "满五十块钱就全国包邮。",
+        "py": "Mǎn wǔshí kuài qián jiù quánguó bāoyóu.",
+        "vi": "Đơn từ 50 tệ trở lên là miễn phí ship toàn quốc."
+      }
+    },
+    {
+      "hanzi": "运费",
+      "pinyin": "yùnfèi",
+      "vi": "phí vận chuyển; tiền ship",
+      "ex": {
+        "zh": "这件商品不包邮，要十块运费。",
+        "py": "Zhè jiàn shāngpǐn bù bāoyóu, yào shí kuài yùnfèi.",
+        "vi": "Món này không miễn phí ship, mất 10 tệ tiền vận chuyển."
+      }
+    },
+    {
+      "hanzi": "运费险",
+      "pinyin": "yùnfèixiǎn",
+      "vi": "bảo hiểm phí hoàn hàng",
+      "ex": {
+        "zh": "买衣服最好选带运费险的。",
+        "py": "Mǎi yīfu zuìhǎo xuǎn dài yùnfèixiǎn de.",
+        "vi": "Mua quần áo tốt nhất nên chọn shop có bảo hiểm phí hoàn hàng."
+      }
+    },
+    {
+      "hanzi": "现货",
+      "pinyin": "xiànhuò",
+      "vi": "hàng có sẵn",
+      "ex": {
+        "zh": "请问这款手机现在有现货吗？",
+        "py": "Qǐngwèn zhè kuǎn shǒujī xiànzài yǒu xiànhuò ma?",
+        "vi": "Cho hỏi mẫu điện thoại này hiện có hàng sẵn không?"
+      }
+    },
+    {
+      "hanzi": "预售",
+      "pinyin": "yùshòu",
+      "vi": "đặt trước; mở bán trước",
+      "ex": {
+        "zh": "这款新鞋是预售，要等半个月。",
+        "py": "Zhè kuǎn xīn xié shì yùshòu, yào děng bàn ge yuè.",
+        "vi": "Đôi giày mới này là hàng đặt trước, phải đợi nửa tháng."
+      }
+    },
+    {
+      "hanzi": "缺货",
+      "pinyin": "quēhuò",
+      "vi": "hết hàng; thiếu hàng",
+      "ex": {
+        "zh": "白色的已经缺货了，换黑色吧。",
+        "py": "Báisè de yǐjīng quēhuò le, huàn hēisè ba.",
+        "vi": "Màu trắng hết hàng rồi, đổi sang màu đen đi."
+      }
+    },
+    {
+      "hanzi": "断码",
+      "pinyin": "duànmǎ",
+      "vi": "hết cỡ; lẻ size",
+      "ex": {
+        "zh": "这双鞋断码了，没有我的号。",
+        "py": "Zhè shuāng xié duànmǎ le, méiyǒu wǒ de hào.",
+        "vi": "Đôi giày này hết size rồi, không có cỡ của tôi."
+      }
+    },
+    {
+      "hanzi": "秒杀",
+      "pinyin": "miǎoshā",
+      "vi": "săn sale chớp nhoáng",
+      "ex": {
+        "zh": "今晚八点有一场限时秒杀。",
+        "py": "Jīnwǎn bā diǎn yǒu yì chǎng xiànshí miǎoshā.",
+        "vi": "Tám giờ tối nay có một đợt săn sale chớp nhoáng."
+      }
+    },
+    {
+      "hanzi": "凑单",
+      "pinyin": "còudān",
+      "vi": "mua gộp cho đủ ưu đãi",
+      "ex": {
+        "zh": "差二十块满减，我们凑单吧。",
+        "py": "Chà èrshí kuài mǎnjiǎn, wǒmen còudān ba.",
+        "vi": "Còn thiếu 20 tệ là được giảm, tụi mình gom thêm cho đủ đơn đi."
+      }
+    },
+    {
+      "hanzi": "拼单",
+      "pinyin": "pīndān",
+      "vi": "mua chung đơn",
+      "ex": {
+        "zh": "要不要一起拼单买奶茶？",
+        "py": "Yào bu yào yìqǐ pīndān mǎi nǎichá?",
+        "vi": "Có muốn mua chung đơn trà sữa không?"
+      }
+    },
+    {
+      "hanzi": "催单",
+      "pinyin": "cuīdān",
+      "vi": "giục đơn; hối giao hàng",
+      "ex": {
+        "zh": "三天还没发货，我去催单了。",
+        "py": "Sān tiān hái méi fāhuò, wǒ qù cuīdān le.",
+        "vi": "Ba ngày rồi chưa thấy gửi hàng, tôi đi giục đơn đây."
+      }
+    },
+    {
+      "hanzi": "发货",
+      "pinyin": "fāhuò",
+      "vi": "gửi hàng; xuất hàng",
+      "ex": {
+        "zh": "今天下单的话，明天就能发货。",
+        "py": "Jīntiān xiàdān dehuà, míngtiān jiù néng fāhuò.",
+        "vi": "Nếu hôm nay đặt hàng thì ngày mai gửi hàng luôn."
+      }
+    },
+    {
+      "hanzi": "揽收",
+      "pinyin": "lǎnshōu",
+      "vi": "lấy hàng (đơn vị vận chuyển)",
+      "ex": {
+        "zh": "快递员刚把包裹揽收走了。",
+        "py": "Kuàidìyuán gāng bǎ bāoguǒ lǎnshōu zǒu le.",
+        "vi": "Nhân viên giao hàng vừa đến lấy kiện hàng đi rồi."
+      }
+    },
+    {
+      "hanzi": "派送",
+      "pinyin": "pàisòng",
+      "vi": "giao hàng; phát hàng",
+      "ex": {
+        "zh": "你的快递正在派送中。",
+        "py": "Nǐ de kuàidì zhèngzài pàisòng zhōng.",
+        "vi": "Kiện hàng của bạn đang trên đường giao."
+      }
+    },
+    {
+      "hanzi": "签收",
+      "pinyin": "qiānshōu",
+      "vi": "ký nhận hàng",
+      "ex": {
+        "zh": "包裹已经由前台代为签收。",
+        "py": "Bāoguǒ yǐjīng yóu qiántái dàiwéi qiānshōu.",
+        "vi": "Kiện hàng đã được lễ tân ký nhận hộ rồi."
+      }
+    },
+    {
+      "hanzi": "拒收",
+      "pinyin": "jùshōu",
+      "vi": "từ chối nhận hàng",
+      "ex": {
+        "zh": "外箱破损严重，我直接拒收了。",
+        "py": "Wàixiāng pòsǔn yánzhòng, wǒ zhíjiē jùshōu le.",
+        "vi": "Thùng ngoài rách nát nặng nên tôi từ chối nhận luôn."
+      }
+    },
+    {
+      "hanzi": "自提",
+      "pinyin": "zìtí",
+      "vi": "tự đến lấy hàng",
+      "ex": {
+        "zh": "附近有自提点，下班顺路取。",
+        "py": "Fùjìn yǒu zìtídiǎn, xiàbān shùnlù qǔ.",
+        "vi": "Gần đây có điểm tự lấy hàng, tan làm ghé qua lấy luôn."
+      }
+    },
+    {
+      "hanzi": "快递柜",
+      "pinyin": "kuàidìguì",
+      "vi": "tủ giao nhận hàng tự động",
+      "ex": {
+        "zh": "快递放进楼下的快递柜里了。",
+        "py": "Kuàidì fàngjìn lóuxià de kuàidìguì li le.",
+        "vi": "Hàng được đặt vào tủ giao nhận ở dưới tòa nhà rồi."
+      }
+    },
+    {
+      "hanzi": "退款",
+      "pinyin": "tuìkuǎn",
+      "vi": "hoàn tiền",
+      "ex": {
+        "zh": "我申请退款了，钱很快到账。",
+        "py": "Wǒ shēnqǐng tuìkuǎn le, qián hěn kuài dàozhàng.",
+        "vi": "Tôi đã yêu cầu hoàn tiền, tiền sẽ sớm về tài khoản."
+      }
+    },
+    {
+      "hanzi": "换货",
+      "pinyin": "huànhuò",
+      "vi": "đổi hàng",
+      "ex": {
+        "zh": "尺码偏小，我想申请换货。",
+        "py": "Chǐmǎ piānxiǎo, wǒ xiǎng shēnqǐng huànhuò.",
+        "vi": "Size hơi nhỏ, tôi muốn yêu cầu đổi hàng."
+      }
+    },
+    {
+      "hanzi": "售后",
+      "pinyin": "shòuhòu",
+      "vi": "hậu mãi; chăm sóc sau bán",
+      "ex": {
+        "zh": "这个品牌的售后服务很靠谱。",
+        "py": "Zhège pǐnpái de shòuhòu fúwù hěn kàopǔ.",
+        "vi": "Dịch vụ hậu mãi của hãng này rất đáng tin cậy."
+      }
+    },
+    {
+      "hanzi": "客服",
+      "pinyin": "kèfú",
+      "vi": "chăm sóc khách hàng; CSKH",
+      "ex": {
+        "zh": "有问题可以直接联系在线客服。",
+        "py": "Yǒu wèntí kěyǐ zhíjiē liánxì zàixiàn kèfú.",
+        "vi": "Có vấn đề gì cứ nhắn trực tiếp cho CSKH trực tuyến."
+      }
+    },
+    {
+      "hanzi": "差评",
+      "pinyin": "chàpíng",
+      "vi": "đánh giá xấu (1 sao)",
+      "ex": {
+        "zh": "东西跟图片完全不符，给了差评。",
+        "py": "Dōngxi gēn túpiàn wánquán bùfú, gěile chàpíng.",
+        "vi": "Hàng khác hẳn hình ảnh nên tôi đánh giá xấu rồi."
+      }
+    },
+    {
+      "hanzi": "追评",
+      "pinyin": "zhuīpíng",
+      "vi": "đánh giá bổ sung",
+      "ex": {
+        "zh": "用了一个月后，我又去写了追评。",
+        "py": "Yòngle yí ge yuè hòu, wǒ yòu qù xiěle zhuīpíng.",
+        "vi": "Dùng được một tháng xong tôi vào viết thêm đánh giá bổ sung."
+      }
+    },
+    {
+      "hanzi": "直播间",
+      "pinyin": "zhíbōjiān",
+      "vi": "phòng livestream bán hàng",
+      "ex": {
+        "zh": "她在直播间抢到一条裙子。",
+        "py": "Tā zài zhíbōjiān qiǎngdào yì tiáo qúnzi.",
+        "vi": "Cô ấy săn được một chiếc váy trên phòng livestream."
+      }
+    },
+    {
+      "hanzi": "带货",
+      "pinyin": "dàihuò",
+      "vi": "bán hàng qua livestream",
+      "ex": {
+        "zh": "这位博主带货能力非常强。",
+        "py": "Zhè wèi bózhǔ dàihuò nénglì fēicháng qiáng.",
+        "vi": "Blogger này bán hàng qua livestream cực kỳ mát tay."
+      }
+    },
+    {
+      "hanzi": "种草",
+      "pinyin": "zhòngcǎo",
+      "vi": "gây thèm mua; gợi ý mua",
+      "ex": {
+        "zh": "看她的分享，我被种草了。",
+        "py": "Kàn tā de fēnxiǎng, wǒ bèi zhòngcǎo le.",
+        "vi": "Xem bài chia sẻ của cô ấy xong tôi mê mẩn muốn mua quá."
+      }
+    },
+    {
+      "hanzi": "拔草",
+      "pinyin": "bácǎo",
+      "vi": "hết muốn mua; đã mua xong",
+      "ex": {
+        "zh": "去店里试完之后立刻拔草了。",
+        "py": "Qù diàn li shìwán zhīhòu lìkè bácǎo le.",
+        "vi": "Ra tiệm thử xong một cái là hết muốn mua ngay."
+      }
+    },
+    {
+      "hanzi": "正品",
+      "pinyin": "zhèngpǐn",
+      "vi": "hàng chính hãng",
+      "ex": {
+        "zh": "官方旗舰店买的都是正品。",
+        "py": "Guānfāng qíjiàndiàn mǎi de dōu shì zhèngpǐn.",
+        "vi": "Đồ mua ở gian hàng chính hãng đều là hàng chuẩn."
+      }
+    },
+    {
+      "hanzi": "假货",
+      "pinyin": "jiǎhuò",
+      "vi": "hàng giả; hàng nhái",
+      "ex": {
+        "zh": "价格便宜得离谱，小心买到假货。",
+        "py": "Jiàgé piányi de lípǔ, xiǎoxīn mǎidào jiǎhuò.",
+        "vi": "Giá rẻ bất thường quá, coi chừng mua nhầm hàng giả."
+      }
+    },
+    {
+      "hanzi": "性价比",
+      "pinyin": "xìngjiàbǐ",
+      "vi": "chất lượng so với giá",
+      "ex": {
+        "zh": "这款耳机性价比非常高。",
+        "py": "Zhè kuǎn ěrjī xìngjiàbǐ fēicháng gāo.",
+        "vi": "Mẫu tai nghe này chất lượng so với giá rất hời."
+      }
+    },
+    {
+      "hanzi": "物流单号",
+      "pinyin": "wùliú dānhào",
+      "vi": "mã vận đơn",
+      "ex": {
+        "zh": "麻烦把物流单号发给我查一下。",
+        "py": "Máfan bǎ wùliú dānhào fā gěi wǒ chá yíxià.",
+        "vi": "Phiền bạn gửi mã vận đơn cho tôi tra thử với."
+      }
+    },
+    {
+      "hanzi": "拆箱",
+      "pinyin": "chāixiāng",
+      "vi": "mở hộp; đập hộp",
+      "ex": {
+        "zh": "拿到新手机后我拍了拆箱视频。",
+        "py": "Nádào xīn shǒujī hòu wǒ pāile chāixiāng shìpín.",
+        "vi": "Nhận điện thoại mới xong tôi quay video đập hộp."
+      }
+    },
+    {
+      "hanzi": "返现",
+      "pinyin": "fǎnxiàn",
+      "vi": "hoàn tiền mặt; cashback",
+      "ex": {
+        "zh": "好评晒图就可以领取返现。",
+        "py": "Hǎopíng shàitú jiù kěyǐ lǐngqǔ fǎnxiàn.",
+        "vi": "Đánh giá tốt kèm ảnh là được nhận tiền hoàn lại."
+      }
+    }
+  ]
+}

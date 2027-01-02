@@ -47,7 +47,14 @@ The scenario's own assertions, plus these, collected on every window:
 Text cut off with `overflow: hidden` on purpose (ellipsis) is not flagged.
 
 `layout-audit` measures every page against the layout rules in `docs/UI.md` (edges, heights, gaps, corners, contrast,
-target sizes). Add the path of a new page to its list.
+target sizes) at 860×600, 1120×760 and 1232×760, light and dark, single and split pane. Add the path of a new page to its list.
+
+## Learning-feature scenarios
+
+- `review-bidirectional.js` — bidirectional FSRS review: new/even-rep cards ask Hanzi → Vietnamese, odd-rep cards ask Vietnamese → Hanzi (`.vi-front`, hiding Hanzi/pinyin/Hán Việt with `data-hover-pinyin="off"`), Space flip reveals sandhi / false-friend trap / measure word, keys `1`–`4` grade in both directions, "Quên" re-queues at the end of the session without increasing the completed count, and locked HSK cards are skipped.
+- `quiz-type-cloze.js` — `#/quiz/type` (empty Enter guard, Vietnamese IME warning, tone-only Hard verdict, `mǐfàn` / `mi3fan4` / `nv3` Good verdicts, `data-hover-pinyin="off"`) and `#/quiz/cloze` (all occurrences of repeated target words masked, choosing fills every blank and reveals sentence pinyin).
+- `tones-pairs.js` — `#/tones/pairs` without voice (guidance linking to `#/settings/voice`, no blank page) and with a mocked system zh-CN voice (10-question round with ≥ 6 Tone 2–3 pairs, colour-coded diff pinyin + compare audio buttons after picking, zero FSRS/reviewDays writes).
+- `sprint.js` — `#/sprint` in 3-set 15-pair mode and switching to 60s timed mode (correct pairs build combo, wrong pair flashes error and clears, Escape clears selection without leaving the page, summary lists missed words and saves them into the notebook).
 
 ## Writing a scenario
 

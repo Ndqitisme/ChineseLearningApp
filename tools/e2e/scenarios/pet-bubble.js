@@ -1,5 +1,5 @@
-// The assistant shows a word in its bubble, records the exposure, swaps to another word on the
-// tray's "next", and clicking the word opens it in the main window.
+// The word bubble shows a word with its default border skin, records exposure, swaps on tray "next",
+// clicking the word opens it in the main window, and Tiểu Mai remains active in the main window sidebar.
 /** @param {import('../run.ts').T} t */
 export default async function (t) {
   const main = await t.open('main');
@@ -7,17 +7,18 @@ export default async function (t) {
   const byHanzi = (h) => t.data.words.find((w) => w.hanzi === h);
 
   let first;
-  await t.step('bubble shows a word', async () => {
+  await t.step('bubble shows a word and Tiểu Mai remains in the main window sidebar', async () => {
+    await t.waitFor(main, 'nav.side .avatar .rig[data-ready]', undefined, 10_000);
     await t.waitFor(pet, '.bubble .hanzi', undefined, 10_000);
     first = await t.text(pet, '.bubble .hanzi');
     const word = byHanzi(first);
     t.assert(word, `bubble word ${first} is not in the dataset`);
     await t.waitFor(pet, '.bubble .vi', word.vi);
     t.assert((await t.calls(pet, 'plugin:window|show')).length === 1, 'pet window was not shown');
-    // The character rig has loaded its atlas and started its draw loop (WebGL).
-    await t.waitFor(pet, '.rig[data-ready]');
+    t.assert(await pet.$('.frame'), 'default border skin frame is not rendered');
+    t.assert(!(await pet.$('.sprite-slot')), 'removed assistant pet skin must not render in pet window');
     const rects = await pet.evaluate(() => window.__e2e.hitRects);
-    t.assert(rects?.length >= 2, `click-through rects for the character and the bubble: ${JSON.stringify(rects)}`);
+    t.assert(rects?.length >= 1, `click-through rects for the bubble: ${JSON.stringify(rects)}`);
   });
 
   await t.step('exposure is recorded', async () => {

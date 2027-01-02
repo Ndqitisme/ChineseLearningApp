@@ -21,9 +21,10 @@ export function parsePath(path: string): Route {
 /** The page a practice on these deck params belongs to. */
 export function deckOrigin(params: string[]): string {
   const [kind, arg] = params;
-  if (kind === 'topic') return normalizePath(`/topic/${arg}`);
-  if (kind === 'hsk') return normalizePath(`/hsk/${arg}`);
+  if (kind === 'topic' && arg) return normalizePath(`/topic/${arg}`);
+  if (kind === 'hsk' && arg) return normalizePath(`/hsk/${arg}`);
   if (kind === 'starred') return '/notebook';
+  if (kind === 'word' && arg) return normalizePath(`/word/${arg}`);
   return '/practice';
 }
 
@@ -43,6 +44,8 @@ const QUIZ: Record<string, { title: string; icon: IconName; hue: Hue }> = {
   meaning: { title: 'Đoán nghĩa', icon: 'quiz-meaning', hue: HUE_OF.meaning },
   hanzi: { title: 'Chọn mặt chữ', icon: 'quiz-hanzi', hue: HUE_OF.hanzi },
   listen: { title: 'Nghe chọn chữ', icon: 'quiz-listen', hue: HUE_OF.listen },
+  type: { title: 'Gõ Pinyin', icon: 'quiz-type', hue: HUE_OF.type },
+  cloze: { title: 'Điền vào câu', icon: 'quiz-cloze', hue: HUE_OF.cloze },
 };
 const HOME: Place = { title: 'Trang chủ', icon: 'nav-home', hue: HUE_OF.home, nav: 'home' };
 const TOP: Record<string, Place> = {
@@ -66,9 +69,13 @@ export function placeOf(path: string): Place {
   }
   if (name === 'hsk') return { title: `HSK ${params[0] ?? ''}`.trim(), icon: 'course', hue: HSK_HUE, nav: 'topics', parent: '/topics' };
   if (name === 'word') return { title: wordById.get(params[0])?.hanzi ?? params[0] ?? 'Từ', icon: 'quiz-hanzi', hue: HUE_OF.search, nav: 'search', parent: '/search' };
-  if (name === 'quiz') return { ...(QUIZ[params[0]] ?? QUIZ.meaning), ...practice, parent: deckOrigin(params.slice(1)) };
+  if (name === 'quiz') return { ...(params[0] && Object.hasOwn(QUIZ, params[0]) ? QUIZ[params[0]] : QUIZ.meaning), ...practice, parent: deckOrigin(params.slice(1)) };
   if (name === 'write') return { title: 'Viết theo nét', icon: 'write', hue: HUE_OF.write, ...practice, parent: deckOrigin(params) };
+  if (name === 'tones' && params[0] === 'pairs') {
+    return { title: 'Phân biệt cặp thanh', icon: 'tone-pairs', hue: HUE_OF.pairs, ...practice, parent: deckOrigin(params.slice(1)) };
+  }
   if (name === 'tones') return { title: 'Thanh điệu', icon: 'tones', hue: HUE_OF.tones, ...practice, parent: deckOrigin(params) };
+  if (name === 'sprint') return { title: 'Ghép nhanh', icon: 'sprint', hue: HUE_OF.sprint, ...practice, parent: deckOrigin(params) };
   if (name === 'build') return { title: 'Ghép câu', icon: 'build', hue: HUE_OF.build, ...practice, parent: deckOrigin(params.slice(1)) };
   return Object.hasOwn(TOP, name) ? TOP[name] : HOME;
 }

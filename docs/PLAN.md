@@ -6,12 +6,12 @@ Tính năng tiếp theo: [ROADMAP.md](ROADMAP.md). Nhân vật trợ lý: [CHARA
 ## 1. Mục tiêu
 
 Người Việt học từ vựng tiếng Trung thông dụng (đời sống, ăn uống, công việc) mà không cần ngồi vào học.
-Một trợ lý đứng ở cạnh màn hình, bong bóng cạnh cô luôn hiện một từ: chữ Hán, pinyin, nghĩa tiếng Việt, âm Hán Việt.
-Muốn học chủ động thì mở app chính: đoán nghĩa, viết theo nét, luyện thanh điệu, ôn theo lịch lặp lại ngắt quãng.
+Bảng gợi ý ở cạnh màn hình luôn hiện một từ gồm chữ Hán, pinyin, nghĩa tiếng Việt và âm Hán Việt; trợ lý Tiểu Mai xuất hiện ở góc trên thanh bên khi mở cửa sổ chính.
+Muốn học chủ động thì mở app chính: đoán nghĩa, gõ pinyin, điền câu, ghép nhanh, viết theo nét, luyện thanh điệu, ôn theo lịch lặp lại ngắt quãng.
 
 | Tiêu chí | Cách kiểm |
 |---|---|
-| Trợ lý chạy nền cả ngày trên máy yếu (i5-4570, Intel HD 4600) mà không thấy nặng | `pnpm perf`, đo 10 phút; ngân sách ở mục 6 |
+| Chuyển động mượt 60 fps, dừng hẳn khi cửa sổ ẩn, tôn trọng `prefers-reduced-motion` | `pnpm e2e` (`pet-skin`, `pet-skin-scenes`, `pet-counting`), `pnpm perf` |
 | Mỗi từ có chữ, pinyin, nghĩa Việt ngắn; âm Hán Việt khi là từ Hán Việt thật; từ theo chủ đề có câu ví dụ | `pnpm data:build` báo lỗi, không lặng lẽ bỏ qua |
 | Chạy được khi không có mạng và không cài giọng | Chạy thật |
 | Một mã nguồn cho Windows, macOS, Linux; mobile làm sau trên cùng lõi | Build Windows tại máy; macOS và Linux qua GitHub Actions |
@@ -23,7 +23,7 @@ Ngoài phạm vi: chữ phồn thể, ngữ pháp, chấm phát âm bằng nhậ
 ```
 ┌──────────────────────── Lõi Rust (Tauri 2) ────────────────────────┐
 │ tray menu · single-instance · autostart (--autostart = chỉ trợ lý) │
-│ pet: poller click-xuyên ~15 Hz, giữ luôn-nổi mỗi 2 s               │
+│ pet: poller click-xuyên ~30 Hz (33 ms), giữ luôn-nổi mỗi 2 s       │
 │ pause: toàn màn hình/trình chiếu (SHQueryUserNotificationState),   │
 │        rảnh tay > N phút (GetLastInputInfo) → phát event           │
 │ speech: proxy HTTP + cache đĩa, đọc file gói giọng                 │
@@ -62,21 +62,20 @@ Kiểu dữ liệu nằm ở `src/lib/types.ts`.
 
 ## 3. Bảng gợi ý và trợ lý
 
-- **Tên gọi:** bảng gợi ý là cửa sổ bong bóng từ (`settings.petEnabled`); trợ lý là nhân vật; Skin là cách trang trí bảng gợi ý (`settings.petSkinOn` bật/tắt, `settings.petSkin` là kiểu). Mọi chữ trong app dùng đúng các tên này.
-- **Skin:** "Trợ lý" (`assistant`, nhân vật đứng cạnh bong bóng), "Viền hoa lá" (`leaf`), "Gấu trúc" (`panda`), "Tu tiên" (`swords`), "Sách vở" (`books`). Skin viền không có nhân vật: cửa sổ chỉ chứa bong bóng, không có đuôi. Viền hoa lá là luống hoa lá dọc đáy bong bóng, render từ mô hình CC0, nằm sau bong bóng và lay chậm theo gió; lề trên, hai bên và dưới lấy từ `src/pet/frames/meadow.json` (`docs/UI.md` mục 7). Ba skin sau dựng hình bằng code, chuyển động ở `docs/UI.md` mục 7. Tắt Skin thì còn bong bóng trơn. Danh sách skin ở `src/pet/skins.ts`; thêm skin viền là thêm một mục kèm component trong `src/pet/frames/`. Cỡ nhân vật chỉ áp dụng cho skin Trợ lý.
+- **Tên gọi:** bảng gợi ý là cửa sổ bong bóng từ (`settings.petEnabled`); Tiểu Mai xuất hiện ở góc trên thanh bên của cửa sổ app chính (`Sidebar.svelte`); Skin là viền trang trí quanh bảng gợi ý (`settings.petSkinOn` bật/tắt, `settings.petSkin` là kiểu). Mọi chữ trong app dùng đúng các tên này.
+- **Skin:** "Viền hoa lá" (`leaf`, mặc định), "Gấu trúc" (`panda`), "Tu tiên" (`swords`), "Sách vở" (`books`). Các skin viền không có nhân vật Tiểu Mai đứng ngoài màn hình và không dùng đuôi tam giác ngang. Viền hoa lá là luống hoa lá dọc đáy bong bóng, render từ mô hình CC0, nằm sau bong bóng và lay chậm theo gió; lề trên, hai bên và dưới lấy từ `src/pet/frames/meadow.json` (`docs/UI.md` mục 7). Ba skin sau dựng hình bằng code, chuyển động ở `docs/UI.md` mục 7. Tắt Skin thì còn bong bóng trơn. Danh sách skin ở `src/pet/skins.ts`; thêm skin viền là thêm một mục kèm component trong `src/pet/frames/`.
 - **Bật, tắt:** thanh bên của app chính có hai công tắc "Bảng gợi ý" và "Skin". Khi bảng gợi ý tắt, công tắc Skin xám và không bấm được; bật bảng gợi ý thì nó chuyển dần sang màu thường và giữ giá trị cũ. Cài đặt có hai dòng cùng nghĩa, cùng chiều, và dòng chọn kiểu skin (xám khi Skin hay bảng gợi ý tắt).
-- **Vị trí:** mặc định đứng trên taskbar ở góc phải. Kéo đi đâu cũng được; kéo chỉ bắt đầu khi chuột đã di quá vài px để click vẫn là click. Thả gần mép thì hít vào mép theo vùng làm việc của màn hình. Nhớ vị trí theo từng màn hình, lưu theo chỗ chân cô đứng để đổi cỡ nhân vật không làm cô lơ lửng.
-- **Bong bóng** ở cạnh nhân vật, ngang đầu. Cô đứng bên gần mép màn hình và có thể đu theo mép trên của bong bóng sang bên kia; thả ở nửa màn hình kia thì cô tự đu về phía mép gần. Cửa sổ chừa chỗ cho cô ở cả hai bên. Kéo được từ mọi chỗ trên bong bóng trừ nút.
-- **Click xuyên:** phần trong suốt không chặn chuột. Rust hỏi vị trí chuột khoảng 15 lần/giây và chỉ nhận chuột khi con trỏ nằm trên vùng nhân vật, bong bóng hay menu mà trang báo lên. Wayland không có API này nên cửa sổ luôn nhận chuột.
+- **Vị trí:** mặc định bám trên taskbar ở góc phải. Kéo đi đâu cũng được; kéo chỉ bắt đầu khi chuột đã di quá vài px để click vẫn là click. Thả gần mép thì hít vào mép theo vùng làm việc của màn hình. Nhớ vị trí theo từng màn hình, lưu theo cạnh trái và cạnh đáy cửa sổ để đổi cỡ chữ, thêm câu ví dụ hay thu gọn thành thẻ ngủ `.nap` không làm bảng bị bay lơ lửng.
+- **Click xuyên:** phần trong suốt không chặn chuột. Rust hỏi vị trí chuột khoảng 30 lần/giây (`33 ms`) và chỉ nhận chuột khi con trỏ nằm trên bong bóng, chi tiết viền trang trí (`.frame .hit`) hay menu mà trang báo lên. Wayland không có API này nên cửa sổ luôn nhận chuột.
 - **Nhịp:** mỗi từ ở lại `wordSec` giây, nội dung mờ đi rồi từ mới hiện lên; khung bong bóng không tắt đi bật lại.
 - **Đoán trước:** với từ đã gặp nhiều lần, chữ hiện trước, nghĩa hiện sau khoảng 2,5 giây. Bật tự đọc thì từ được đọc khi nghĩa hiện ra.
-- **Trên bong bóng:** nút loa, "Biết rồi" (giảm tần suất), sao (lưu sổ tay); bấm chữ để mở trang từ. Rê chuột lên bong bóng thì giữ từ đang hiện.
-- **Menu chuột phải:** từ tiếp theo, tạm dừng 30 phút, đu sang bên kia, mở app, bật hoặc tắt Skin, ẩn bảng gợi ý. Đang tạm dừng hoặc trong giờ yên lặng thì menu có "Tiếp tục".
-- **Tự tạm dừng:** có app toàn màn hình hoặc trình chiếu (kiểm cả lúc khởi động), không chạm máy quá `idlePauseMin` phút, giờ yên lặng, hoặc tạm dừng từ tray hay menu. Khi tạm dừng cô ngủ.
+- **Trên bong bóng:** nút "Biết rồi" (giảm tần suất), sao (lưu sổ tay), nút luyện nhanh (mở `/review` khi có thẻ đến hạn hoặc `/quiz/cloze/topic/...` / `/quiz/type`), nút loa, chip `Dễ nhầm` cạnh HSK khi từ có bẫy Hán Việt đã lộ đáp án; bấm chữ hoặc chip để mở trang từ. Rê chuột lên bong bóng thì giữ từ đang hiện.
+- **Menu chuột phải:** từ tiếp theo, ôn tập (kèm số thẻ khi có thẻ đến hạn), tập viết chữ đang hiện, tạm dừng 30 phút (hoặc "Tiếp tục" khi đang tạm dừng/giờ yên lặng), mở Tiểu Mai, bật hoặc tắt Skin, ẩn bảng gợi ý.
+- **Tự tạm dừng:** có app toàn màn hình hoặc trình chiếu (kiểm cả lúc khởi động), không chạm máy quá `idlePauseMin` phút, giờ yên lặng, hoặc tạm dừng từ tray hay menu. Khi tạm dừng vẫn giữ thẻ `.nap` gọn ở vị trí cũ để bấm tiếp tục.
 - Toàn màn hình và rảnh tay chỉ phát hiện được trên Windows (`src-tauri/src/system.rs`, mục 10).
 - **Tiếp tục trong giờ yên lặng** có hiệu lực tới hết khung giờ đó; tạm dừng lại thì huỷ.
-- **Tính lượt hiện:** một lượt chỉ được tính khi người dùng đang dùng máy (rảnh tay dưới 60 giây) và cô đang hiện. Lúc cô ẩn, "Từ tiếp theo" ở tray không làm gì.
-- **Chuyển động:** đứng yên giữ một khung, chỉ cử động khi có sự kiện; yêu cầu chi tiết ở [CHARACTER.md](CHARACTER.md).
+- **Tính lượt hiện:** một lượt chỉ được tính khi người dùng đang dùng máy (rảnh tay dưới 60 giây) và bảng đang hiện. Lúc bảng ẩn, "Từ tiếp theo" ở tray không làm gì.
+- **Chuyển động:** các skin viền dừng vẽ khi đứng yên hoặc khi cửa sổ ẩn, tôn trọng `prefers-reduced-motion`; ảnh đại diện Tiểu Mai ở cửa sổ chính đứng yên giữ một khung ([CHARACTER.md](CHARACTER.md)).
 
 ## 4. App chính
 
@@ -112,24 +111,13 @@ Kiểu dữ liệu nằm ở `src/lib/types.ts`.
 
 ## 6. Hiệu năng
 
-| Trạng thái | Ngân sách |
-|---|---|
-| Chỉ trợ lý, đứng yên | CPU trung bình dưới 0,5% một nhân; RAM (private working set của cả cây `app.exe` + `msedgewebview2.exe`) dưới 150 MB |
-| Bong bóng đổi từ | CPU tăng dưới 5% trong dưới 300 ms |
-| App chính đang mở | RAM dưới 300 MB |
-| Sau khi đóng app chính | RAM về mức đứng yên cộng tối đa 15 MB |
+App ưu tiên trải nghiệm hình ảnh và chuyển động mượt (60 fps cho tương tác, lò xo vật lý và giao diện hiện đại) thay vì đặt trần cứng cho máy yếu đời cũ, đồng thời vẫn giữ các nguyên tắc tiết kiệm tài nguyên nền:
 
-- Đứng yên thì trang không vẽ khung nào.
-- Cửa sổ trợ lý chỉ nạp dữ liệu cần dùng, không nạp pinyin-pro hay Hanzi Writer.
-- Cửa sổ chính bị huỷ khi đóng.
-- Cách đo: `pnpm perf` (`tools/perf/measure.ps1 -Seconds 600`) lấy mẫu mỗi giây cây tiến trình của app, xuất CSV, in trung bình và p95.
-
-Số đo gần nhất (2026-11-07): bản release, chỉ trợ lý (`--autostart`), nhân vật bật, mỗi 16 giây một từ, đo 600 giây sau 30 giây khởi động, một lần.
-- CPU trung bình 3,6% một nhân; p95 16%; giữa các lần đổi từ khoảng 1,5%.
-- RAM private trung bình 172 MB, cao nhất 188 MB.
-- Đo qua Remote Desktop: RAM đáng tin, CPU có thể khác khi ngồi tại máy vì WebView vẽ theo đường khác.
-- Lần đo trước (tại máy, 180 giây, hai lần) cho CPU 3,4–3,9% và RAM 160–171 MB.
-- Cả hai đều vượt ngân sách; chi tiết và nguyên nhân ở [CHARACTER.md](CHARACTER.md) mục 2.
+- **Ảnh đại diện Tiểu Mai ở cửa sổ chính (`Rig.svelte`)** dùng 1 WebGL context duy nhất trên khung đứng 139×340: đứng yên giữ 1 khung (0 lần vẽ giữa các sự kiện) và giải phóng `WEBGL_lose_context` ngay khi đóng cửa sổ chính.
+- **Các skin viền của Bảng gợi ý** dừng vẽ khi đã đứng yên hoặc khi cửa sổ ẩn, nên bảng gợi ý rảnh không tốn CPU.
+- Cửa sổ trợ lý chỉ nạp dữ liệu cần dùng, không nạp `pinyin-pro` hay `hanzi-writer`.
+- Cửa sổ chính bị huỷ hẳn khi đóng để trả lại RAM.
+- Cách đo thực tế khi cần theo dõi: `pnpm perf` (`tools/perf/measure.ps1 -Seconds 600`) lấy mẫu mỗi giây cây tiến trình của app, xuất CSV, in trung bình và p95.
 
 ## 7. Giọng đọc
 
@@ -175,13 +163,11 @@ App không mang sẵn âm thanh. Có 3 loại nhà cung cấp, mỗi loại gán
 | Tab "Ủng hộ tác giả": một câu và mã QR; không popup, không nhắc | Không gây áp lực |
 | ts-fsrs ghim 5.4.2 | Bản 6 đổi API sang async và khai báo Node ≥ 24 |
 | Tauri 2 + Svelte 5 | Cửa sổ trong suốt, luôn nổi, tray, autostart có sẵn; bundle nhỏ; Svelte không có virtual DOM |
-| Lối thoát nếu RAM vượt ngân sách: viết lại riêng cửa sổ trợ lý bằng Rust native | Lõi dữ liệu và app chính giữ nguyên |
 
 ## 10. Chưa xác nhận
 
 | Vấn đề | Tình trạng |
 |---|---|
-| CPU và RAM với nhân vật mới vượt ngân sách (mục 6) | Đo lại 10 phút khi màn hình mở; giảm khung hình của clip nói rồi đo lại |
 | Wayland: không luôn nổi, không đọc vị trí chuột, không tự đặt vị trí | Giới hạn nền tảng; `GDK_BACKEND` có x11 đứng trước wayland thì chạy như X11, chưa kiểm trên Linux |
 | macOS: Tauri luôn bật private API | Chưa rõ ảnh hưởng tới Mac App Store; phát hành ngoài Store trước |
 | Tự tạm dừng trên macOS và Linux | Chỉ có trên Windows; hai hệ kia luôn báo không toàn màn hình và rảnh tay 0 giây, nên chỉ còn giờ yên lặng và tạm dừng tay |

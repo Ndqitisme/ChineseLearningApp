@@ -2,9 +2,9 @@
 // contrast and target sizes, at the smallest and the default window, light and dark, whole and split.
 import audit from '../../ui/audit.js';
 
-const PAGES = ['#/', '#/topics', '#/topic/family', '#/hsk/1', '#/practice', '#/quiz/meaning/hsk/1', '#/quiz/hanzi/hsk/1', '#/write/hsk/1',
-  '#/tones/hsk/1', '#/build/order', '#/build/qa', '#/review', '#/search/an', `#/word/${encodeURIComponent('学生')}`, '#/notebook', '#/settings', '#/about', '#/support'];
-const SIZES = [{ width: 860, height: 600 }, { width: 1120, height: 760 }];
+const PAGES = ['#/', '#/topics', '#/topic/family', '#/hsk/1', '#/practice', '#/quiz/meaning/hsk/1', '#/quiz/hanzi/hsk/1', '#/quiz/type/hsk/1', '#/quiz/cloze', '#/write/hsk/1',
+  '#/tones/hsk/1', '#/tones/pairs', '#/sprint', '#/build/order', '#/build/qa', '#/review', '#/search/an', `#/word/${encodeURIComponent('学生')}`, '#/notebook', '#/settings', '#/about', '#/support'];
+const SIZES = [{ width: 860, height: 600 }, { width: 1120, height: 760 }, { width: 1232, height: 760 }];
 
 export const seed = { 'settings.json': { settings: { settingsVersion: 5, theme: 'sakura', mode: 'light', topics: ['greetings', 'numbers'], hsk: [1], hskOpen: 4 } } };
 
@@ -14,10 +14,30 @@ export default async function (t) {
   const found = [];
   const sweep = async (name) => {
     for (const hash of PAGES) {
-      await main.evaluate((h) => { location.hash = h; }, hash);
+      await main.evaluate((h) => new Promise((resolve) => {
+        if (location.hash === h) return resolve();
+        const done = () => { clearTimeout(timer); resolve(); };
+        const timer = setTimeout(done, 300);
+        window.addEventListener('hashchange', done, { once: true });
+        location.hash = h;
+      }), hash);
       await t.waitFor(main, '.content:not([hidden]) .page');
-      // Past the entrance animation: a page still on its way in has no final place to measure.
-      await main.evaluate(() => document.fonts.ready.then(() => new Promise((r) => setTimeout(r, 320))));
+      // Wait for fonts and all finite entrance/stagger/transition animations to finish (capped at 700 ms).
+      await main.evaluate(async () => {
+        await document.fonts.ready;
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        const running = document.getAnimations().filter((a) => {
+          const timing = a.effect?.getComputedTiming?.();
+          return (a.playState === 'running' || a.pending) && timing?.iterations !== Infinity;
+        });
+        if (running.length) {
+          await Promise.race([
+            Promise.allSettled(running.map((a) => a.finished)),
+            new Promise((r) => setTimeout(r, 700)),
+          ]);
+          await new Promise((r) => requestAnimationFrame(r));
+        }
+      });
       for (const line of await main.evaluate(audit)) found.push(`${name} ${hash}: ${line}`);
     }
   };

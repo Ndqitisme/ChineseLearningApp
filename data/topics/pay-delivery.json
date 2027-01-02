@@ -60,6 +60,22 @@
     { "hanzi": "转账", "pinyin": "zhuǎnzhàng", "vi": "chuyển khoản",
       "ex": { "zh": "我微信转账给你吧。", "py": "Wǒ Wēixìn zhuǎnzhàng gěi nǐ ba.", "vi": "Tôi chuyển khoản WeChat cho bạn nhé." } },
     { "hanzi": "好评", "pinyin": "hǎopíng", "vi": "đánh giá tốt (5 sao)",
-      "ex": { "zh": "菜很好吃，给个好评！", "py": "Cài hěn hǎochī, gěi ge hǎopíng!", "vi": "Đồ ăn ngon lắm, cho 5 sao luôn!" } }
+      "ex": { "zh": "菜很好吃，给个好评！", "py": "Cài hěn hǎochī, gěi ge hǎopíng!", "vi": "Đồ ăn ngon lắm, cho 5 sao luôn!" } },
+    { "hanzi": "骑手", "pinyin": "qíshǒu", "vi": "tài xế giao đồ ăn; shipper",
+      "ex": { "zh": "骑手已经取餐，马上就到。", "py": "Qíshǒu yǐjīng qǔcān, mǎshàng jiù dào.", "vi": "Shipper đã lấy đồ ăn rồi, sắp tới nơi." } },
+    { "hanzi": "准时达", "pinyin": "zhǔnshídá", "vi": "giao đúng giờ (bảo hiểm trễ)",
+      "ex": { "zh": "这个订单自带准时达保障。", "py": "Zhège dìngdān zìdài zhǔnshídá bǎozhàng.", "vi": "Đơn hàng này có sẵn bảo đảm giao đúng giờ." } },
+    { "hanzi": "发票抬头", "pinyin": "fāpiào táitóu", "vi": "tên đơn vị trên hóa đơn",
+      "ex": { "zh": "开票时请填好公司发票抬头。", "py": "Kāipiào shí qǐng tiánhǎo gōngsī fāpiào táitóu.", "vi": "Khi xuất hóa đơn vui lòng điền đúng tên công ty." } },
+    { "hanzi": "扫码点餐", "pinyin": "sǎomǎ diǎncān", "vi": "quét mã gọi món",
+      "ex": { "zh": "现在很多餐厅都用扫码点餐。", "py": "Xiànzài hěn duō cāntīng dōu yòng sǎomǎ diǎncān.", "vi": "Bây giờ rất nhiều nhà hàng đều quét mã gọi món." } },
+    { "hanzi": "满减", "pinyin": "mǎnjiǎn", "vi": "giảm khi đủ mức đơn",
+      "ex": { "zh": "凑够三十块就能用满减。", "py": "Còugòu sānshí kuài jiù néng yòng mǎnjiǎn.", "vi": "Mua đủ ba mươi tệ là dùng được ưu đãi giảm giá." } },
+    { "hanzi": "配送", "pinyin": "pèisòng", "vi": "giao hàng; phân phối",
+      "ex": { "zh": "这家店下单后三十分钟配送。", "py": "Zhè jiā diàn xiàdān hòu sānshí fēnzhōng pèisòng.", "vi": "Quán này giao hàng trong ba mươi phút sau khi đặt." } },
+    { "hanzi": "餐盒费", "pinyin": "cānhéfèi", "vi": "phí hộp đựng đồ ăn",
+      "ex": { "zh": "打包带走要另收两元餐盒费。", "py": "Dǎbāo dàizǒu yào lìng shōu liǎng yuán cānhéfèi.", "vi": "Gói mang về sẽ tính thêm hai tệ phí hộp đựng." } },
+    { "hanzi": "免密支付", "pinyin": "miǎnmì zhīfù", "vi": "thanh toán không cần mật khẩu",
+      "ex": { "zh": "小额付款可以开通免密支付。", "py": "Xiǎo'é fùkuǎn kěyǐ kāitōng miǎnmì zhīfù.", "vi": "Thanh toán số tiền nhỏ có thể bật trả không mật khẩu." } }
   ]
 }

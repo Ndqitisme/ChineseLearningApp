@@ -12,12 +12,36 @@ import { freshProfile, saveProfileAnswer } from '../chrome-profile.ts';
 const CHROME = process.env.CHROME_PATH ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 const SCENARIO_DIR = 'tools/e2e/scenarios';
 const OUT_DIR = '.cache/e2e';
+const LOCK_FILE = join(OUT_DIR, 'run.lock');
 const TIMEOUT = 8000;
+
+function acquireLock(): () => void {
+  mkdirSync(OUT_DIR, { recursive: true });
+  if (existsSync(LOCK_FILE)) {
+    const pid = Number(readFileSync(LOCK_FILE, 'utf8').trim());
+    if (Number.isInteger(pid) && pid > 0 && pid !== process.pid) {
+      let alive = false;
+      try {
+        process.kill(pid, 0);
+        alive = true;
+      } catch (err) {
+        alive = (err as NodeJS.ErrnoException).code === 'EPERM';
+      }
+      if (alive) throw new Error(`another e2e run is already active (PID ${pid}); wait for it or stop it first`);
+    }
+  }
+  writeFileSync(LOCK_FILE, `${process.pid}\n`);
+  return () => {
+    try {
+      if (existsSync(LOCK_FILE) && Number(readFileSync(LOCK_FILE, 'utf8').trim()) === process.pid) rmSync(LOCK_FILE, { force: true });
+    } catch { /* lock already removed */ }
+  };
+}
 // Main window: minimum (src-tauri/src/lib.rs min_inner_size), default (inner_size), and a large one.
 const MAIN_SIZES = [{ width: 860, height: 600 }, { width: 1120, height: 760 }, { width: 1600, height: 1000 }];
 const MAIN_DEFAULT = MAIN_SIZES[1];
-// Pet window starts at 340×330 (src-tauri/src/pet.rs); after that the app sizes it via setSize.
-const PET_START = { width: 340, height: 330 };
+// Pet window starts at 330×360 (src-tauri/src/pet.rs); after that the app sizes it via setSize.
+const PET_START = { width: 330, height: 360 };
 const MONITOR = {
   name: 'e2e', scaleFactor: 1, position: { x: 0, y: 0 }, size: { width: 1920, height: 1080 },
   workArea: { position: { x: 0, y: 0 }, size: { width: 1920, height: 1040 } },
@@ -62,9 +86,13 @@ export class T {
 
   /** `loadTimeout` is longer only for the warm-up, when Vite transforms everything cold. */
   async open(label: Label, hash = '', loadTimeout = 30_000): Promise<Page> {
+    const prev = this.pages.get(label);
+    if (prev && !prev.isClosed()) await prev.close().catch(() => {});
     const page = await this.ctx.newPage();
     this.watch(page, label);
     await page.setViewport(label === 'pet' ? PET_START : MAIN_DEFAULT);
+    // Keep motion scenarios independent of the host OS's reduced-motion setting; reduced-motion steps override this.
+    await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'no-preference' }]);
     // The dev server's modules, icons, fonts and stroke files pass Chrome's default 250 resource-timing
     // entries; scenarios read that list to see whether a file was fetched.
     await page.evaluateOnNewDocument('performance.setResourceTimingBufferSize(5000)');
@@ -79,6 +107,13 @@ export class T {
     const page = this.page(label);
     await page.reload();
     await this.waitReady(page, label);
+  }
+
+  async closePages() {
+    for (const page of this.pages.values()) {
+      if (!page.isClosed()) await page.close().catch(() => {});
+    }
+    this.pages.clear();
   }
 
   /** Runs one user-visible step, then screenshots every open window and checks for overflow. */
@@ -237,25 +272,40 @@ async function main() {
     .filter((f) => !filters.length || filters.some((x) => f.includes(x)));
   if (!files.length) throw new Error(`no scenario matches ${filters.join(' ')}`);
   if (!existsSync(CHROME)) throw new Error(`Chrome not found at ${CHROME}; set CHROME_PATH`);
+  const releaseLock = acquireLock();
 
-  const server = await createServer({ server: { port: 1430, strictPort: false }, logLevel: 'warn', clearScreen: false });
-  await server.listen();
-  const base = server.resolvedUrls!.local[0].replace(/\/$/, '');
-  // A CDP call into a page that never answers (a navigating window) waits out protocolTimeout: 60 s, not the default 180.
-  const profile = freshProfile('tieumai-e2e-');
-  const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, userDataDir: profile, protocolTimeout: 60_000, args: [
-    '--lang=vi-VN',
-    // Both app windows are on screen at once; keep Chrome from throttling the tab that is "behind".
-    '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows',
-  ] });
+  let server: Awaited<ReturnType<typeof createServer>> | undefined;
+  let browser: Awaited<ReturnType<typeof puppeteer.launch>> | undefined;
+  let profile: string | undefined;
+  try {
+    server = await createServer({ server: { port: 1430, strictPort: false }, logLevel: 'warn', clearScreen: false });
+    await server.listen();
+    const base = server.resolvedUrls!.local[0].replace(/\/$/, '');
+    // A CDP call into a page that never answers (a navigating window) waits out protocolTimeout: 60 s, not the default 180.
+    profile = freshProfile('tieumai-e2e-');
+    browser = await puppeteer.launch({ executablePath: CHROME, headless: true, userDataDir: profile, protocolTimeout: 60_000, args: [
+      '--lang=vi-VN',
+      // Both app windows are on screen at once; keep Chrome from throttling the tab that is "behind".
+      '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows',
+    ] });
+  } catch (err) {
+    await browser?.close().catch(() => {});
+    if (profile) rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+    await server?.close().catch(() => {});
+    releaseLock();
+    throw err;
+  }
 
+  const activeServer = server;
+  const activeBrowser = browser;
+  const activeProfile = profile;
   // Children outlive a stopped shell on Windows, so every run has a deadline and closes Chrome and Vite on a stop signal.
   let closing: Promise<void> | undefined;
-  const close = () => (closing ??= browser.close().catch(() => {}).then(() => {
-    saveProfileAnswer(profile);
+  const close = () => (closing ??= activeBrowser.close().catch(() => {}).then(() => {
+    saveProfileAnswer(activeProfile);
     // Chrome's child processes release profile files a moment after close() resolves.
-    rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
-  }).then(() => server.close()));
+    rmSync(activeProfile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
+  }).then(() => activeServer.close()).finally(releaseLock));
   const abort = (why: string) => { console.error(`\n${why}: closing Chrome and the app server`); close().finally(() => process.exit(2)); };
   const deadlineMin = Number(process.env.E2E_DEADLINE_MIN) || 20;
   setTimeout(() => abort(`run exceeded ${deadlineMin} min (E2E_DEADLINE_MIN)`), deadlineMin * 60_000).unref();
@@ -265,9 +315,11 @@ async function main() {
   let navTimeouts = 0;
   try {
     // Vite optimizes dependencies on first load and then reloads the page; let that happen here.
-    const warmCtx = await browser.createBrowserContext();
+    const base = activeServer.resolvedUrls!.local[0].replace(/\/$/, '');
+    const warmCtx = await activeBrowser.createBrowserContext();
     const warm = new T(warmCtx, base, OUT_DIR, undefined);
     for (const label of ['main', 'pet'] as const) await (await warm.open(label, '', 180_000)).waitForNetworkIdle({ idleTime: 500, timeout: 180_000 });
+    await warm.closePages();
     await warmCtx.close();
 
     for (const file of files) {
@@ -277,7 +329,7 @@ async function main() {
       mkdirSync(dir, { recursive: true });
       console.log(`▶ ${name}`);
       const mod = (await import(pathToFileURL(resolve(SCENARIO_DIR, file)).href)) as ScenarioModule;
-      const ctx = await browser.createBrowserContext();
+      const ctx = await activeBrowser.createBrowserContext();
       const t = new T(ctx, base, dir, mod.seed, mod.system);
       const started = Date.now();
       try {
@@ -285,8 +337,10 @@ async function main() {
         await t.checkAllSizes();
       } catch (err) {
         t.problems.unshift(`${err instanceof AssertionError ? 'assertion' : 'error'}: ${(err as Error).message}`);
+      } finally {
+        await t.closePages();
+        await ctx.close();
       }
-      await ctx.close();
       const ms = Date.now() - started;
       results.push({ scenario: name, ok: !t.problems.length, problems: t.problems, ms });
       console.log(t.problems.length ? `  ✗ FAIL (${ms} ms)\n${t.problems.map((p) => `      ${p}`).join('\n')}` : `  ✓ pass (${ms} ms)`);

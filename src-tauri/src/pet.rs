@@ -10,7 +10,7 @@ use tauri::{AppHandle, Manager, State, WebviewUrl, WebviewWindowBuilder, WindowE
 
 use crate::PET_LABEL;
 
-const POLL_INTERVAL: Duration = Duration::from_millis(66);
+const POLL_INTERVAL: Duration = Duration::from_millis(33);
 
 /// A rectangle in CSS pixels relative to the pet window's top-left corner.
 #[derive(Deserialize, Clone, Copy, Debug)]
@@ -42,7 +42,7 @@ pub fn pet_set_hit_rects(state: State<'_, HitState>, rects: Vec<Rect>) {
 pub fn create_pet_window(app: &AppHandle) -> tauri::Result<()> {
     let pet = WebviewWindowBuilder::new(app, PET_LABEL, WebviewUrl::App("pet.html".into()))
         .title("TieuMai - Chinese Learning")
-        .inner_size(340.0, 330.0)
+        .inner_size(330.0, 360.0)
         .transparent(true)
         .no_redirection_bitmap(true)
         .decorations(false)
@@ -121,7 +121,7 @@ fn spawn_hit_poller(app: AppHandle, pet: tauri::WebviewWindow) {
 /// Physical screen coordinates of the cursor.
 #[cfg(windows)]
 fn cursor_position(_app: &AppHandle) -> Option<(f64, f64)> {
-    // Direct call: avoids a round-trip through the main event loop 15 times a second.
+    // Direct call: avoids a round-trip through the main event loop 30 times a second.
     use windows::Win32::Foundation::POINT;
     use windows::Win32::UI::WindowsAndMessaging::GetCursorPos;
     let mut p = POINT::default();

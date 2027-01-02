@@ -5,6 +5,8 @@ export interface Rect { x: number; y: number; w: number; h: number }
  * the bubble leans toward the middle; a swing along the bubble takes her to the other side. */
 export interface Anchor { h: 'left' | 'right' }
 export interface Size { w: number; h: number }
+/** Window margin around the bubble, CSS px. */
+export interface Pad { top: number; side: number; bottom: number }
 
 /** Height an ordinary bubble needs; taller bubbles grow it (see Pet.svelte). */
 export const BASE_BUBBLE_ROOM = 250;
@@ -113,9 +115,11 @@ export function snap(input: SnapInput): { pos: { x: number; y: number }; anchor:
   sy = Math.min(Math.max(sy, top), bottom);
 
   const near = anchorFor({ x: sx, y: sy, w: sw, h: sh }, workArea);
-  // from her frame's outer edge to the bubble's far edge and its shadow
+  // from her frame's outer edge to the bubble's far edge and its shadow; a full-width strip (peek mode or border skin)
+  // is already clamped inside workArea, so either side fits.
   const reach = (winCss.w - bubbleSide(spriteCss) + SHADOW_PAD) * scale;
-  const fits = input.anchor.h === 'left' ? sx + reach <= right + sw : sx + sw - reach >= left;
+  const fits = spriteCss.w >= winCss.w
+    || (input.anchor.h === 'left' ? sx + reach <= right + sw : sx + sw - reach >= left);
   const anchor: Anchor = input.keepSide && fits ? { h: input.anchor.h } : near;
   const newOff = spriteOffset(anchor, winCss, spriteCss);
   return {

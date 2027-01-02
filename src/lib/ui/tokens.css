@@ -1,7 +1,28 @@
-/* Shape, space, type and motion for both windows (docs/UI.md). Colours come from the theme (src/lib/theme). */
+/* Shape, space, type, elevation and motion for both windows (docs/UI.md). Colours come from the theme (src/lib/theme). */
 :root {
   /* Space: a 4 px grid. Multiples of 4 stay whole pixels at 125 % and 150 % display scaling. */
-  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px; --s12: 48px;
+
+  /* Golden ratio (phi ~ 1.618) and page widths rounded to the 4 px grid. */
+  --phi: 1.618;
+  --phi-major: 1.618fr;
+  --phi-minor: 1fr;
+  --page-max: 1120px;
+  --page-reading: 760px;
+  --page-focus: 692px;
+
+  /* Type scale: 6 steps, all line-heights multiples of 4 px with >= 1.375 headroom for Vietnamese uppercase diacritics. */
+  --fs-xs: 12px; --lh-xs: 16px;
+  --fs-sm: 14px; --lh-sm: 20px;
+  --fs-md: 16px; --lh-md: 24px;
+  --fs-lg: 20px; --lh-lg: 28px;
+  --fs-xl: 28px; --lh-xl: 40px;
+  --fs-2xl: 32px; --lh-2xl: 44px;
+
+  /* Three weights max: 500 reads cleaner than 400 with Nunito on Windows ClearType. */
+  --fw-body: 500;
+  --fw-strong: 700;
+  --fw-display: 800;
 
   /* Corners: a nested corner is its container's radius minus the gap between them, so both share one centre.
      Panel or card 20, 8 in: control 12, 4 in: part of a control 8. */
@@ -9,21 +30,43 @@
   --r-control: calc(var(--radius) - 8px);
   --r-part: calc(var(--radius) - 12px);
 
-  /* Every control in a row has this height; 28 is the part inside a control padded by 4. */
+  /* Standard row control 36, primary page CTA 44, inner control part 28. */
   --control: 36px;
+  --control-lg: 44px;
   --part: 28px;
 
-  /* Motion: enter fast and settle, leave with a fade, move from point to point. */
-  --fade: 83ms;
-  --quick: 167ms;
-  --move: 250ms;
-  --ease-in: cubic-bezier(0, 0, 0, 1);
-  --ease-move: cubic-bezier(.55, .55, 0, 1);
+  /* Elevation (4 tiers: canvas -> --elev-1 -> --elev-2 -> --lift). Inset 1 px border keeps padding exact. */
+  --elev-1: inset 0 1px 0 rgb(255 255 255 / .75), inset 0 0 0 1px var(--border), 0 1px 2px rgb(0 0 0 / .04), 0 4px 12px rgb(0 0 0 / .03);
+  --elev-2: inset 0 1px 0 rgb(255 255 255 / .85), inset 0 0 0 1px var(--border), 0 2px 4px rgb(0 0 0 / .06), 0 10px 24px rgb(0 0 0 / .08);
+  --lift: 0 10px 28px rgb(0 0 0 / .16), 0 2px 6px rgb(0 0 0 / .08);
 
-  --lift: 0 8px 24px rgb(0 0 0 / .16), 0 2px 4px rgb(0 0 0 / .08);
+  /* Motion: press feedback, state fade, menu/popover, spatial move; 3 shared curves. */
+  --press: 90ms;
+  --fade: 150ms;
+  --quick: 220ms;
+  --move: 320ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: var(--ease-out);
+  --ease-move: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-spring: cubic-bezier(0.34, 1.32, 0.64, 1);
 }
-:root[data-theme='dark'] { --lift: 0 8px 24px rgb(0 0 0 / .48), 0 2px 4px rgb(0 0 0 / .32); }
+@supports (animation-timing-function: linear(0, 1)) {
+  :root { --ease-spring: linear(0, 0.36 9%, 0.78 20%, 1.02 31%, 1.05 40%, 1.015 54%, 0.997 70%, 1); }
+}
+
+/* Dark surfaces lift by lightness and a crisp top specular edge rather than muddy drop shadows on flat cards. */
+:root[data-theme='dark'] {
+  --elev-1: inset 0 1px 0 rgb(255 255 255 / .06), inset 0 0 0 1px var(--border);
+  --elev-2: inset 0 1px 0 rgb(255 255 255 / .09), inset 0 0 0 1px var(--border), 0 4px 16px rgb(0 0 0 / .28);
+  --lift: 0 12px 32px rgb(0 0 0 / .52), 0 2px 6px rgb(0 0 0 / .36);
+}
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0s !important; animation-delay: 0s !important; transition-duration: 0s !important; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

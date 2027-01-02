@@ -11,8 +11,3 @@
 | puppeteer-core 24.20.0 | npm, installed for the scripts, not redistributed | Apache-2.0 | None; drives headless Chrome for renders and gates. |
 | numpy, scipy, Pillow, OpenCV, scikit-image, mediapipe | `tools/skins/ai2d/.venv` (from `tools/skins/ai2d/harness/requirements.lock`, run with `-I`) | BSD-3 / BSD-3 / HPND / Apache-2.0 / BSD-3 / Apache-2.0 | None. |
 | Code (`build_rig.mjs`, `pack_atlas.py`, `inbetween/run.py`, `inbetween/guides.py`, `inbetween/crop.py`, `glasses_colour.py`, `head_landmarks.py`, `glasses.py`, `render.mjs`, `sheets.py`, `seam_check.py`, `seam_rules.py`, `verify_frames.py`, `gates.mjs`, `run.mjs`, pages; the runtime `src/lib/rig/rig-player.js`) | this repo | MIT (the project's) | — |
-
-## acro/
-
-`strips.py` cuts the arm strips (`public/skins/assistant/acro.webp`) out of the shipped atlas and redraws the sleeves' cut
-side from their other half. No new source art. CC0 1.0, as the character.

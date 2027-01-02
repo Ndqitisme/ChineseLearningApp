@@ -64,6 +64,18 @@
     { "hanzi": "手机号", "pinyin": "shǒujīhào", "vi": "số điện thoại di động",
       "ex": { "zh": "你的手机号是多少？", "py": "Nǐ de shǒujīhào shì duōshao?", "vi": "Số điện thoại của bạn là bao nhiêu?" } },
     { "hanzi": "请多关照", "pinyin": "qǐng duō guānzhào", "vi": "mong được giúp đỡ nhiều",
-      "ex": { "zh": "我是新来的，请多关照！", "py": "Wǒ shì xīn lái de, qǐng duō guānzhào!", "vi": "Tôi là người mới, mong mọi người giúp đỡ!" } }
+      "ex": { "zh": "我是新来的，请多关照！", "py": "Wǒ shì xīn lái de, qǐng duō guānzhào!", "vi": "Tôi là người mới, mong mọi người giúp đỡ!" } },
+    { "hanzi": "老家", "pinyin": "lǎojiā", "vi": "quê quán, quê nhà",
+      "ex": { "zh": "我老家在越南中部海边。", "py": "Wǒ lǎojiā zài Yuènán zhōngbù hǎibiān.", "vi": "Quê tôi ở vùng biển miền Trung Việt Nam." } },
+    { "hanzi": "毕业", "pinyin": "bìyè", "vi": "tốt nghiệp",
+      "ex": { "zh": "我前年从河内大学毕业。", "py": "Wǒ qiánnián cóng Hénèi dàxué bìyè.", "vi": "Tôi tốt nghiệp Đại học Hà Nội năm kia." } },
+    { "hanzi": "单身", "pinyin": "dānshēn", "vi": "độc thân",
+      "ex": { "zh": "我目前还是单身，没结婚。", "py": "Wǒ mùqián hái shì dānshēn, méi jiéhūn.", "vi": "Hiện tại tôi vẫn độc thân, chưa kết hôn." } },
+    { "hanzi": "性格", "pinyin": "xìnggé", "vi": "tính cách, tính tình",
+      "ex": { "zh": "她性格开朗，很爱交朋友。", "py": "Tā xìnggé kāilǎng, hěn ài jiāo péngyou.", "vi": "Cô ấy tính cách cởi mở, rất thích kết bạn." } },
+    { "hanzi": "邮箱", "pinyin": "yóuxiāng", "vi": "hộp thư điện tử, email",
+      "ex": { "zh": "请把你的邮箱发给我吧。", "py": "Qǐng bǎ nǐ de yóuxiāng fā gěi wǒ ba.", "vi": "Làm ơn gửi địa chỉ email của bạn cho tôi nhé." } },
+    { "hanzi": "外语", "pinyin": "wàiyǔ", "vi": "ngoại ngữ",
+      "ex": { "zh": "除了中文，你还会什么外语？", "py": "Chúle Zhōngwén, nǐ hái huì shénme wàiyǔ?", "vi": "Ngoài tiếng Trung, bạn còn biết ngoại ngữ nào?" } }
   ]
 }

@@ -1,39 +1,43 @@
-# Giao diện: số đo, màu, chuyển động
+# Giao diện: số đo, màu, chiều sâu và chuyển động
 
-Mọi thay đổi giao diện theo trang này. `tools/ui/audit.js` đo lại các luật đo được, kịch bản e2e `layout-audit` chạy nó trên mọi trang.
+Mọi thay đổi giao diện theo trang này; lý do chọn hướng ghi ở `DESIGN.md`. `tools/ui/audit.js` đo lại các luật đo được, kịch bản e2e `layout-audit` chạy nó trên mọi trang.
 
 ## 1. Cửa sổ chính
 
+- Cửa sổ mặc định `1232 × 760` (tỷ lệ $\approx 1,621 \approx \varphi$), tối thiểu `860 × 600`.
 - Khung cửa sổ gồm thanh tiêu đề 40 px, thanh bên 208 px (thu gọn: 56 px) và vùng làm việc.
 - Vùng làm việc có một hoặc hai khung. Mỗi khung có hàng thẻ 48 px và một trang.
+- Chia hai khung mặc định theo tỷ lệ vàng `0,618 / 0,382`; thanh chia hít nam châm vào 3 mốc `0,618`, `0,5`, `0,382`.
 - Tối đa 8 thẻ. Thẻ nằm sau vẫn giữ nguyên trang: bài đang làm dở, ô tìm, vị trí cuộn.
 - Khung hẹp nhất 360 px. Cửa sổ không đủ chỗ cho hai khung thì chỉ hiện khung đang dùng.
-- Cửa sổ dưới 1008 px mà có hai khung thì thanh bên tự thu gọn.
+- Cửa sổ dưới 1160 px mà có hai khung thì thanh bên tự thu gọn.
 - Phím tắt một phím (1–4, Enter, Space) chỉ tới trang ở khung đang dùng: trang kiểm `getPage().keys`.
 - Các khung, thẻ và độ rộng lưu ở `localStorage`, khoá `workspace`.
 
 Logic thuần nằm ở `src/main/workspace.svelte.ts` và `src/main/routes.ts`; phần ghép với cửa sổ ở `src/main/App.svelte`.
 
-## 2. Khoảng cách
+## 2. Khoảng cách và tỷ lệ vàng
 
 Biến ở `src/lib/ui/tokens.css`.
 
 | Chỗ | Số đo |
 |---|---|
-| Lưới | bội của 4 px |
+| Lưới | bội của 4 px (`--s1: 4` … `--s8: 32`, `--s10: 40`, `--s12: 48`) |
+| Bề rộng trang tối đa | `--page-max: 1120 px`; đọc/danh sách `.page.reading`: `760 px`; luyện tập tập trung `.page.focus`: `692 px` |
+| Chia hai cột tỷ lệ vàng (`.phi-split`) | `--phi-major: 1.618fr` / `--phi-minor: 1fr`, khe `20 px` (`--s5`); biến thể `.stretch`, `.flip`; xếp 1 cột dưới `760 px` |
 | Giữa hai khung, từ khung tới mép cửa sổ | 8 px |
-| Lề trang | 24 px; khung dưới 600 px: 16 px |
+| Lề trang | trên 24 px, phải 12 px (trừ thanh cuộn 12 px), đáy 40 px, trái 24 px; khung dưới 600 px: 16 / 4 / 24 / 16 px |
 | Trong thẻ nội dung | 20 px; khung dưới 600 px: 16 px |
 | Giữa các thẻ nội dung | 12 px |
 | Giữa các nút | 8 px |
-| Giữa hai mục | 32 px trên tiêu đề, 12 px dưới |
-| Nút, ô nhập, ô chọn | cao 36 px; phần bên trong cao 28 px |
+| Giữa hai mục | 40 px trên tiêu đề (`--s10`), 12 px dưới (`--s3`); khung dưới 600 px: 24 px trên |
+| Nút, ô nhập, ô chọn | cao 36 px (`--control`); nút hành động chính `.btn.lg`: cao 44 px (`--control-lg`); phần bên trong cao 28 px (`--part`) |
 | Icon | 20 px; trong câu 16 px; cạnh tiêu đề trang 28 px |
 
 - Viền là bóng chìm 1 px (`box-shadow: inset`), không phải `border`, nên lề đo được đúng bằng lề đặt.
 - Thanh cuộn luôn chiếm 12 px, lề phải của trang trừ đi đúng 12 px đó: trang ngắn và trang dài có cùng lề.
 - Lưới đặt theo số cột, không dùng `auto-fill`: hàng cuối luôn đầy, hoặc còn một thẻ thì thẻ đó chiếm cả hàng.
-- Nội dung hiện ra sau (đáp án, nút Tiếp) có chỗ sẵn từ đầu, nên không gì bị đẩy đi.
+- Nội dung hiện ra sau (đáp án, nút Tiếp) có chỗ sẵn từ đầu, nên không gì bị đẩy đi; nút đổi nhãn khi đang chạy dùng `.labels` + `data-wide` để giữ nguyên bề rộng.
 - Cài đặt: tên ở trái, điều khiển ở mép phải (`src/main/components/SettingRow.svelte`).
 - Bố cục đổi theo bề rộng của khung (`@container page`), không theo bề rộng cửa sổ.
 
@@ -45,11 +49,23 @@ Biến ở `src/lib/ui/tokens.css`.
 
 ## 4. Chữ
 
-Cỡ và chiều cao dòng: 12/16, 14/20, 16/24, 18/24, 20/28, 28/36. Chữ Hán có cỡ riêng, chiều cao dòng vẫn là bội của 4.
+Sáu bậc cỡ chữ và chiều cao dòng (mọi chiều cao dòng là bội của 4 px, tỉ lệ từ 1,375 ở cỡ tiêu đề để chữ hoa tiếng Việt có dấu không chạm dòng):
 
-## 5. Màu
+| Biến | Cỡ / chiều cao dòng | Dùng cho |
+|---|---|---|
+| `--fs-xs` / `--lh-xs` | 12 / 16 px | Nhãn nhỏ, chip, chú thích phụ |
+| `--fs-sm` / `--lh-sm` | 14 / 20 px | Chữ giao diện mặc định, nút, ô nhập |
+| `--fs-md` / `--lh-md` | 16 / 24 px | Câu dẫn `.lead`, tiêu đề thẻ `.title`, nút `.btn.lg` |
+| `--fs-lg` / `--lh-lg` | 20 / 28 px | `h2`, `.section-title`, `h1` trên khung dưới 600 px |
+| `--fs-xl` / `--lh-xl` | 28 / 40 px | Tiêu đề trang `h1` |
+| `--fs-2xl` / `--lh-2xl` | 32 / 44 px | Tiêu đề chính `h1.hero-title` ở khung từ 760 px |
+
+Ba độ đậm: `--fw-body: 500` (nội dung mặc định), `--fw-strong: 700` (nhấn, nút, nhãn), `--fw-display: 800` (tiêu đề). Chữ Hán (`.han`) dùng `font-weight: normal`, chiều cao dòng vẫn là bội của 4.
+
+## 5. Màu và chiều sâu
 
 - Theme là bộ token (`src/lib/theme/themes.ts`). Theme thứ sáu dựng cả bảng màu từ một màu người dùng chọn (`paletteFrom` trong `palette.ts`, trộn trong OKLCH).
+- Ở cả 5 theme tối và theme tuỳ chọn, lớp càng nổi càng sáng: `--bg-2 < --bg < --surface < --surface-2`.
 - `resolveLook` (`roles.ts`) tính các màu còn lại từ theme và màu người dùng chỉnh:
   - `--primary-ink`: màu chính khi làm chữ, 4,5:1.
   - `--primary-fill`: màu chính khi làm mảng (công tắc, thanh tiến độ), 3:1.
@@ -59,20 +75,32 @@ Cỡ và chiều cao dòng: 12/16, 14/20, 16/24, 18/24, 20/28, 28/36. Chữ Hán
 - Component chỉ dùng token, không viết màu cứng.
 - Trạng thái không chỉ dựa vào màu: đúng, sai có dấu; đang bật có vòng viền.
 
+Bốn bậc chiều sâu, tách riêng cho nền sáng và nền tối (`:root[data-theme='dark']`), luôn giữ `inset 0 0 0 1px var(--border)` để không đổi số đo lề:
+
+| Bậc | Token | Dùng cho | Nền sáng | Nền tối |
+|---|---|---|---|---|
+| 0 | `--bg-2` → `--bg` | Khung cửa sổ, thanh bên → sân khấu trang | Khác sắc nền, không bóng | Khác độ sáng (`bg-2 < bg`), không bóng |
+| 1 | `--elev-1` | Thẻ tĩnh (`.card`, `.empty`) | Viền 1 px + vệt sáng đỉnh + bóng hai lớp sát và rộng | Viền 1 px + vệt sáng đỉnh 6 %, không bóng đen mờ |
+| 2 | `--elev-2` | Thẻ trọng tâm (`.card.hero-surface`), thẻ đang rê | Viền 1 px + vệt sáng đỉnh + bóng hai lớp rõ hơn | Viền 1 px + vệt sáng đỉnh 9 % + bóng gọn |
+| 3 | `--lift` | Menu nổi, danh sách `Select`, tooltip `HoverPinyin`, thẻ kéo | Bóng sâu tách khỏi mặt trang (ghép với viền 1 px) | Bóng đậm tách khỏi mặt trang (ghép với viền 1 px) |
+
 ## 6. Chuyển động
 
-| Biến | Dùng cho |
-|---|---|
-| `--fade` 83 ms, tuyến tính | đổi màu, hiện mờ |
-| `--quick` 167 ms | nhấn, menu, bong bóng nhỏ |
-| `--move` 250 ms | đi từ chỗ này sang chỗ kia |
-| `--ease-in` | phần tử mới vào: nhanh rồi dừng êm |
-| `--ease-move` | phần tử đổi chỗ |
+| Biến | Giá trị | Dùng cho |
+|---|---|---|
+| `--press` | 90 ms | Phản hồi nhấn nút, thẻ, công tắc |
+| `--fade` | 150 ms | Đổi màu, hiện mờ, tooltip `HoverPinyin` |
+| `--quick` | 220 ms | Mở/đóng menu và `Select`, dấu tích bật vào, rung ngang khi sai |
+| `--move` | 320 ms | Đổi chỗ, trượt pill, trượt núm công tắc, mở trang |
+| `--ease-out` | `cubic-bezier(0.16, 1, 0.3, 1)` | Phần tử vào và đổi trạng thái mượt (`--ease-in` là bí danh trỏ tới đây) |
+| `--ease-move` | `cubic-bezier(0.32, 0.72, 0, 1)` | Phần tử trượt từ chỗ này sang chỗ kia |
+| `--ease-spring` | `linear(...)` qua `@supports` (dự phòng `cubic-bezier(0.34, 1.32, 0.64, 1)`) | Núm `Switch`, thanh trượt `Segmented`, dấu tích `pop-in` |
 
 - Chỉ chạy `transform` và `opacity` (cùng màu nền), để không khung hình nào phải tính lại bố cục.
+- Nhịp dùng chung ở `src/main/app.css`: `.enter` (vào trang), `.stagger` (danh sách vào lần lượt tối đa 6 bước × 36 ms = 216 ms), `.skeleton` (khung chờ sau 300 ms), `@keyframes pop-in`, `nudge`, `pulse-dot`.
 - Đổi bố cục (chia khung, thu gọn thanh bên) qua `morph` trong `src/main/motion.ts`: đặt bố cục mới một lần, rồi trượt từng khung từ chỗ cũ sang.
 - Không dùng View Transitions: trên WebKitGTK 2.52 vẽ bằng phần mềm, cửa sổ đen sau khi chuyển (đã đo, kể cả với trang không đổi gì).
-- Giảm chuyển động của hệ điều hành tắt hết.
+- Giảm chuyển động của hệ điều hành (`prefers-reduced-motion: reduce`) đặt thời lượng về `0.01ms !important` và lặp 1 lần để tắt hiệu ứng mà không làm treo sự kiện `animationend`.
 
 ## 7. Cửa sổ trợ lý
 
@@ -138,4 +166,4 @@ Cỡ và chiều cao dòng: 12/16, 14/20, 16/24, 18/24, 20/28, 28/36. Chữ Hán
 | Dáng kiếm: lưỡi thuôn có sống giữa, chắn tay hai cánh, tua ở chuôi | [Wikipedia, Jian](https://en.wikipedia.org/wiki/Jian) |
 | Bố cục theo khung | [MDN, Container queries](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries) |
 
-Số đo riêng của app, không lấy từ nguồn: bán kính 20 px, chiều cao nút 36 px, tối đa 8 thẻ, dòng chữ 16/24.
+Số đo riêng của app, không lấy từ nguồn: bán kính 20 px, chiều cao nút 36 / 44 px, tối đa 8 thẻ, cỡ chữ 12/16 đến 32/44, khung tỷ lệ vàng 1232 × 760 / 1120 / 760 / 692 px.

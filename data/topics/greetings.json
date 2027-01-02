@@ -66,6 +66,20 @@
     { "hanzi": "吃了吗", "pinyin": "chī le ma", "vi": "ăn cơm chưa? (lời chào)",
       "ex": { "zh": "王阿姨，您吃了吗？", "py": "Wáng āyí, nín chī le ma?", "vi": "Cô Vương ơi, cô ăn cơm chưa ạ?" } },
     { "hanzi": "一路平安", "pinyin": "yílù píng'ān", "vi": "thượng lộ bình an",
-      "ex": { "zh": "祝你一路平安！", "py": "Zhù nǐ yílù píng'ān!", "vi": "Chúc bạn thượng lộ bình an!" } }
+      "ex": { "zh": "祝你一路平安！", "py": "Zhù nǐ yílù píng'ān!", "vi": "Chúc bạn thượng lộ bình an!" } },
+    { "hanzi": "没问题", "pinyin": "méi wèntí", "vi": "không vấn đề gì",
+      "ex": { "zh": "明天帮你买票，没问题！", "py": "Míngtiān bāng nǐ mǎi piào, méi wèntí!", "vi": "Mai mua vé giúp bạn, không vấn đề gì!" } },
+    { "hanzi": "太好了", "pinyin": "tài hǎo le", "vi": "tuyệt quá, tốt quá rồi",
+      "ex": { "zh": "你周末能来，真是太好了！", "py": "Nǐ zhōumò néng lái, zhēn shì tài hǎo le!", "vi": "Cuối tuần bạn đến được, tuyệt quá rồi!" } },
+    { "hanzi": "真的吗", "pinyin": "zhēn de ma", "vi": "thật không, thật vậy sao",
+      "ex": { "zh": "你要去北京工作？真的吗？", "py": "Nǐ yào qù Běijīng gōngzuò? Zhēn de ma?", "vi": "Bạn sắp sang Bắc Kinh làm việc à? Thật không vậy?" } },
+    { "hanzi": "算了", "pinyin": "suànle", "vi": "thôi bỏ đi, thôi vậy",
+      "ex": { "zh": "外面下大雨，今天算了吧。", "py": "Wàimiàn xià dàyǔ, jīntiān suànle ba.", "vi": "Ngoài trời mưa to, hôm nay thôi bỏ đi." } },
+    { "hanzi": "拜托", "pinyin": "bàituō", "vi": "nhờ bạn đấy, làm ơn",
+      "ex": { "zh": "这件事就拜托你帮忙了。", "py": "Zhè jiàn shì jiù bàituō nǐ bāngmáng le.", "vi": "Chuyện này đành nhờ bạn giúp nhé." } },
+    { "hanzi": "保重", "pinyin": "bǎozhòng", "vi": "bảo trọng, giữ gìn sức khỏe",
+      "ex": { "zh": "天气冷了，自己多保重！", "py": "Tiānqì lěng le, zìjǐ duō bǎozhòng!", "vi": "Trời lạnh rồi, nhớ giữ gìn sức khỏe nhé!" } },
+    { "hanzi": "哪里哪里", "pinyin": "nǎlǐ nǎlǐ", "vi": "đâu có đâu (khiêm tốn)",
+      "ex": { "zh": "哪里哪里，我中文还差得远。", "py": "Nǎlǐ nǎlǐ, wǒ Zhōngwén hái chà de yuǎn.", "vi": "Đâu có đâu, tiếng Trung của tôi còn kém lắm." } }
   ]
 }

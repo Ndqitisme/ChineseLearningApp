@@ -1,11 +1,11 @@
-// Skin: picking a border skin in Settings swaps the character for a border around the bubble, and turning Skin off
-// leaves a plain bubble. The size row applies to the character only.
+// Skin: the assistant character skin is excluded from the hint-panel skin list (while Tiểu Mai stays in the main app
+// sidebar), Viền hoa lá is the default border skin, and turning Skin off leaves a plain bubble.
 import { readFileSync } from 'node:fs';
 
 const { pad } = JSON.parse(readFileSync('src/pet/frames/meadow.json', 'utf8'));
 const LEAF_MARGIN = pad.top + pad.bottom;
 
-export const seed ={ 'settings.json': { settings: { settingsVersion: 5, onboarded: true, wordSec: 60, guessFirst: false, topics: ['greetings'], hsk: [] } } };
+export const seed = { 'settings.json': { settings: { settingsVersion: 5, onboarded: true, wordSec: 60, guessFirst: false, topics: ['greetings'], hsk: [] } } };
 
 /** @param {import('../run.ts').T} t */
 export default async function (t) {
@@ -13,50 +13,37 @@ export default async function (t) {
   const pet = await t.open('pet');
   const look = () => pet.evaluate(() => ({
     character: !!document.querySelector('.sprite-slot'),
-    frame: document.querySelector('.frame .skin')?.firstElementChild?.className ?? null,
+    frame: !!document.querySelector('.frame'),
     tail: getComputedStyle(document.querySelector('.bubble .tail')).display,
     width: window.__e2e.windowSize?.width,
+    height: window.__e2e.windowSize?.height,
   }));
-  const pick = async (label) => {
-    await main.bringToFront();
-    await t.click(main, '.select-trigger', 'Trợ lý');
-    await t.waitFor(main, '[role="option"]', label);
-    await t.click(main, '[role="option"]', label);
-    await pet.bringToFront();
-  };
-  const sizeDisabled = () => main.evaluate(() => [...document.querySelectorAll('.set')].find((r) => r.textContent.includes('Cỡ trợ lý'))
-    .querySelector('.chip').disabled);
 
-  await t.step('default skin: the character beside the bubble, with the tail', async () => {
+  await t.step('default skin is Viền hoa lá without Trợ lý in skin options, while Tiểu Mai stays in main sidebar', async () => {
+    await main.bringToFront();
+    await t.waitFor(main, 'nav.side .avatar .rig[data-ready]', undefined, 10_000);
+    await t.click(main, '.select-trigger', 'Viền hoa lá');
+    const options = await t.texts(main, '[role="option"]');
+    t.assert(!options.some((o) => o.includes('Trợ lý') || o.includes('Tiểu Mai')), `assistant still listed in skins: ${JSON.stringify(options)}`);
+    t.assert(JSON.stringify(options) === JSON.stringify(['Viền hoa lá', 'Gấu trúc', 'Tu tiên', 'Sách vở']), `unexpected skin list: ${JSON.stringify(options)}`);
+    await t.click(main, '[role="option"]', 'Viền hoa lá');
+    const hasSizeRow = await main.evaluate(() => [...document.querySelectorAll('.set')].some((r) => r.textContent.includes('Cỡ trợ lý')));
+    t.assert(!hasSizeRow, 'obsolete Cỡ trợ lý row still rendered');
+
     await pet.bringToFront();
     await t.waitFor(pet, '.bubble .hanzi', undefined, 10_000);
     const l = await look();
-    t.assert(l.character && !l.frame && l.tail !== 'none', `start ${JSON.stringify(l)}`);
-    t.assert(!(await sizeDisabled()), 'size row disabled with the character skin');
-  });
-
-  let widthWithCharacter = 0;
-  await t.step('Viền hoa lá: no character, a border, no tail, a narrower window', async () => {
-    widthWithCharacter = (await look()).width;
-    await pick('Viền hoa lá');
-    await pet.waitForFunction(() => !document.querySelector('.sprite-slot') && document.querySelector('.frame'), { timeout: 5000 });
-    const l = await look();
-    t.assert(l.tail === 'none' && l.width < widthWithCharacter, `leaf ${JSON.stringify(l)} vs width ${widthWithCharacter}`);
-    // The leaf skin's margin above and below the bubble must reach the window height while the bubble stays.
+    t.assert(!l.character && l.frame && l.tail === 'none', `start ${JSON.stringify(l)}`);
     await pet.waitForFunction((margin) => {
       const b = document.querySelector('.bubble-slot');
       return b && window.__e2e.windowSize?.height >= b.offsetHeight + margin;
     }, { timeout: 5000 }, LEAF_MARGIN).catch(() => {});
     const fit = await pet.evaluate(() => ({ win: window.__e2e.windowSize?.height, bubble: document.querySelector('.bubble-slot').offsetHeight }));
     t.assert(fit.win >= fit.bubble + LEAF_MARGIN, `leaf window ${fit.win}px tall for a ${fit.bubble}px bubble`);
-    const saved = (await t.store(main, 'settings.json')).settings;
-    t.assert(saved.petSkin === 'leaf' && saved.petSkinOn === true, `saved ${JSON.stringify({ skin: saved.petSkin, on: saved.petSkinOn })}`);
-    t.assert(await sizeDisabled(), 'size row still enabled without the character');
   });
 
   await t.step('Viền hoa lá: a pointer passing over the plants brushes them, a click there shows the next word', async () => {
     await pet.bringToFront();
-    // The plants take the pointer: their visible parts are reported as hit rects next to the bubble's.
     await pet.waitForFunction(() => (window.__e2e.hitRects ?? []).length > 3, { timeout: 5000 }).catch(() => {});
     const spot = await pet.evaluate(() => {
       const bubble = document.querySelector('.bubble').getBoundingClientRect();

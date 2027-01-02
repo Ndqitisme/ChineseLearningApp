@@ -166,9 +166,9 @@
 {/if}
 
 <style>
-  .tip { position: fixed; z-index: 1000; pointer-events: none; max-width: 260px; padding: var(--s1) var(--s3); border-radius: var(--r-control); text-align: center; background: var(--surface); color: var(--text); box-shadow: inset 0 0 0 1px var(--border), var(--lift); animation: show var(--fade) linear; }
-  @keyframes show { from { opacity: 0; } }
+  .tip { position: fixed; z-index: 1000; pointer-events: none; max-width: 260px; padding: var(--s1) var(--s3); border-radius: var(--r-control); text-align: center; background: var(--surface); color: var(--text); box-shadow: inset 0 1px 0 rgb(255 255 255 / .09), inset 0 0 0 1px var(--border), var(--lift); animation: show var(--fade) var(--ease-out); }
+  @keyframes show { from { opacity: 0; transform: translateY(4px) scale(.98); } }
   .py { font-size: 18px; line-height: 24px; }
-  .hv { font-size: 12px; line-height: 16px; color: var(--text-2); }
-  .vi { font-size: 14px; line-height: 20px; font-weight: 700; }
+  .hv { font-size: var(--fs-xs); line-height: var(--lh-xs); color: var(--text-2); }
+  .vi { font-size: var(--fs-sm); line-height: var(--lh-sm); font-weight: var(--fw-strong); }
 </style>

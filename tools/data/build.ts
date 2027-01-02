@@ -189,9 +189,18 @@ for (const meta of topicIndex) {
   const file: { id: string; words: AuthoredWord[] } = JSON.parse(readFileSync(`data/topics/${meta.id}.json`, 'utf8'));
   if (file.id !== meta.id) errors.push(`data/topics/${meta.id}.json: id is "${file.id}"`);
   const topic: Topic = { ...meta, group: meta.group as TopicGroup, words: [] };
+  const seenInTopic = new Set<string>();
 
   for (const aw of file.words) {
     const ctx = `topic ${meta.id}: ${aw.hanzi}`;
+    if (seenInTopic.has(aw.hanzi)) { errors.push(`${ctx}: duplicate hanzi in topic`); continue; }
+    seenInTopic.add(aw.hanzi);
+    if (!aw.vi?.trim()) errors.push(`${ctx}: missing Vietnamese meaning`);
+    else {
+      if ([...aw.vi].some(isHan)) errors.push(`${ctx}: vi contains Han characters ("${aw.vi}")`);
+      if (aw.vi.includes('…')) errors.push(`${ctx}: vi contains ellipsis ("${aw.vi}")`);
+      if ([...aw.vi].length > 36) errors.push(`${ctx}: vi exceeds 36 chars (${[...aw.vi].length}: "${aw.vi}")`);
+    }
     const hanCount = [...aw.hanzi].filter(isHan).length;
     const sylls = splitSyllables(aw.pinyin, hanCount, validSyllables);
     if (!sylls) { errors.push(`${ctx}: cannot split pinyin "${aw.pinyin}" into ${hanCount} syllables`); continue; }
@@ -311,6 +320,52 @@ for (const w of words.values()) {
 
 // A word that is also a topic word stays in the core even at HSK 4–6; its pack only lists the id.
 const inPack = (w: Word) => !w.topics.length && minLevel(w) > 3 && minLevel(w) < 9;
+
+// ---------------------------------------------------------------- false friends (bẫy Hán Việt)
+const seenTraps = new Set<string>();
+for (const cols of readTsv('data/hanviet/false-friends.tsv')) {
+  const [hanzi = '', hanviet = '', falseVi = '', realVi = '', note = '', source = ''] = cols.map((c) => c.trim());
+  if (cols.length !== 6 || !hanzi || !hanviet || !falseVi || !realVi || !note || !source) {
+    errors.push(`false-friends.tsv: invalid row "${cols.join('\t')}" (expected 6 non-empty columns)`);
+    continue;
+  }
+  if (seenTraps.has(hanzi)) { errors.push(`false-friends.tsv: duplicate hanzi "${hanzi}"`); continue; }
+  seenTraps.add(hanzi);
+  const w = words.get(hanzi);
+  if (!w) { errors.push(`false-friends.tsv: "${hanzi}" is not in words`); continue; }
+  const verdict = hanvietVerdicts.get(hanzi);
+  if (verdict?.show) {
+    errors.push(`false-friends.tsv: "${hanzi}" has verdict "show" in word-verdicts.tsv (must be "hide")`);
+    continue;
+  }
+  w.trap = { vi: falseVi, hv: hanviet, real: realVi, note };
+}
+
+// ---------------------------------------------------------------- measure words (lượng từ)
+const seenMw = new Set<string>();
+for (const cols of readTsv('data/measure-words.tsv')) {
+  const [hanzi = '', mw = '', note = ''] = cols.map((c) => c.trim());
+  if (cols.length !== 3 || !hanzi || !mw || !note) {
+    errors.push(`measure-words.tsv: invalid row "${cols.join('\t')}" (expected 3 non-empty columns)`);
+    continue;
+  }
+  if ([...mw].length !== 1 || !isHan(mw)) {
+    errors.push(`measure-words.tsv: "${hanzi}" has invalid measure word "${mw}"`);
+    continue;
+  }
+  if (seenMw.has(hanzi)) { errors.push(`measure-words.tsv: duplicate hanzi "${hanzi}"`); continue; }
+  seenMw.add(hanzi);
+  const w = words.get(hanzi);
+  if (!w) { errors.push(`measure-words.tsv: "${hanzi}" is not in words`); continue; }
+  const mwWord = words.get(mw);
+  if (!mwWord) { errors.push(`measure-words.tsv: measure word "${mw}" for "${hanzi}" is not in words`); continue; }
+  if (!inPack(w) && inPack(mwWord)) {
+    errors.push(`measure-words.tsv: core word "${hanzi}" uses pack-only measure word "${mw}"`);
+    continue;
+  }
+  w.mw = mw;
+}
+
 const coreWords = [...words.values()].filter((w) => !inPack(w));
 const packs: LevelPack[] = ([4, 5, 6] as const).map((level) => ({
   level,
@@ -321,15 +376,17 @@ const packs: LevelPack[] = ([4, 5, 6] as const).map((level) => ({
 
 /** Han cross-references inside a Vietnamese meaning ("thời Tống 宋朝"). */
 const glossHan = (w: Word) => [...`${w.vi}${w.viFull ?? ''}`].filter(isHan).join('');
+const trapHan = (w: Word) => w.trap ? [...`${w.trap.vi}${w.trap.hv ?? ''}${w.trap.real ?? ''}${w.trap.note ?? ''}`].filter(isHan).join('') : '';
 const charset = new Set<string>();
 for (const w of coreWords) {
-  for (const c of w.hanzi + (w.ex?.zh ?? '') + glossHan(w)) charset.add(c);
+  for (const c of w.hanzi + (w.ex?.zh ?? '') + (w.mw ?? '') + glossHan(w) + trapHan(w)) charset.add(c);
 }
 for (const t of topics) for (const c of t.titleZh) charset.add(c);
 for (const x of qa) for (const c of x.q + x.a) charset.add(c);
 // Glyphs only the packs need go to a separate font file, so HSK 1–3 learners never download them.
 const charsetExt = new Set<string>();
-for (const p of packs) for (const w of p.words) for (const c of w.hanzi + glossHan(w)) if (isHan(c) && !charset.has(c)) charsetExt.add(c);
+for (const p of packs) for (const w of p.words)
+  for (const c of w.hanzi + (w.mw ?? '') + glossHan(w) + trapHan(w)) if (isHan(c) && !charset.has(c)) charsetExt.add(c);
 
 // ---------------------------------------------------------------- font coverage
 // Han text and pinyin render in TieuMai Kai (src/lib/ui/base.css); so must the Han inside Vietnamese meanings.
@@ -351,15 +408,18 @@ const needGlyphs = (text: string | undefined, where: string, pick = (c: string) 
   for (const c of text ?? '') if (pick(c) && !fontNeeds.has(c)) fontNeeds.set(c, where);
 };
 for (const w of words.values()) {
-  for (const s of [w.hanzi, w.pinyin, w.ex?.zh, w.ex?.py, ...w.syllables.map((y) => y.py)]) needGlyphs(s, `word ${w.id}`);
+  for (const s of [w.hanzi, w.pinyin, w.ex?.zh, w.ex?.py, w.mw, ...w.syllables.map((y) => y.py)]) needGlyphs(s, `word ${w.id}`);
   needGlyphs(glossHan(w), `meaning of ${w.id}`);
+  if (w.trap) for (const s of [w.trap.vi, w.trap.hv, w.trap.real, w.trap.note]) needGlyphs(s, `trap of ${w.id}`);
 }
 for (const t of topics) needGlyphs(t.titleZh, `topic ${t.id}`);
 for (const x of qa) for (const s of [x.q, x.a, x.aPy, ...(x.alt ?? [])]) needGlyphs(s, x.id);
 for (const f of readdirSync('src', { recursive: true, encoding: 'utf8' })) {
   const path = `src/${f.replaceAll('\\', '/')}`;
   if (!/\.(svelte|ts)$/.test(path) || path.startsWith(`${OUT_DIR}/`) || path.endsWith('.test.ts')) continue;
-  needGlyphs(readFileSync(path, 'utf8'), path, (c) => isHan(c) || PINYIN_LETTER.test(c));
+  const text = readFileSync(path, 'utf8');
+  needGlyphs(text, path, (c) => isHan(c) || PINYIN_LETTER.test(c));
+  for (const c of text) if (isHan(c)) { charset.add(c); charsetExt.delete(c); }
 }
 const missingGlyphs = [...fontNeeds].filter(([c]) => !kaiGlyphs.has(c.codePointAt(0)!));
 if (missingGlyphs.length) {
@@ -385,6 +445,7 @@ const sizes = (levels: Record<HskLevel, string[]>) => Object.values(levels).map(
 console.log(`core words ${dataset.words.length}  (HSK 1–6 by level: 2021 ${sizes(hskLevels)}, 2025 ${sizes(hsk2025Levels)}; topic-only ${count((w) => !w.hsk && !w.hsk2025)}, HSK4–6 topic words ${count((w) => minLevel(w) > 3 && minLevel(w) < 9)})`);
 for (const p of packs) console.log(`pack hsk${p.level}: ${p.ids.length} ids (2025: ${p.ids2025.length}), ${p.words.length} words`);
 console.log(`topics ${topics.length}  topic words ${topics.reduce((n, t) => n + t.words.length, 0)}  with example ${count((w) => !!w.ex)}`);
+console.log(`traps ${[...words.values()].filter((w) => w.trap).length}  measure words ${[...words.values()].filter((w) => w.mw).length}`);
 console.log(`stroke files ${strokeChars.size}  charset ${[...charset].filter(isHan).length} + ext ${charsetExt.size}`);
 for (const [name, lines] of Object.entries(reports)) console.log(`report ${name}: ${lines.length} → ${REPORT_DIR}/${name}.tsv`);
 if (errors.length) {

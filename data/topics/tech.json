@@ -310,6 +310,96 @@
         "py": "Shǒujī yào gēngxīn xìtǒng le.",
         "vi": "Điện thoại cần cập nhật hệ thống rồi."
       }
+    },
+    {
+      "hanzi": "蓝牙",
+      "pinyin": "lányá",
+      "vi": "Bluetooth",
+      "ex": {
+        "zh": "请打开手机蓝牙连上耳机。",
+        "py": "Qǐng dǎkāi shǒujī lányá liánshàng ěrjī.",
+        "vi": "Hãy bật Bluetooth điện thoại để kết nối tai nghe."
+      }
+    },
+    {
+      "hanzi": "数据线",
+      "pinyin": "shùjùxiàn",
+      "vi": "dây cáp dữ liệu, cáp sạc",
+      "ex": {
+        "zh": "我忘带数据线，手机充不了电。",
+        "py": "Wǒ wàng dài shùjùxiàn, shǒujī chōngbuliǎo diàn.",
+        "vi": "Tôi quên mang cáp sạc nên điện thoại không sạc được."
+      }
+    },
+    {
+      "hanzi": "内存",
+      "pinyin": "nèicún",
+      "vi": "bộ nhớ (RAM, bộ nhớ máy)",
+      "ex": {
+        "zh": "照片太多，手机内存快满了。",
+        "py": "Zhàopiàn tài duō, shǒujī nèicún kuài mǎn le.",
+        "vi": "Ảnh nhiều quá, bộ nhớ điện thoại sắp đầy rồi."
+      }
+    },
+    {
+      "hanzi": "键盘",
+      "pinyin": "jiànpán",
+      "vi": "bàn phím",
+      "ex": {
+        "zh": "这个无线键盘打字很轻巧。",
+        "py": "Zhège wúxiàn jiànpán dǎzì hěn qīngqiǎo.",
+        "vi": "Bàn phím không dây này gõ chữ rất nhẹ tay."
+      }
+    },
+    {
+      "hanzi": "鼠标",
+      "pinyin": "shǔbiāo",
+      "vi": "chuột máy tính",
+      "ex": {
+        "zh": "鼠标没电了，动不了了。",
+        "py": "Shǔbiāo méi diàn le, dòngbuliǎo le.",
+        "vi": "Chuột máy tính hết pin rồi, không di chuyển được nữa."
+      }
+    },
+    {
+      "hanzi": "摄像头",
+      "pinyin": "shèxiàngtóu",
+      "vi": "camera, webcam",
+      "ex": {
+        "zh": "线上开会记得打开摄像头。",
+        "py": "Xiànshàng kāihuì jìde dǎkāi shèxiàngtóu.",
+        "vi": "Họp trực tuyến nhớ bật camera nhé."
+      }
+    },
+    {
+      "hanzi": "路由器",
+      "pinyin": "lùyóuqì",
+      "vi": "bộ phát Wi-Fi, router",
+      "ex": {
+        "zh": "网断了，重启一下路由器吧。",
+        "py": "Wǎng duàn le, chóngqǐ yíxià lùyóuqì ba.",
+        "vi": "Mất mạng rồi, khởi động lại bộ phát Wi-Fi đi."
+      }
+    },
+    {
+      "hanzi": "电池",
+      "pinyin": "diànchí",
+      "vi": "pin, ắc quy",
+      "ex": {
+        "zh": "手机用久了，电池不太耐用。",
+        "py": "Shǒujī yòng jiǔ le, diànchí bú tài nàiyòng.",
+        "vi": "Điện thoại dùng lâu rồi nên pin không còn bền nữa."
+      }
+    },
+    {
+      "hanzi": "硬盘",
+      "pinyin": "yìngpán",
+      "vi": "ổ cứng",
+      "ex": {
+        "zh": "重要资料我都备份在硬盘里。",
+        "py": "Zhòngyào zīliào wǒ dōu bèifèn zài yìngpán lǐ.",
+        "vi": "Tài liệu quan trọng tôi đều sao lưu trong ổ cứng."
+      }
     }
   ]
 }

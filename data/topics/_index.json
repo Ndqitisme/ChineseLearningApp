@@ -11,6 +11,11 @@
   { "id": "places",         "group": "daily", "icon": "topic-places", "title": "Địa điểm trong thành phố",      "titleZh": "城市里的地方" },
   { "id": "hobbies",        "group": "daily", "icon": "topic-hobbies", "title": "Sở thích, thể thao & giải trí", "titleZh": "爱好、运动和娱乐" },
   { "id": "tech",           "group": "daily", "icon": "topic-tech", "title": "Điện thoại, mạng & công nghệ",  "titleZh": "手机、网络和科技" },
+  { "id": "banking-finance","group": "daily", "icon": "topic-banking-finance", "title": "Ngân hàng & tài chính cá nhân", "titleZh": "银行和理财" },
+  { "id": "ecommerce-shipping","group": "daily","icon": "topic-ecommerce-shipping", "title": "Mua sắm online & giao nhận", "titleZh": "网购和快递" },
+  { "id": "housing-utilities","group": "daily","icon": "topic-housing-utilities", "title": "Thuê nhà & tiện ích sống",      "titleZh": "租房和生活设施" },
+  { "id": "social-media",   "group": "daily", "icon": "topic-social-media", "title": "Mạng xã hội & giao tiếp số",   "titleZh": "社交和网上聊天" },
+  { "id": "emotions-communication","group": "daily","icon": "topic-emotions-communication", "title": "Cảm xúc & giao tiếp đời thường", "titleZh": "情绪和日常表达" },
   { "id": "dishes",         "group": "food",  "icon": "topic-dishes", "title": "Món ăn",                        "titleZh": "饭菜" },
   { "id": "ingredients",    "group": "food",  "icon": "topic-ingredients", "title": "Rau củ, trái cây & thịt cá",    "titleZh": "蔬菜、水果和肉鱼" },
   { "id": "drinks",         "group": "food",  "icon": "topic-drinks", "title": "Đồ uống: trà, cà phê, trà sữa", "titleZh": "饮料" },
@@ -20,5 +25,10 @@
   { "id": "jobs",           "group": "work",  "icon": "topic-jobs", "title": "Nghề nghiệp & nơi làm việc",   "titleZh": "职业和工作地点" },
   { "id": "office",         "group": "work",  "icon": "topic-office", "title": "Văn phòng & việc hằng ngày",    "titleZh": "办公室和日常工作" },
   { "id": "meetings",       "group": "work",  "icon": "topic-meetings", "title": "Họp, email & lịch làm việc",    "titleZh": "开会、邮件和日程" },
-  { "id": "business",       "group": "work",  "icon": "topic-business", "title": "Lương, kinh doanh & công tác",  "titleZh": "工资、生意和出差" }
+  { "id": "business",       "group": "work",  "icon": "topic-business", "title": "Lương, kinh doanh & công tác",  "titleZh": "工资、生意和出差" },
+  { "id": "project-deadline","group": "work", "icon": "topic-project-deadline", "title": "Dự án, tiến độ & deadline",     "titleZh": "项目、进度和截止" },
+  { "id": "negotiation-contract","group": "work","icon": "topic-negotiation-contract", "title": "Đàm phán, hợp đồng & công nợ",  "titleZh": "谈判、合同和账款" },
+  { "id": "hr-career",      "group": "work",  "icon": "topic-hr-career", "title": "Nhân sự, phỏng vấn & thăng tiến", "titleZh": "人事、面试和晋升" },
+  { "id": "it-workplace",   "group": "work",  "icon": "topic-it-workplace", "title": "Kỹ thuật, IT & phần mềm văn phòng", "titleZh": "技术和办公软件" },
+  { "id": "trade-logistics","group": "work",  "icon": "topic-trade-logistics", "title": "Thương mại, sản xuất & logistics", "titleZh": "外贸、生产和物流" }
 ]

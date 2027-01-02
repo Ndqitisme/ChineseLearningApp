@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { normalizePath, placeOf } from './routes.ts';
-import { dividerRatio, GUTTER, MAX_TABS, MIN_PANE, Workspace } from './workspace.svelte.ts';
+import { dividerRatio, GUTTER, MAX_TABS, MIN_PANE, PHI_RATIO, Workspace } from './workspace.svelte.ts';
 
 const paths = (w: Workspace) => w.panes.map((p) => p.tabs.map((t) => t.path));
 const fresh = (...open: string[]) => {
@@ -129,20 +129,39 @@ describe('the saved arrangement', () => {
     }
     const w = new Workspace();
     w.restore({ panes: [{ tabs: ['/topics'], active: 9 }], focused: 7, ratio: 40 });
-    expect([w.tab.path, w.ratio]).toEqual(['/topics', 0.5]);
+    expect([w.tab.path, w.ratio]).toEqual(['/topics', PHI_RATIO]);
   });
 });
 
 describe('the divider', () => {
   const width = 1000;
+  it('defaults to the golden ratio', () => {
+    expect(PHI_RATIO).toBe(0.618);
+    expect(new Workspace().ratio).toBe(PHI_RATIO);
+  });
   it('keeps both panes at their smallest or wider', () => {
-    for (const x of [-50, 0, 200, 800, 2000]) {
-      const r = dividerRatio(x, width), usable = width - GUTTER;
-      expect(Math.min(r, 1 - r) * usable).toBeGreaterThanOrEqual(MIN_PANE - 0.01);
+    for (const w of [740, 950, width]) {
+      const usable = w - GUTTER;
+      for (const x of [-50, 0, 200, 360, 380, 500, 620, 800, 2000]) {
+        const r = dividerRatio(x, w);
+        expect(Math.min(r, 1 - r) * usable).toBeGreaterThanOrEqual(MIN_PANE - 0.01);
+      }
     }
   });
-  it('holds on in the middle', () => {
-    expect(dividerRatio(490, width)).toBe(0.5);
-    expect(dividerRatio(450, width)).toBeCloseTo(450 / 992);
+  it('holds on at the three harmonic stops within 12 px', () => {
+    const usable = width - GUTTER;
+    for (const stop of [0.382, 0.5, 0.618]) {
+      const center = stop * usable;
+      expect(dividerRatio(center - 6, width)).toBe(stop);
+      expect(dividerRatio(center + 6, width)).toBe(stop);
+    }
+    expect(dividerRatio(450, width)).toBeCloseTo(450 / usable);
+    expect(dividerRatio(550, width)).toBeCloseTo(550 / usable);
+  });
+  it('does not snap past MIN_PANE on narrower splits', () => {
+    // At width 950 (usable 942), 0.382 * 942 = 359.84 < 360, so clamping must win over snapping.
+    const w = 950, usable = w - GUTTER;
+    expect(dividerRatio(360, w) * usable).toBeGreaterThanOrEqual(MIN_PANE - 0.01);
+    expect((1 - dividerRatio(usable - 360, w)) * usable).toBeGreaterThanOrEqual(MIN_PANE - 0.01);
   });
 });

@@ -16,7 +16,7 @@
   const at = $derived(options.findIndex((o) => o.value === value));
 </script>
 
-<div class="seg" class:off={disabled} role="group" aria-label={label}>
+<div class="seg" class:off={disabled} role="group" aria-label={label} aria-busy={busy || undefined}>
   {#if at >= 0}<i class="thumb" style:--at={at} aria-hidden="true"></i>{/if}
   {#each options as o, i (o.value)}
     <button type="button" class="chip" class:on={i === at} style:grid-column={i + 1} aria-pressed={i === at} disabled={disabled || busy} onclick={() => onchange(o.value)}>{#if o.icon}<Icon name={o.icon} />{/if}{o.label}</button>

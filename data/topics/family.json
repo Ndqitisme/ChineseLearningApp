@@ -64,6 +64,22 @@
     { "hanzi": "邻居", "pinyin": "línjū", "vi": "hàng xóm",
       "ex": { "zh": "我们的邻居很热情。", "py": "Wǒmen de línjū hěn rèqíng.", "vi": "Hàng xóm nhà tôi rất nhiệt tình." } },
     { "hanzi": "关系", "pinyin": "guānxi", "vi": "quan hệ, mối quan hệ",
-      "ex": { "zh": "我和姐姐关系很好。", "py": "Wǒ hé jiějie guānxi hěn hǎo.", "vi": "Tôi với chị gái rất thân nhau." } }
+      "ex": { "zh": "我和姐姐关系很好。", "py": "Wǒ hé jiějie guānxi hěn hǎo.", "vi": "Tôi với chị gái rất thân nhau." } },
+    { "hanzi": "对象", "pinyin": "duìxiàng", "vi": "người yêu, bạn đời; đối tượng",
+      "ex": { "zh": "家里人常催我早点找对象。", "py": "Jiālǐ rén cháng cuī wǒ zǎodiǎn zhǎo duìxiàng.", "vi": "Người nhà hay giục tôi sớm tìm người yêu." } },
+    { "hanzi": "谈恋爱", "pinyin": "tán liàn'ài", "vi": "yêu đương, hẹn hò",
+      "ex": { "zh": "他们从大学就开始谈恋爱。", "py": "Tāmen cóng dàxué jiù kāishǐ tán liàn'ài.", "vi": "Họ bắt đầu yêu nhau từ thời đại học." } },
+    { "hanzi": "分手", "pinyin": "fēnshǒu", "vi": "chia tay",
+      "ex": { "zh": "两人性格不合，最后分手了。", "py": "Liǎng rén xìnggé bùhé, zuìhòu fēnshǒu le.", "vi": "Hai người không hợp tính nên cuối cùng chia tay." } },
+    { "hanzi": "离婚", "pinyin": "líhūn", "vi": "ly hôn",
+      "ex": { "zh": "听说他们去年办了离婚。", "py": "Tīngshuō tāmen qùnián bànle líhūn.", "vi": "Nghe nói năm ngoái họ đã làm thủ tục ly hôn." } },
+    { "hanzi": "室友", "pinyin": "shìyǒu", "vi": "bạn cùng phòng",
+      "ex": { "zh": "我的室友很爱干净，好相处。", "py": "Wǒ de shìyǒu hěn ài gānjìng, hǎo xiāngchǔ.", "vi": "Bạn cùng phòng tôi rất ưa sạch sẽ, dễ gần." } },
+    { "hanzi": "闺蜜", "pinyin": "guīmì", "vi": "bạn thân (nữ)",
+      "ex": { "zh": "周末我要和闺蜜一起逛街。", "py": "Zhōumò wǒ yào hé guīmì yìqǐ guàngjiē.", "vi": "Cuối tuần tôi định đi dạo phố cùng bạn thân." } },
+    { "hanzi": "宠物", "pinyin": "chǒngwù", "vi": "thú cưng",
+      "ex": { "zh": "这栋公寓允许养小宠物。", "py": "Zhè dòng gōngyù yǔnxǔ yǎng xiǎo chǒngwù.", "vi": "Chung cư này cho phép nuôi thú cưng nhỏ." } },
+    { "hanzi": "团圆", "pinyin": "tuányuán", "vi": "đoàn tụ, sum họp",
+      "ex": { "zh": "春节最重要的就是全家团圆。", "py": "Chūnjié zuì zhòngyào de jiùshì quánjiā tuányuán.", "vi": "Điều quan trọng nhất ngày Tết là cả nhà sum họp." } }
   ]
 }

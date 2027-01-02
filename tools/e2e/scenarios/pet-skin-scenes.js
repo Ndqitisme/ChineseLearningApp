@@ -80,10 +80,10 @@ export default async function (t) {
     });
   }
 
-  await t.step('back to Trợ lý: the skin and its canvas over the bubble are gone', async () => {
+  await t.step('back to Viền hoa lá: the canvas over the bubble is gone and the leaf border returns', async () => {
     await pick('Gấu trúc');
     await pet.waitForFunction(() => document.querySelector('canvas.over'), { timeout: 5000 });
-    await pick('Trợ lý');
-    await pet.waitForFunction(() => document.querySelector('.sprite-slot') && !document.querySelector('canvas.over') && !document.querySelector('.frame'), { timeout: 8000 });
+    await pick('Viền hoa lá');
+    await pet.waitForFunction(() => document.querySelector('.frame svg') && !document.querySelector('canvas.over'), { timeout: 8000 });
   });
 }

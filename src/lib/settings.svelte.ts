@@ -73,7 +73,7 @@ export const DEFAULT_SETTINGS: Settings = {
   customCss: '',
   petEnabled: true,
   petSkinOn: true,
-  petSkin: 'assistant',
+  petSkin: 'leaf',
   petScale: 3,
   wordSec: 18,
   bubbleScale: 1,
@@ -144,10 +144,10 @@ function tokenOverrides(v: unknown): TokenOverrides {
   return { light: strings(v), dark: strings(v) };
 }
 
-/** Settings before version 5 had one switch for the character; it becomes the skin switch, with the character skin. */
+/** Settings before version 5 had one switch for the character; it becomes the skin switch, defaulting to the leaf border. */
 function oldCharacterSwitch(saved: unknown): Partial<Settings> {
   if (!isRecord(saved) || typeof saved.petCharacter !== 'boolean' || typeof saved.petSkinOn === 'boolean') return {};
-  return { petSkinOn: saved.petCharacter, petSkin: 'assistant' };
+  return { petSkinOn: saved.petCharacter, petSkin: 'leaf' };
 }
 
 export function fromSaved(saved: unknown): Settings {

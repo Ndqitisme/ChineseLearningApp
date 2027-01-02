@@ -320,6 +320,86 @@
         "py": "Wàiguórén yào qù pàichūsuǒ dēngjì.",
         "vi": "Người nước ngoài phải đến đồn công an đăng ký."
       }
+    },
+    {
+      "hanzi": "地铁站",
+      "pinyin": "dìtiězhàn",
+      "vi": "ga tàu điện ngầm",
+      "ex": {
+        "zh": "出小区右拐就是地铁站。",
+        "py": "Chū xiǎoqū yòu guǎi jiù shì dìtiězhàn.",
+        "vi": "Ra khỏi khu chung cư rẽ phải là tới ga tàu điện ngầm."
+      }
+    },
+    {
+      "hanzi": "高铁站",
+      "pinyin": "gāotiězhàn",
+      "vi": "ga tàu cao tốc",
+      "ex": {
+        "zh": "从市区打车到高铁站要半小时。",
+        "py": "Cóng shìqū dǎchē dào gāotiězhàn yào bàn xiǎoshí.",
+        "vi": "Từ trung tâm bắt xe ra ga tàu cao tốc mất nửa tiếng."
+      }
+    },
+    {
+      "hanzi": "写字楼",
+      "pinyin": "xiězìlóu",
+      "vi": "tòa nhà văn phòng",
+      "ex": {
+        "zh": "我们公司搬到新写字楼了。",
+        "py": "Wǒmen gōngsī bāndào xīn xiězìlóu le.",
+        "vi": "Công ty chúng tôi đã chuyển sang tòa nhà văn phòng mới."
+      }
+    },
+    {
+      "hanzi": "健身房",
+      "pinyin": "jiànshēnfáng",
+      "vi": "phòng gym, phòng tập thể hình",
+      "ex": {
+        "zh": "楼下新开了一家健身房。",
+        "py": "Lóuxià xīn kāile yì jiā jiànshēnfáng.",
+        "vi": "Dưới nhà vừa mới mở một phòng tập gym."
+      }
+    },
+    {
+      "hanzi": "大使馆",
+      "pinyin": "dàshǐguǎn",
+      "vi": "đại sứ quán",
+      "ex": {
+        "zh": "办理签证需要去大使馆。",
+        "py": "Bànlǐ qiānzhèng xūyào qù dàshǐguǎn.",
+        "vi": "Làm thị thực cần phải đến đại sứ quán."
+      }
+    },
+    {
+      "hanzi": "夜市",
+      "pinyin": "yèshì",
+      "vi": "chợ đêm",
+      "ex": {
+        "zh": "晚上我们去逛逛当地夜市吧。",
+        "py": "Wǎnshang wǒmen qù guàngguang dāngdì yèshì ba.",
+        "vi": "Tối nay chúng mình đi dạo chợ đêm địa phương nhé."
+      }
+    },
+    {
+      "hanzi": "景区",
+      "pinyin": "jǐngqū",
+      "vi": "khu du lịch, danh lam thắng cảnh",
+      "ex": {
+        "zh": "节假日热门景区人山人海。",
+        "py": "Jiéjiàrì rèmén jǐngqū rénshānrénhǎi.",
+        "vi": "Ngày lễ các khu du lịch nổi tiếng đông nghịt người."
+      }
+    },
+    {
+      "hanzi": "快递驿站",
+      "pinyin": "kuàidì yìzhàn",
+      "vi": "trạm lấy hàng chuyển phát",
+      "ex": {
+        "zh": "包裹放快递驿站了，下班去拿。",
+        "py": "Bāoguǒ fàng kuàidì yìzhàn le, xiàbān qù ná.",
+        "vi": "Bưu kiện để ở trạm lấy hàng rồi, tan làm ghé lấy."
+      }
     }
   ]
 }

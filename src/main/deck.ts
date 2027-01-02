@@ -17,8 +17,8 @@ export const LESSON_SIZE = 25;
 const byIds = (ids: string[]) => ids.map((id) => openWord(id)).filter((w): w is Word => !!w);
 
 /**
- * Route params → deck. ["topic", id] | ["hsk", "2"] | ["hsk", "5", lesson] | ["starred"] | [] (words Tiểu Mai has
- * already shown, falling back to the assistant's study pool for a brand-new user).
+ * Route params → deck. ["topic", id] | ["hsk", "2"] | ["hsk", "5", lesson] | ["starred"] | ["word", id] | []
+ * (words Tiểu Mai has already shown, falling back to the assistant's study pool for a brand-new user).
  */
 export function deckFrom(params: string[]): Deck {
   const [kind, arg, lesson] = params;
@@ -41,7 +41,20 @@ export function deckFrom(params: string[]): Deck {
   if (kind === 'starred') {
     // The notebook keeps its words across an edition switch, like the Notebook page.
     const ids = Object.keys(progress.exposure).filter((id) => progress.exposure[id].s);
-    return { title: '★ Sổ tay', words: ids.map((id) => openWordAnyEdition(id)).filter((w): w is Word => !!w) };
+    return { title: 'Sổ tay', words: ids.map((id) => openWordAnyEdition(id)).filter((w): w is Word => !!w) };
+  }
+  if (kind === 'word') {
+    const w = arg ? openWordAnyEdition(arg) : undefined;
+    if (w) return { title: w.hanzi, words: [w] };
+    return {
+      title: arg || 'Từ',
+      words: [],
+      gone: {
+        text: arg ? `Từ “${arg}” chưa mở khoá hoặc không có trong từ điển.` : 'Không tìm thấy từ cần luyện.',
+        link: 'Về trang luyện tập',
+        href: '#/practice',
+      },
+    };
   }
   // Counted after byIds: words of re-locked or not-loaded levels do not make the deck playable.
   const seen = byIds(Object.entries(progress.exposure)

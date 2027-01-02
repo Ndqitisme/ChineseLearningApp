@@ -1,4 +1,4 @@
-// Pet window layout at size Lớn: the right-click menu stays inside the window, and the click-through rects follow
+// Pet window layout: the right-click menu stays inside the window, and the click-through rects follow
 // the bubble when the example line is switched on from the main window (the bubble and the window grow).
 import { readFileSync } from 'node:fs';
 
@@ -6,7 +6,7 @@ const HOST = '合同'; // business topic word with an example sentence; every ot
 const core = JSON.parse(readFileSync('src/generated/dataset.json', 'utf8'));
 const others = core.topics.find((x) => x.id === 'business').words.filter((id) => id !== HOST);
 export const seed = {
-  'settings.json': { settings: { settingsVersion: 4, onboarded: true, petScale: 4, wordSec: 60, guessFirst: false, showExample: false, topics: ['business'], hsk: [] } },
+  'settings.json': { settings: { settingsVersion: 5, onboarded: true, wordSec: 60, guessFirst: false, showExample: false, topics: ['business'], hsk: [] } },
   'progress.json': { exposure: Object.fromEntries(others.map((id) => [id, { n: 6, t: 1, k: 1 }])) },
 };
 
@@ -32,11 +32,11 @@ export default async function (t) {
       await pet.evaluate(() => new Promise((r) => setTimeout(r, 1800)));
     }
     t.assert((await t.text(pet, '.bubble .hanzi')) === HOST, 'bubble shows ' + (await t.text(pet, '.bubble .hanzi')));
-    await pet.waitForFunction(() => window.__e2e.hitRects?.length >= 2, { timeout: 5000 });
+    await pet.waitForFunction(() => window.__e2e.hitRects?.length >= 1, { timeout: 5000 });
   });
 
-  await t.step('the right-click menu fits inside the window at size Lớn', async () => {
-    await pet.click('.sprite-slot', { button: 'right' });
+  await t.step('the right-click menu fits inside the window', async () => {
+    await pet.click('.bubble-slot', { button: 'right' });
     await t.waitFor(pet, '.menu');
     await pet.evaluate(() => new Promise((r) => setTimeout(r, 300)));
     const box = await pet.evaluate(() => {
@@ -45,7 +45,7 @@ export default async function (t) {
       return { top: m.top - s.top, bottom: s.bottom - m.bottom, stageH: s.height };
     });
     t.assert(box.top >= 0 && box.bottom >= 0, `menu cut off: ${JSON.stringify(box)}`);
-    await pet.click('.sprite-slot', { button: 'right' });
+    await pet.evaluate(() => window.dispatchEvent(new Event('blur')));
     await pet.waitForFunction(() => !document.querySelector('.menu'), { timeout: 3000 });
   });
 

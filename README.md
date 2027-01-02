@@ -5,8 +5,7 @@
 Ứng dụng desktop mã nguồn mở giúp người Việt học từ vựng tiếng Trung thông dụng trong đời sống, ăn uống và công việc.
 
 Bảng gợi ý ở cạnh màn hình luôn hiện một từ: chữ Hán, pinyin tô màu theo thanh điệu, nghĩa tiếng Việt và âm Hán Việt.
-Trợ lý Tiểu Mai đứng cạnh bảng.
-Cửa sổ chính có các bài luyện và lịch ôn tập.
+Cửa sổ chính có trợ lý Tiểu Mai ở thanh bên cùng các bài luyện và lịch ôn tập.
 
 <p align="center"><img src="docs/assistant.png" alt="Trợ lý Tiểu Mai" width="640" /></p>
 
@@ -14,21 +13,21 @@ Cửa sổ chính có các bài luyện và lịch ôn tập.
 
 ## Tính năng
 
-- **Bảng gợi ý và trợ lý chạy nền:**
+- **Bảng gợi ý chạy nền:**
   - Bảng gợi ý luôn hiện một từ ở cạnh màn hình.
-  - Skin cho bảng: trợ lý đứng cạnh bảng, viền hoa lá, gấu trúc với cây trúc, tu tiên với kiếm bay, sách vở.
-  - Trợ lý ôm bảng khi bạn lưu từ, và đu sang bên kia bảng khi đổi từ hoặc khi bạn chọn trong menu chuột phải.
+  - Skin viền cho bảng: viền hoa lá, gấu trúc với cây trúc, tu tiên với kiếm bay, sách vở.
   - Bật, tắt bảng và Skin ngay ở thanh bên của app.
   - Kéo được tới bất kỳ đâu trên màn hình.
   - Ngủ trong giờ yên lặng.
   - Tự ẩn khi có ứng dụng toàn màn hình (chỉ trên Windows).
   - Ngủ khi máy không được dùng (chỉ trên Windows).
 - **Từ vựng:**
-  - HSK 3.0 cấp 1–6 theo bộ từ bản 2025, cùng 22 chủ đề có câu ví dụ.
+  - HSK 3.0 cấp 1–6 theo bộ từ bản 2025, cùng 32 chủ đề đời sống và công việc có câu ví dụ.
   - Bộ bản 2021 chọn được trong Cài đặt.
   - Mặc định mở HSK 1–3; HSK 4–6 mở thêm trong app.
-- **Luyện tập:** đoán nghĩa, chọn mặt chữ, nghe chọn chữ, viết theo thứ tự nét, ghép câu, luyện thanh điệu (thu âm và so cao độ).
-- **Ôn tập** theo lịch FSRS, **sổ tay** từ đã lưu.
+  - Cảnh báo từ dễ nhầm Hán Việt và lượng từ thường đi kèm danh từ.
+- **Luyện tập:** đoán nghĩa, chọn mặt chữ, nghe chọn chữ, gõ pinyin, điền từ vào câu, ghép nhanh, viết theo thứ tự nét, ghép câu, luyện thanh điệu (phân biệt cặp thanh, thu âm và so cao độ).
+- **Ôn tập** hai chiều theo lịch FSRS, **sổ tay** từ đã lưu.
 - **Tra cứu** theo chữ Hán, pinyin (có hoặc không dấu), nghĩa tiếng Việt hoặc âm Hán Việt.
 - **Pinyin khi rê chuột** lên chữ Hán bất kỳ trong app.
 - **Nhiều việc cùng lúc:** mở nhiều trang trong các thẻ, đặt hai trang cạnh nhau để vừa luyện tập vừa tra từ.

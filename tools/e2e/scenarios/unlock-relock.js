@@ -151,7 +151,11 @@ export default async function (t) {
     await go(main, '#/notebook');
     await t.waitFor(main, 'a.row', star5.hanzi);
     await go(main, '#/review');
-    await t.waitFor(main, '.flash .hz');
+    // Seeded due5 has reps: 3 (odd): bidirectional review shows .vi-front first and reveals .hz after flip.
+    await t.waitFor(main, '.flash .vi-front', due5.vi);
+    t.assert(!(await main.$('.flash .hz')), 'odd-rep card leaked hanzi before flipping');
+    await main.click('.flash');
+    await t.waitFor(main, '.back .hz', due5.hanzi);
     const s = await settingsOf();
     console.log(`      after re-unlock hsk=${JSON.stringify(s.hsk)} (HSK 5 bell not restored)`);
   });

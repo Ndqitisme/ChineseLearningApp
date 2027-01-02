@@ -25,9 +25,11 @@
   /** Pane a dragged tab would land in. */
   let dropAt = $state<number | null>(null);
 
-  // With two panes a medium window has no room for the labels; below two minimum panes only the focused one shows.
-  const rail = $derived(workspace.rail || (workspace.split && windowW < 1008));
+  // With two panes a medium window (< 1168 px) folds the sidebar so both panes keep the full 61.8/38.2 split; below two minimum panes only the focused one shows.
+  const rail = $derived(workspace.rail || (workspace.split && windowW < 1168));
   const both = $derived(workspace.split && stageW >= 2 * MIN_PANE + GUTTER);
+  const minRatio = $derived(stageW > GUTTER ? Math.min(0.5, MIN_PANE / (stageW - GUTTER)) : 0.5);
+  const ratio = $derived(Math.min(1 - minRatio, Math.max(minRatio, workspace.ratio)));
   const shown = (pane: number) => both || workspace.focused === pane;
 
   // ------------------------------------------------------------------ address
@@ -150,7 +152,7 @@
   {#if ready}
     <div class="body">
       <Sidebar {rail} />
-      <main class="stage" class:both bind:clientWidth={stageW} style:--a="{workspace.ratio}fr" style:--b="{1 - workspace.ratio}fr">
+      <main class="stage" class:both bind:clientWidth={stageW} style:--ratio={ratio} style:--a="{ratio}fr" style:--b="{1 - ratio}fr">
         {#each workspace.panes as pane, at (pane)}
           {#if shown(at)}
             <section class="pane" class:focused={workspace.split && workspace.focused === at} style:grid-column={both && at ? 3 : 1} data-morph data-pane={at} aria-label={workspace.split ? `Khung ${at + 1}` : undefined}>
@@ -180,10 +182,10 @@
   /* One 8 px gutter everywhere: between the panes, and from them to the window's edge. */
   .stage { position: relative; flex: 1; min-width: 0; margin: 0 var(--s2) var(--s2) 0; display: grid; grid-template: 48px minmax(0, 1fr) / minmax(0, 1fr); }
   .stage.both { grid-template-columns: minmax(0, var(--a)) var(--s2) minmax(0, var(--b)); }
-  .pane { grid-row: 1 / -1; min-width: 0; border-radius: var(--radius); background: var(--bg); box-shadow: inset 0 0 0 1px var(--border); transition: box-shadow var(--quick) linear; }
-  .pane.focused { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 60%, var(--border)); }
-  .drop { position: absolute; inset: 0 calc(50% + 4px) 0 0; z-index: 5; display: grid; place-items: center; border-radius: var(--radius); pointer-events: none;
-    background: color-mix(in srgb, var(--primary-soft) 88%, transparent); box-shadow: inset 0 0 0 2px var(--primary); color: var(--primary-ink); font-size: 14px; font-weight: 700; animation: fade var(--fade) linear; }
-  .drop.right { inset: 0 0 0 calc(50% + 4px); }
-  @keyframes fade { from { opacity: 0; } }
+  .pane { grid-row: 1 / -1; min-width: 0; border-radius: var(--radius); background: var(--bg); box-shadow: inset 0 0 0 1px var(--border); transition: box-shadow var(--quick) var(--ease-out, var(--ease-in)); }
+  .pane.focused { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--primary-fill, var(--primary)) 65%, var(--border)), 0 0 0 1px color-mix(in srgb, var(--primary) 14%, transparent); }
+  .drop { position: absolute; inset: 0 calc((1 - var(--ratio)) * (100% - var(--s2)) + var(--s2)) 0 0; z-index: 5; display: grid; place-items: center; border-radius: var(--radius); pointer-events: none;
+    background: color-mix(in srgb, var(--primary-soft) 88%, transparent); box-shadow: inset 0 0 0 2px var(--primary); color: var(--primary-ink); font-size: 14px; font-weight: 700; animation: fade var(--fade) var(--ease-out, var(--ease-in)); }
+  .drop.right { inset: 0 0 0 calc(var(--ratio) * (100% - var(--s2)) + var(--s2)); }
+  @keyframes fade { from { opacity: 0; transform: scale(.985); } }
 </style>

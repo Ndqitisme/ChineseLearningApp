@@ -23,11 +23,13 @@
     demoFirst?: boolean;
     oncomplete?: (mistakes: number) => void;
     onmistake?: () => void;
+    onerror?: () => void;
   }
-  let { char, size = 160, mode = 'animate', showOutline = true, demoFirst = false, oncomplete, onmistake }: Props = $props();
+  let { char, size = 160, mode = 'animate', showOutline = true, demoFirst = false, oncomplete, onmistake, onerror }: Props = $props();
   let el: HTMLDivElement;
   let writer: HanziWriter | undefined;
   let alive = true;
+  let failed = false;
   let nextStroke = 0;
   let demoing = false;
 
@@ -54,12 +56,15 @@
   const outline = () => (mode === 'quiz' ? css('--border') : mix(css('--text-2'), css('--surface'), 0.7));
 
   function startQuiz() {
+    if (!writer || failed) return;
     nextStroke = 0;
-    writer?.quiz({
-      onMistake: () => onmistake?.(),
-      onCorrectStroke: (s: { strokeNum: number }) => (nextStroke = s.strokeNum + 1),
-      onComplete: (s: { totalMistakes: number }) => oncomplete?.(s.totalMistakes),
-    });
+    try {
+      writer.quiz({
+        onMistake: () => onmistake?.(),
+        onCorrectStroke: (s: { strokeNum: number }) => (nextStroke = s.strokeNum + 1),
+        onComplete: (s: { totalMistakes: number }) => oncomplete?.(s.totalMistakes),
+      }).catch(() => {});
+    } catch { /* stroke data failed to load */ }
   }
 
   onMount(() => {
@@ -80,9 +85,14 @@
       strokeAnimationSpeed: 1.2,
       delayBetweenStrokes: 180,
       showHintAfterMisses: 3,
-      charDataLoader: loadStrokes,
+      charDataLoader: (ch, onLoad, onErr) => loadStrokes(ch, onLoad, (e) => {
+        failed = true;
+        if (alive) onerror?.();
+        onErr(e);
+      }),
+      onLoadCharDataError: () => { failed = true; },
     });
-    if (mode === 'animate') writer.animateCharacter();
+    if (mode === 'animate') play();
     if (mode === 'quiz') {
       if (demoFirst) demo();
       else startQuiz();
@@ -90,27 +100,40 @@
     return () => { alive = false; writer?.cancelQuiz?.(); el.replaceChildren(); };
   });
 
-  /** Plays the stroke order; resolves when the last stroke is drawn. */
-  export function play(): Promise<void> {
-    return new Promise((resolve) => (writer ? writer.animateCharacter({ onComplete: () => resolve() }) : resolve()));
+  /** Plays the stroke order; resolves when the last stroke is drawn (or immediately if data failed to load). */
+  export async function play(): Promise<void> {
+    if (!writer || failed) return;
+    try { await writer.animateCharacter(); } catch { /* stroke data failed to load */ }
   }
-  export function replay() { writer?.animateCharacter(); }
+  export function replay() {
+    if (!writer || failed) return;
+    try { writer.animateCharacter().catch(() => {}); } catch { /* stroke data failed to load */ }
+  }
 
   /** Quiz mode: show how the character is written, then start (again) from the first stroke. */
   export async function demo() {
-    if (!writer || demoing) return;
+    if (!writer || failed || demoing) return;
     demoing = true;
-    writer.cancelQuiz();
-    await play();
-    await new Promise((r) => setTimeout(r, 700));
-    if (!alive) return;
-    await writer.hideCharacter({ duration: 300 });
-    demoing = false;
-    if (alive) startQuiz();
+    try {
+      writer.cancelQuiz();
+      await play();
+      if (!alive || failed) return;
+      await new Promise((r) => setTimeout(r, 700));
+      if (!alive || failed) return;
+      await writer.hideCharacter({ duration: 300 });
+      if (alive && !failed) startQuiz();
+    } catch {
+      /* stroke data failed to load */
+    } finally {
+      demoing = false;
+    }
   }
 
   /** Quiz mode: flash the stroke the learner should draw next. */
-  export function hint() { if (!demoing) writer?.highlightStroke(nextStroke); }
+  export function hint() {
+    if (!writer || failed || demoing) return;
+    try { writer.highlightStroke(nextStroke).catch(() => {}); } catch { /* stroke data failed to load */ }
+  }
 </script>
 
 <div
@@ -124,7 +147,14 @@
 ></div>
 
 <style>
-  /* The squares of a Chinese exercise book: an edge and the two middle lines. */
-  .stroke { flex: none; border-radius: var(--r-control); box-shadow: inset 0 0 0 1px var(--border);
-    background: linear-gradient(var(--border), var(--border)) center / 100% 1px no-repeat, linear-gradient(var(--border), var(--border)) center / 1px 100% no-repeat, var(--surface); }
+  /* Rice-grid exercise square (米字格): crisp middle lines plus faint diagonals on the card surface. */
+  .stroke {
+    flex: none; border-radius: var(--r-control); box-shadow: var(--elev-1, inset 0 0 0 1px var(--border));
+    background:
+      linear-gradient(var(--border), var(--border)) center / 100% 1px no-repeat,
+      linear-gradient(var(--border), var(--border)) center / 1px 100% no-repeat,
+      linear-gradient(45deg, transparent calc(50% - .5px), color-mix(in srgb, var(--border) 48%, transparent) calc(50% - .5px), color-mix(in srgb, var(--border) 48%, transparent) calc(50% + .5px), transparent calc(50% + .5px)),
+      linear-gradient(-45deg, transparent calc(50% - .5px), color-mix(in srgb, var(--border) 48%, transparent) calc(50% - .5px), color-mix(in srgb, var(--border) 48%, transparent) calc(50% + .5px), transparent calc(50% + .5px)),
+      var(--surface);
+  }
 </style>

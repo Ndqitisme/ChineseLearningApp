@@ -331,8 +331,7 @@ export class RigPlayer {
     gl.uniform1i(this.loc.tex, 0);
     for (const k of ['pos', 'uv', 'w', 't']) gl.enableVertexAttribArray(this.loc[k]);
   }
-  /** Resizes the drawing area: `w` x `h` frame px. The acrobatics (acro.ts) need the whole pet window, the other clips
-   * only the frame, which is what the player starts with. */
+  /** Resizes the drawing area to `w` x `h` frame px. */
   setStage(w, h) {
     const gl = this.gl, F = this.fill, W = Math.round(w * this.scale), H = Math.round(h * this.scale);
     if (this.canvas.width !== W) this.canvas.width = W;

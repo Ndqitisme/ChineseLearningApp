@@ -81,8 +81,7 @@ describe('meadow geometry', () => {
 
   it('gives the leaf skin the meadow margin and the plain bubble its shadow margin', () => {
     expect(skinPad('leaf')).toEqual(MEADOW.pad);
-    expect(skinPad(undefined)).toEqual({ top: 14, side: 14, bottom: 14 });
-    expect(skinPad('assistant')).toEqual(PLAIN_PAD);
+    expect(skinPad(undefined)).toEqual(PLAIN_PAD);
   });
 
   it('picks the next whole atlas scale up for the pixel ratio', () => {

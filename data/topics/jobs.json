@@ -60,6 +60,26 @@
     { "hanzi": "兼职", "pinyin": "jiānzhí", "vi": "việc làm thêm; bán thời gian",
       "ex": { "zh": "我周末在咖啡店做兼职。", "py": "Wǒ zhōumò zài kāfēidiàn zuò jiānzhí.", "vi": "Cuối tuần tôi làm thêm ở quán cà phê." } },
     { "hanzi": "辞职", "pinyin": "cízhí", "vi": "nghỉ việc; xin thôi việc",
-      "ex": { "zh": "他上个月辞职了。", "py": "Tā shàng ge yuè cízhí le.", "vi": "Tháng trước anh ấy nghỉ việc rồi." } }
+      "ex": { "zh": "他上个月辞职了。", "py": "Tā shàng ge yuè cízhí le.", "vi": "Tháng trước anh ấy nghỉ việc rồi." } },
+    { "hanzi": "产品经理", "pinyin": "chǎnpǐn jīnglǐ", "vi": "quản lý sản phẩm",
+      "ex": { "zh": "产品经理正在和团队讨论需求。", "py": "Chǎnpǐn jīnglǐ zhèngzài hé tuánduì tǎolùn xūqiú.", "vi": "Quản lý sản phẩm đang bàn yêu cầu cùng cả nhóm." } },
+    { "hanzi": "运营", "pinyin": "yùnyíng", "vi": "vận hành (kinh doanh, nội dung)",
+      "ex": { "zh": "她在互联网公司做电商运营。", "py": "Tā zài hùliánwǎng gōngsī zuò diànshāng yùnyíng.", "vi": "Cô ấy làm vận hành thương mại điện tử ở công ty công nghệ." } },
+    { "hanzi": "主播", "pinyin": "zhǔbō", "vi": "người dẫn livestream; MC",
+      "ex": { "zh": "这位带货主播非常受大家欢迎。", "py": "Zhè wèi dàihuò zhǔbō fēicháng shòu dàjiā huānyíng.", "vi": "Người dẫn livestream bán hàng này rất được mọi người yêu thích." } },
+    { "hanzi": "财务", "pinyin": "cáiwù", "vi": "tài chính; kế toán",
+      "ex": { "zh": "报销单填好后交给财务部。", "py": "Bàoxiāodān tiánhǎo hòu jiāogěi cáiwùbù.", "vi": "Điền xong phiếu thanh toán thì nộp cho phòng tài chính." } },
+    { "hanzi": "法务", "pinyin": "fǎwù", "vi": "pháp chế",
+      "ex": { "zh": "合同签字前要让法务审核一遍。", "py": "Hétong qiānzì qián yào ràng fǎwù shěnhé yíbiàn.", "vi": "Trước khi ký hợp đồng phải để bộ phận pháp chế duyệt qua." } },
+    { "hanzi": "行政", "pinyin": "xíngzhèng", "vi": "hành chính",
+      "ex": { "zh": "领办公用品可以找行政同事。", "py": "Lǐng bàngōng yòngpǐn kěyǐ zhǎo xíngzhèng tóngshì.", "vi": "Lấy văn phòng phẩm có thể tìm đồng nghiệp hành chính." } },
+    { "hanzi": "自由职业", "pinyin": "zìyóu zhíyè", "vi": "nghề tự do; freelancer",
+      "ex": { "zh": "辞职以后他选择了做自由职业。", "py": "Cízhí yǐhòu tā xuǎnzé le zuò zìyóu zhíyè.", "vi": "Sau khi nghỉ việc anh ấy chọn làm nghề tự do." } },
+    { "hanzi": "创业", "pinyin": "chuàngyè", "vi": "khởi nghiệp",
+      "ex": { "zh": "他和大学同学一起出来创业了。", "py": "Tā hé dàxué tóngxué yìqǐ chūlái chuàngyè le.", "vi": "Anh ấy cùng bạn đại học ra ngoài khởi nghiệp rồi." } },
+    { "hanzi": "行业", "pinyin": "hángyè", "vi": "ngành nghề; lĩnh vực",
+      "ex": { "zh": "我在这个行业已经工作五年了。", "py": "Wǒ zài zhège hángyè yǐjīng gōngzuò wǔ nián le.", "vi": "Tôi đã làm trong ngành này năm năm rồi." } },
+    { "hanzi": "专家", "pinyin": "zhuānjiā", "vi": "chuyên gia",
+      "ex": { "zh": "公司请来了一位行业专家指导。", "py": "Gōngsī qǐnglái le yí wèi hángyè zhuānjiā zhǐdǎo.", "vi": "Công ty đã mời một chuyên gia trong ngành về hướng dẫn." } }
   ]
 }

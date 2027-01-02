@@ -62,6 +62,20 @@
     { "hanzi": "干净", "pinyin": "gānjìng", "vi": "sạch sẽ",
       "ex": { "zh": "我把碗洗干净了。", "py": "Wǒ bǎ wǎn xǐ gānjìng le.", "vi": "Tôi rửa sạch bát rồi." } },
     { "hanzi": "小区", "pinyin": "xiǎoqū", "vi": "khu dân cư, khu chung cư",
-      "ex": { "zh": "我们小区很安静。", "py": "Wǒmen xiǎoqū hěn ānjìng.", "vi": "Khu chung cư nhà tôi rất yên tĩnh." } }
+      "ex": { "zh": "我们小区很安静。", "py": "Wǒmen xiǎoqū hěn ānjìng.", "vi": "Khu chung cư nhà tôi rất yên tĩnh." } },
+    { "hanzi": "被子", "pinyin": "bèizi", "vi": "chăn, mền",
+      "ex": { "zh": "晚上变冷了，换条厚被子吧。", "py": "Wǎnshang biàn lěng le, huàn tiáo hòu bèizi ba.", "vi": "Tối nay trở lạnh rồi, đổi cái chăn dày hơn đi." } },
+    { "hanzi": "枕头", "pinyin": "zhěntou", "vi": "gối",
+      "ex": { "zh": "这个枕头太高，躺着不舒服。", "py": "Zhège zhěntou tài gāo, tǎngzhe bù shūfu.", "vi": "Cái gối này cao quá, nằm không thoải mái." } },
+    { "hanzi": "吹风机", "pinyin": "chuīfēngjī", "vi": "máy sấy tóc",
+      "ex": { "zh": "洗完头发记得用吹风机吹干。", "py": "Xǐwán tóufa jìde yòng chuīfēngjī chuīgān.", "vi": "Gội đầu xong nhớ dùng máy sấy làm khô tóc." } },
+    { "hanzi": "微波炉", "pinyin": "wēibōlú", "vi": "lò vi sóng",
+      "ex": { "zh": "饭凉了，放进微波炉热一下。", "py": "Fàn liáng le, fàngjìn wēibōlú rè yíxià.", "vi": "Cơm nguội rồi, cho vào lò vi sóng hâm nóng chút." } },
+    { "hanzi": "餐桌", "pinyin": "cānzhuō", "vi": "bàn ăn",
+      "ex": { "zh": "早饭已经摆在餐桌上了。", "py": "Zǎofàn yǐjīng bǎi zài cānzhuō shang le.", "vi": "Bữa sáng đã bày sẵn trên bàn ăn rồi." } },
+    { "hanzi": "书架", "pinyin": "shūjià", "vi": "giá sách, kệ sách",
+      "ex": { "zh": "他的书架上摆满了中文书。", "py": "Tā de shūjià shang bǎimǎnle Zhōngwénshū.", "vi": "Kệ sách của anh ấy xếp đầy sách tiếng Trung." } },
+    { "hanzi": "镜子", "pinyin": "jìngzi", "vi": "gương",
+      "ex": { "zh": "出门前她照了一下镜子。", "py": "Chūmén qián tā zhàole yíxià jìngzi.", "vi": "Trước khi ra cửa cô ấy soi gương một cái." } }
   ]
 }

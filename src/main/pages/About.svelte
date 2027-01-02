@@ -26,14 +26,14 @@
   ];
 </script>
 
-<div class="page">
+<div class="page reading">
   <h1><Icon name="nav-about" hue={HUE_OF.about} /> Giới thiệu</h1>
   <p class="lead">Tiểu Mai (小梅) là ứng dụng mã nguồn mở giúp người Việt học từ vựng tiếng Trung hằng ngày qua một trợ lý trên&nbsp;màn&nbsp;hình.</p>
 
   <div class="card intro">
     <img class="logo" src="/logo/logo.webp" alt="Tiểu Mai — học tiếng Trung" width="160" height="160" />
     <div class="facts">
-      <ul class="counts">
+      <ul class="counts num">
         <li><b>{words.filter(isOpen).length}</b> từ</li>
         <li><b>{dataset.topics.length}</b> chủ đề</li>
         <li>HSK 3.0 cấp 1–{settings.hskOpen}, bộ từ bản {settings.hskEdition}</li>
@@ -43,15 +43,15 @@
   </div>
 
   <h2 class="section-title">Giấy phép</h2>
-  <dl class="card licenses">
+  <dl class="card licenses num">
     {#each LICENSES as [what, license] (what)}<div><dt>{what}</dt><dd class="muted">{license}</dd></div>{/each}
   </dl>
 
   <h2 class="section-title">Nguồn dữ liệu và thư viện</h2>
   <div class="card list">
     {#each SOURCES as s (s.name)}
-      <button class="line source" onclick={() => openUrl(s.url)}>
-        <b>{s.name}</b><span class="muted">{s.what}</span><span class="muted small license">{s.license}</span>
+      <button type="button" class="line source" onclick={() => openUrl(s.url)}>
+        <b>{s.name}</b><span class="muted">{s.what}</span><span class="muted small num license">{s.license}</span>
       </button>
     {/each}
   </div>
@@ -63,14 +63,18 @@
   .facts { min-width: 0; }
   .counts { list-style: none; margin: 0 0 var(--s3); padding: 0; }
   .licenses { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4) var(--s5); margin: 0; }
-  .licenses dt { font-weight: 700; }
+  .licenses dt { font-weight: var(--fw-strong); }
   .licenses dd { margin: 0; }
-  .source { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr) 128px; gap: var(--s5); align-items: center; width: 100%; min-height: 48px; padding: var(--s1) var(--s3); border: 0; border-radius: var(--r-control); background: transparent; color: var(--text); text-align: left; transition: background var(--fade) linear; }
+  .source {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.618fr) 128px; gap: var(--s5); align-items: center;
+    width: 100%; min-height: 48px; padding: var(--s1) var(--s3); border: 0; border-radius: var(--r-control);
+    background: transparent; color: var(--text); text-align: left; transition: background var(--fade) var(--ease-out);
+  }
   .source:hover { background: color-mix(in srgb, var(--primary) 8%, transparent); }
   .source:hover b { text-decoration: underline; text-underline-offset: 4px; }
   @container page (width < 600px) {
     .intro { flex-direction: column; align-items: flex-start; }
     .licenses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .source { grid-template-columns: minmax(0, 1fr); gap: 0; padding-block: var(--s2); }
+    .source { grid-template-columns: minmax(0, 1fr); gap: var(--s1); padding-block: var(--s2); }
   }
 </style>

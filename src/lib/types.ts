@@ -9,6 +9,18 @@ export type HskEdition = 2021 | 2025;
 
 export interface Example { zh: string; py: string; vi: string }
 
+/** Sino-Vietnamese false friend warning for Vietnamese learners (data/hanviet/false-friends.tsv). */
+export interface FalseFriend {
+  /** Misleading Vietnamese sense. */
+  vi: string;
+  /** Misleading Sino-Vietnamese reading, when helpful. */
+  hv?: string;
+  /** Actual Vietnamese meaning in contrast with the trap; UI falls back to `word.vi`. */
+  real?: string;
+  /** Optional short contrast note. */
+  note?: string;
+}
+
 export interface Word {
   /** Simplified hanzi; `hanzi|pinyin` only when two entries share the same characters. */
   id: string;
@@ -30,6 +42,10 @@ export interface Word {
   /** Frequency rank (lower = more common). */
   freq?: number;
   ex?: Example;
+  /** False friend warning when the Sino-Vietnamese reading misleads learners. */
+  trap?: FalseFriend;
+  /** Most common measure word (classifier) for this noun; must exist as a word id. */
+  mw?: string;
 }
 
 export interface Topic {
