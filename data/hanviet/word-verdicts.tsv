@@ -49,7 +49,7 @@ word	verdict	hanviet	reason
 保护	show	bảo hộ	từ HV có trong tiếng Việt
 保留	show	bảo lưu	từ HV có trong tiếng Việt
 保险	show	bảo hiểm	từ HV có trong tiếng Việt
-保证	hide		không chắc
+保证	show	bảo chứng	Từ HV rất thông dụng trong tiếng Việt hiện đại (bảo chứng chất lượng, làm bảo chứng), cùng
 报	show	báo	1 chữ
 报到	hide		không chắc
 报道	hide		không chắc
@@ -113,7 +113,7 @@ word	verdict	hanviet	reason
 补充	show	bổ sung	từ HV có trong tiếng Việt
 不	show	bất	1 chữ
 不安	show	bất an	từ HV có trong tiếng Việt
-不必	hide		'bất tất' sách vở, tiếng Việt nói không cần
+不必	show	bất tất	Từ HV chuẩn trong từ điển tiếng Việt (bất tất phải lo, bất tất phải nói), cùng nghĩa trực
 不错	hide		ghép từng chữ, không phải từ tiếng Việt
 不大	hide		ghép từng chữ, không phải từ tiếng Việt
 不但	hide		ghép từng chữ, không phải từ tiếng Việt
@@ -360,11 +360,11 @@ word	verdict	hanviet	reason
 东北	show	đông bắc	từ HV có trong tiếng Việt
 东边	hide		ghép từng chữ, không phải từ tiếng Việt
 东部	hide		ghép từng chữ, không phải từ tiếng Việt
-东方	show	đông phương	từ HV có trong tiếng Việt
+东方	show	Đông phương	Chuẩn hóa viết hoa tên vùng văn hóa/địa lý (Đông phương), đồng bộ với Tây phương (西方) ở Vòng 1
 东南	show	đông nam	từ HV có trong tiếng Việt
 东西	hide		nghĩa tiếng Việt khác
 冬天	hide		ghép từng chữ, không phải từ tiếng Việt
-懂	hide		không chắc
+懂	show	đổng	Thực từ HSK 2, âm HV chuẩn là đổng (mông đổng 懵懂), không trùng từ thuần Việt gây nhiễu
 懂得	hide		ghép từng chữ, không phải từ tiếng Việt
 动	show	động	1 chữ
 动力	show	động lực	từ HV có trong tiếng Việt
@@ -468,10 +468,10 @@ word	verdict	hanviet	reason
 否认	show	phủ nhận	từ HV có trong tiếng Việt
 服务	show	phục vụ	từ HV có trong tiếng Việt
 服务员	hide		kiểm từ điển: tiếng Việt dùng 'nhân viên phục vụ'; 'phục vụ viên' hiếm dùng
-服装	hide		không chắc
+服装	show	phục trang	Từ HV rất thông dụng trong tiếng Việt hiện đại (thiết kế phục trang, phục trang biểu diễn),
 福	show	phúc	1 chữ
-父母	hide		văn chương, tiếng Việt nói cha mẹ
-父亲	hide		văn chương, tiếng Việt nói cha
+父母	show	phụ mẫu	Từ HV rất quen thuộc trong tiếng Việt (công ơn phụ mẫu, song thân phụ mẫu), cùng nghĩa cha mẹ
+父亲	show	phụ thân	Từ HV rất quen thuộc trong tiếng Việt (phụ thân, mẫu thân), cùng nghĩa cha/bố
 付	show	phó	1 chữ
 负责	show	phụ trách	từ HV có trong tiếng Việt
 复习	hide		nghĩa tiếng Việt khác
@@ -492,7 +492,7 @@ word	verdict	hanviet	reason
 感到	hide		ghép từng chữ, không phải từ tiếng Việt
 感动	show	cảm động	từ HV có trong tiếng Việt
 感觉	show	cảm giác	từ HV có trong tiếng Việt
-感冒	hide		cảm mạo hiếm, tiếng Việt nói cảm
+感冒	show	cảm mạo	Từ HV y học thông dụng trong tiếng Việt (thuốc trị cảm mạo, cảm mạo phong hàn), cùng nghĩa
 感情	hide		cảm tình nghĩa khác, tiếng Việt nói tình cảm
 感受	show	cảm thụ	từ HV có trong tiếng Việt
 感谢	show	cảm tạ	từ HV có trong tiếng Việt
@@ -548,7 +548,7 @@ word	verdict	hanviet	reason
 公斤	hide		ghép từng chữ, không phải từ tiếng Việt
 公开	show	công khai	từ HV có trong tiếng Việt
 公里	hide		nghĩa tiếng Việt khác
-公路	hide		không chắc
+公路	show	công lộ	Từ HV chuẩn trong tiếng Việt (giao thông công lộ, tuần tra công lộ), cùng nghĩa đường
 公民	show	công dân	từ HV có trong tiếng Việt
 公平	show	công bằng	từ HV thông dụng, cùng nghĩa
 公司	show	công ty	từ HV có trong tiếng Việt
@@ -560,7 +560,7 @@ word	verdict	hanviet	reason
 共同	hide		'cộng đồng' nghĩa tiếng Việt khác (false friend)
 共有	hide		không chắc
 狗	show	cẩu	1 chữ
-够	hide		không chắc
+够	hide		Chấp nhận sửa sai dấu câu → cấu (Quảng Vận 古候切, túc cấu 足夠), nhưng BÁC BỎ bật show: đứng
 姑娘	show	cô nương	từ HV có trong tiếng Việt
 古	show	cổ	1 chữ
 古代	show	cổ đại	từ HV có trong tiếng Việt
@@ -594,8 +594,8 @@ word	verdict	hanviet	reason
 国	show	quốc	1 chữ
 国际	show	quốc tế	từ HV có trong tiếng Việt
 国家	show	quốc gia	từ HV có trong tiếng Việt
-国内	hide		hiếm, tiếng Việt nói 'trong nước'
-国庆	show	quốc khánh	từ HV có trong tiếng Việt
+国内	show	quốc nội	Từ HV rất thông dụng trong tiếng Việt hiện đại (ga quốc nội, thị trường quốc nội), cùng
+国庆	show	Quốc khánh	Chuẩn hóa viết hoa tên ngày lễ lớn theo chính tả tiếng Việt
 国外	hide		kiểm chéo: không phải từ tiếng Việt thông dụng
 果然	show	quả nhiên	từ HV có trong tiếng Việt
 果汁	hide		ghép từng chữ, không phải từ tiếng Việt
@@ -614,8 +614,8 @@ word	verdict	hanviet	reason
 海关	show	hải quan	từ HV có trong tiếng Việt
 害怕	hide		ghép từng chữ, không phải từ tiếng Việt
 喊	hide		không chắc
-汉语	show	hán ngữ	từ HV có trong tiếng Việt
-汉字	show	hán tự	từ HV có trong tiếng Việt
+汉语	show	Hán ngữ	Chuẩn hóa viết hoa tên riêng ngôn ngữ/dân tộc (Hán)
+汉字	show	Hán tự	Chuẩn hóa viết hoa tên riêng văn tự (Hán)
 好	show	hảo	1 chữ
 好吃	hide		ghép từng chữ, không phải từ tiếng Việt
 好处	hide		ghép từng chữ, không phải từ tiếng Việt
@@ -661,7 +661,7 @@ word	verdict	hanviet	reason
 互相	show	hỗ tương	từ HV có trong tiếng Việt
 护照	show	hộ chiếu	từ HV có trong tiếng Việt
 花	show	hoa	1 chữ
-花园	hide		văn chương, tiếng Việt nói vườn hoa
+花园	show	hoa viên	Từ HV thông dụng trong tiếng Việt hiện đại (hoa viên thành phố, thiết kế hoa viên), cùng
 华人	hide		không chắc
 化	show	hóa	1 chữ
 划船	hide		ghép từng chữ, không phải từ tiếng Việt
@@ -683,7 +683,7 @@ word	verdict	hanviet	reason
 黄	show	hoàng	1 chữ
 黄色	hide		ghép từng chữ, không phải từ tiếng Việt
 回	show	hồi	1 chữ
-回答	hide		không chắc, tiếng Việt nói trả lời
+回答	show	hồi đáp	Từ HV rất thông dụng trong tiếng Việt hiện đại (gửi hồi đáp, chờ hồi đáp), cùng nghĩa trả lời
 回到	hide		ghép từng chữ, không phải từ tiếng Việt
 回国	hide		không chắc
 回家	hide		ghép từng chữ, không phải từ tiếng Việt
@@ -761,7 +761,7 @@ word	verdict	hanviet	reason
 件	show	kiện	1 chữ
 建	show	kiến	1 chữ
 建成	hide		ghép từng chữ, không phải từ tiếng Việt
-建立	hide		ít dùng, tiếng Việt nói thiết lập/thành lập
+建立	show	kiến lập	Từ HV chuẩn trong văn viết/báo chí tiếng Việt (kiến lập quan hệ, kiến lập hòa bình), cùng
 建设	show	kiến thiết	từ HV có trong tiếng Việt
 建议	show	kiến nghị	từ HV có trong tiếng Việt
 健康	hide		kiểm chéo: không phải từ tiếng Việt thông dụng
@@ -779,7 +779,7 @@ word	verdict	hanviet	reason
 交往	hide		ghép từng chữ, không phải từ tiếng Việt
 交易	show	giao dịch	từ HV có trong tiếng Việt
 角	show	giác	1 chữ
-角度	hide		không chắc
+角度	show	giác độ	Từ HV rất thông dụng trong tiếng Việt (dưới giác độ pháp lý, xét ở giác độ kinh tế), cùng
 饺子	hide		ghép từng chữ, không phải từ tiếng Việt
 脚	show	cước	1 chữ
 叫	show	khiếu	1 chữ
@@ -838,7 +838,7 @@ word	verdict	hanviet	reason
 进行	show	tiến hành	từ HV có trong tiếng Việt
 进一步	hide		ghép từng chữ, không phải từ tiếng Việt
 进展	show	tiến triển	từ HV có trong tiếng Việt
-京剧	show	kinh kịch	từ HV có trong tiếng Việt
+京剧	show	Kinh kịch	Chuẩn hóa viết hoa tên riêng loại hình nghệ thuật Bắc Kinh
 经常	hide		ghép từng chữ, không phải từ tiếng Việt
 经过	hide		'kinh qua' văn viết, chỉ khớp nghĩa trải qua
 经济	show	kinh tế	từ HV có trong tiếng Việt
@@ -966,7 +966,7 @@ word	verdict	hanviet	reason
 了	hide		không chắc
 类	show	loại	1 chữ
 类似	hide		ghép từng chữ, không phải từ tiếng Việt
-累	hide		không chắc
+累	show	lụy	Âm HV chuẩn của 累 lèi là lụy, liên kết trực tiếp rất tốt qua 'lao lụy' (劳累), 'mệt lụy', 'hệ
 冷	show	lãnh	1 chữ
 离	show	ly	1 chữ
 离婚	show	ly hôn	từ HV có trong tiếng Việt
@@ -1029,13 +1029,13 @@ word	verdict	hanviet	reason
 路口	hide		ghép từng chữ, không phải từ tiếng Việt
 路上	hide		ghép từng chữ, không phải từ tiếng Việt
 路线	hide		kiểm chéo: không phải từ tiếng Việt thông dụng
-旅馆	hide		bookish, tiếng Việt nói 'khách sạn/nhà nghỉ'
-旅客	hide		bookish, tiếng Việt nói 'hành khách'
+旅馆	show	lữ quán	Từ HV có thật và quen thuộc trong tiếng Việt (lữ quán, nơi nghỉ chân), cùng nghĩa trực tiếp
+旅客	show	lữ khách	Từ HV quen thuộc trong tiếng Việt (lữ khách phương xa), cùng nghĩa du khách/hành khách
 旅行	show	lữ hành	từ HV có trong tiếng Việt
 旅行社	hide		không chắc
 旅游	hide		ghép từng chữ, không phải từ tiếng Việt
 绿	show	lục	1 chữ
-绿茶	hide		không chắc
+绿茶	show	lục trà	Từ HV cực kỳ thông dụng trong tiếng Việt hiện đại (lục trà nhài, lục trà sữa), cùng nghĩa
 绿色	hide		ghép từng chữ, không phải từ tiếng Việt
 乱	show	loạn	1 chữ
 落后	show	lạc hậu	từ HV có trong tiếng Việt
@@ -1089,7 +1089,7 @@ word	verdict	hanviet	reason
 民间	show	dân gian	từ HV có trong tiếng Việt
 民族	show	dân tộc	từ HV có trong tiếng Việt
 名	show	danh	1 chữ
-名称	hide		danh xưng nghĩa hẹp hơn, tiếng Việt nói tên gọi
+名称	show	danh xưng	Từ HV chuẩn trong văn viết/hành chính tiếng Việt (danh xưng chính thức), cùng nghĩa tên gọi
 名单	hide		không chắc
 名字	hide		không chắc
 明白	hide		minh bạch nghĩa khác (false friend)
@@ -1141,7 +1141,7 @@ word	verdict	hanviet	reason
 难过	hide		ghép từng chữ, không phải từ tiếng Việt
 难看	hide		ghép từng chữ, không phải từ tiếng Việt
 难受	hide		ghép từng chữ, không phải từ tiếng Việt
-难题	hide		sách vở, tiếng Việt nói vấn đề khó
+难题	show	nan đề	Từ HV thông dụng trong báo chí/học thuật tiếng Việt (giải quyết nan đề), cùng nghĩa vấn đề khó
 难听	hide		ghép từng chữ, không phải từ tiếng Việt
 呢	hide		nghĩa tiếng Việt khác
 内	show	nội	1 chữ
@@ -1365,7 +1365,7 @@ word	verdict	hanviet	reason
 商场	hide		kiểm chéo: nghĩa khác
 商店	hide		hiếm, tiếng Việt nói cửa hàng
 商量	show	thương lượng	từ HV có trong tiếng Việt
-商品	hide		ít dùng, tiếng Việt nói hàng hóa
+商品	show	thương phẩm	Từ HV thông dụng trong kinh tế/thương mại tiếng Việt (sản xuất thương phẩm, hàng thương
 商人	show	thương nhân	từ HV có trong tiếng Việt
 商业	show	thương nghiệp	từ HV có trong tiếng Việt
 上	show	thượng	1 chữ
@@ -1413,7 +1413,7 @@ word	verdict	hanviet	reason
 生意	hide		ghép từng chữ, không phải từ tiếng Việt
 生长	show	sinh trưởng	từ HV có trong tiếng Việt
 声明	hide		nghĩa tiếng Việt khác
-声音	hide		văn chương, tiếng Việt nói âm thanh
+声音	show	thanh âm	Từ HV quen thuộc trong tiếng Việt (thanh âm trong trẻo), cùng nghĩa âm thanh/giọng
 省	show	tỉnh	1 chữ
 胜	show	thắng	1 chữ
 胜利	show	thắng lợi	từ HV có trong tiếng Việt
@@ -1547,7 +1547,7 @@ word	verdict	hanviet	reason
 特别	show	đặc biệt	từ HV có trong tiếng Việt
 特点	show	đặc điểm	từ HV có trong tiếng Việt
 特色	hide		đặc sắc nghiêng nghĩa xuất sắc, lệch nghĩa
-疼	show	đông	1 chữ
+疼	show	đồng	Sửa sai thanh điệu 'đông' → 'đồng' (đồng thống 疼痛
 提	show	đề	1 chữ
 提出	show	đề xuất	từ HV có trong tiếng Việt
 提到	hide		ghép từng chữ, không phải từ tiếng Việt
@@ -1593,9 +1593,9 @@ word	verdict	hanviet	reason
 通常	show	thông thường	từ HV có trong tiếng Việt
 通过	show	thông qua	sửa âm: thông quá → thông qua
 通信	hide		thông tín không dùng, tiếng Việt nói liên lạc/thư từ
-通知	hide		không chắc
+通知	show	thông tri	Từ HV hành chính chuẩn trong tiếng Việt (ban hành thông tri, thông tri hướng dẫn), cùng
 同时	show	đồng thời	từ HV có trong tiếng Việt
-同事	hide		đồng sự ít dùng, tiếng Việt nói đồng nghiệp (chữ khác)
+同事	show	đồng sự	Từ HV thông dụng trong tiếng Việt (đồng sự cùng cơ quan), cùng nghĩa đồng nghiệp
 同学	hide		kiểm chéo: không phải từ tiếng Việt thông dụng
 同样	hide		nghĩa tiếng Việt khác (false friend): đồng dạng là hình học
 同意	show	đồng ý	từ HV có trong tiếng Việt
@@ -1706,9 +1706,9 @@ word	verdict	hanviet	reason
 西边	hide		ghép từng chữ, không phải từ tiếng Việt
 西部	hide		ghép từng chữ, không phải từ tiếng Việt
 西餐	hide		ghép từng chữ, không phải từ tiếng Việt
-西方	show	tây phương	từ HV có trong tiếng Việt
+西方	show	Tây phương	Pinyin gốc viết hoa Xīfāng chỉ khối phương Tây/các nước phương Tây → viết hoa phần tên
 西南	show	tây nam	từ HV có trong tiếng Việt
-西医	show	tây y	từ HV có trong tiếng Việt
+西医	show	Tây y	Chuẩn hóa viết hoa yếu tố tên riêng chỉ phương Tây (Tây y), đồng bộ với Tây phương và Trung y
 下	show	hạ	1 chữ
 下班	hide		ghép từng chữ, không phải từ tiếng Việt
 下边	hide		ghép từng chữ, không phải từ tiếng Việt
@@ -1732,7 +1732,7 @@ word	verdict	hanviet	reason
 现场	show	hiện trường	từ HV có trong tiếng Việt
 现代	show	hiện đại	từ HV có trong tiếng Việt
 现代化	show	hiện đại hóa	từ HV có trong tiếng Việt
-现金	hide		hiếm, tiếng Việt nói 'tiền mặt'
+现金	show	hiện kim	Từ HV cực kỳ thông dụng trong tiếng Việt (hiện vật và hiện kim), cùng nghĩa tiền mặt
 现实	show	hiện thực	từ HV có trong tiếng Việt
 现象	show	hiện tượng	từ HV có trong tiếng Việt
 现在	show	hiện tại	từ HV có trong tiếng Việt
@@ -1919,8 +1919,8 @@ word	verdict	hanviet	reason
 应当	hide		không chắc
 应该	hide		ghép từng chữ, không phải từ tiếng Việt
 应用	show	ứng dụng	từ HV có trong tiếng Việt
-英文	show	anh văn	từ HV có trong tiếng Việt
-英语	show	anh ngữ	từ HV có trong tiếng Việt
+英文	show	Anh văn	Chuẩn hóa viết hoa tên riêng quốc gia/ngôn ngữ (Anh)
+英语	show	Anh ngữ	Chuẩn hóa viết hoa tên riêng quốc gia/ngôn ngữ (Anh)
 迎接	hide		hiếm, tiếng Việt nói đón tiếp
 营养	show	dinh dưỡng	sửa âm: doanh → dinh
 赢	show	doanh	1 chữ
@@ -1960,7 +1960,7 @@ word	verdict	hanviet	reason
 又	show	hựu	1 chữ
 右	show	hữu	1 chữ
 右边	hide		ghép từng chữ, không phải từ tiếng Việt
-友好	hide		sách vở, tiếng Việt nói thân thiện
+友好	show	hữu hảo	Từ HV thông dụng trong tiếng Việt (quan hệ hữu hảo, tình hữu hảo), cùng nghĩa thân
 鱼	show	ngư	1 chữ
 雨	show	vũ	1 chữ
 语言	hide		kiểm chéo: đảo thứ tự (ngôn ngữ)
@@ -2018,7 +2018,7 @@ word	verdict	hanviet	reason
 站住	hide		ghép từng chữ, không phải từ tiếng Việt
 张	show	trương	1 chữ
 长	show	trường	1 chữ
-长城	show	trường thành	từ HV có trong tiếng Việt
+长城	show	Trường Thành	Chuẩn hóa viết hoa địa danh riêng (Vạn Lý Trường Thành)
 长处	hide		ghép từng chữ, không phải từ tiếng Việt
 长大	hide		ghép từng chữ, không phải từ tiếng Việt
 长期	show	trường kỳ	từ HV có trong tiếng Việt
@@ -2098,18 +2098,18 @@ word	verdict	hanviet	reason
 中	show	trung	1 chữ
 中部	hide		nghĩa tiếng Việt khác (Trung Bộ = miền Trung VN)
 中餐	hide		ghép từng chữ, không phải từ tiếng Việt
-中国	show	trung quốc	từ HV có trong tiếng Việt
+中国	show	Trung Quốc	Chuẩn hóa viết hoa tên quốc gia
 中华民族	hide		ghép từng chữ, không phải từ tiếng Việt
 中级	show	trung cấp	từ HV có trong tiếng Việt
 中间	hide		nghĩa tiếng Việt khác (false friend: trung gian)
 中年	show	trung niên	từ HV có trong tiếng Việt
-中文	hide		tiếng Việt nói 'tiếng Trung'
+中文	show	Trung văn	Từ HV thông dụng trong tiếng Việt (khoa Trung văn, dịch Trung văn
 中午	hide		kiểm chéo: không phải từ tiếng Việt thông dụng
 中小学	hide		ghép từng chữ, không phải từ tiếng Việt
 中心	show	trung tâm	từ HV có trong tiếng Việt
 中学	show	trung học	từ HV có trong tiếng Việt
 中学生	hide		ghép từng chữ, không phải từ tiếng Việt
-中医	hide		hiếm, tiếng Việt nói 'Đông y'
+中医	show	Trung y	Từ Hán Việt chuẩn, thông dụng trong tiếng Việt hiện đại (bác sĩ Trung y, bệnh viện Trung y,
 终于	hide		ghép từng chữ, không phải từ tiếng Việt
 钟	show	chung	1 chữ
 种	show	chủng	1 chữ
@@ -2224,7 +2224,7 @@ word	verdict	hanviet	reason
 回头见	hide		ghép từng chữ, không phải từ tiếng Việt
 吃了吗	hide		ghép từng chữ, không phải từ tiếng Việt
 贵姓	hide		không chắc
-越南	show	việt nam	từ HV có trong tiếng Việt
+越南	show	Việt Nam	Chuẩn hóa viết hoa tên quốc gia
 多大	hide		ghép từng chữ, không phải từ tiếng Việt
 越南语	hide		ghép từng chữ, không phải từ tiếng Việt
 微信	hide		ghép từng chữ, không phải từ tiếng Việt
@@ -2559,7 +2559,7 @@ word	verdict	hanviet	reason
 悲惨	show	bi thảm	common Vietnamese Han-Viet word with equivalent meaning
 悲剧	show	bi kịch	common Vietnamese Han-Viet word with equivalent meaning
 悲伤	show	bi thương	từ HV có trong tiếng Việt
-北极	show	bắc cực	common Vietnamese Han-Viet word with equivalent meaning
+北极	show	Bắc Cực	Chuẩn hóa viết hoa địa danh địa lý (Bắc Cực)
 背包	hide		ghép từng chữ, không phải từ tiếng Việt
 背景	show	bối cảnh	common Vietnamese Han-Viet word with equivalent meaning
 背心	hide		ghép từng chữ, không phải từ tiếng Việt
@@ -2740,7 +2740,7 @@ word	verdict	hanviet	reason
 尝试	hide		ghép từng chữ, không phải từ tiếng Việt
 常规	show	thường quy	common Vietnamese Han-Viet word with equivalent meaning
 常年	hide		'thường niên' nghĩa khác (hằng năm), false friend
-常识	hide		'thường thức' ít dùng, tiếng Việt nói kiến thức phổ thông
+常识	show	thường thức	Từ HV rất thông dụng trong tiếng Việt hiện đại (thường thức đời sống, kiến thức thường
 厂商	hide		ghép từng chữ, không phải từ tiếng Việt
 厂长	hide		ghép từng chữ, không phải từ tiếng Việt
 场地	hide		ghép từng chữ, không phải từ tiếng Việt
@@ -2772,7 +2772,7 @@ word	verdict	hanviet	reason
 沉重	hide		nghĩa Hán Việt lệch với từ Trung (false friend)
 称号	hide		không chắc
 称赞	hide		không chắc
-撑	hide		'chống' là từ thuần Việt, không phải âm HV
+撑	hide		Sửa âm thuần Việt 'chống' → âm HV chuẩn 'xanh' (chi xanh 支撐)
 成本	hide		ghép từng chữ, không phải từ tiếng Việt
 成分	show	thành phần	từ HV có trong tiếng Việt
 成交	hide		không chắc
@@ -2834,7 +2834,7 @@ word	verdict	hanviet	reason
 出售	hide		ghép từng chữ, không phải từ tiếng Việt
 出台	hide		ghép từng chữ, không phải từ tiếng Việt
 出席	hide		không chắc
-出行	show	xuất hành	từ HV có trong tiếng Việt
+出行	hide		Chính xác: tiếng Việt 'xuất hành' lệch sắc thái sang nghi lễ chọn ngày giờ đầu năm, không
 出于	hide		ghép từng chữ, không phải từ tiếng Việt
 初等	show	sơ đẳng	từ HV có trong tiếng Việt
 初期	show	sơ kỳ	từ HV có trong tiếng Việt
@@ -2958,7 +2958,7 @@ word	verdict	hanviet	reason
 大于	hide		ghép từng chữ, không phải từ tiếng Việt
 大致	hide		ghép từng chữ, không phải từ tiếng Việt
 大众	show	đại chúng	common Vietnamese Han-Viet word with equivalent meaning
-呆	show		1 chữ
+呆	show	ngai	Sửa nghĩa thuần Việt 'ngốc' → âm HV chuẩn 'ngai' (si ngai 癡呆), không gây nhiễu
 代价	hide		nghĩa Hán Việt lệch với từ Trung (false friend)
 代理	show	đại lý	từ HV có trong tiếng Việt
 代替	hide		ghép từng chữ, không phải từ tiếng Việt
@@ -2973,7 +2973,7 @@ word	verdict	hanviet	reason
 单纯	show	đơn thuần	từ HV có trong tiếng Việt
 单打	hide		ghép từng chữ, không phải từ tiếng Việt
 单调	show	đơn điệu	common Vietnamese Han-Viet word with equivalent meaning
-单独	show	đơn độc	từ HV có trong tiếng Việt
+单独	hide		Chính xác: tiếng Việt 'đơn độc' lệch sắc thái sang cô đơn/lẻ loi (孤独), dễ gây hiểu nhầm với
 单一	show	đơn nhất	từ HV có trong tiếng Việt
 担保	show	đảm bảo	common Vietnamese Han-Viet word with equivalent meaning
 担任	show	đảm nhiệm	common Vietnamese Han-Viet word with equivalent meaning
@@ -3006,7 +3006,7 @@ word	verdict	hanviet	reason
 倒是	hide		ghép từng chữ, không phải từ tiếng Việt
 盗版	hide		từ Hán Việt hiếm/không dùng trong tiếng Việt hiện đại
 道德	show	đạo đức	common Vietnamese Han-Viet word with equivalent meaning
-道教	show	đạo giáo	common Vietnamese Han-Viet word with equivalent meaning
+道教	show	Đạo giáo	Chuẩn hóa viết hoa tên tôn giáo (Đạo giáo)
 道歉	hide		ghép từng chữ, không phải từ tiếng Việt
 地板	hide		ghép từng chữ, không phải từ tiếng Việt
 地带	hide		hiếm, tiếng Việt nói 'vùng/khu vực'
@@ -3034,7 +3034,7 @@ word	verdict	hanviet	reason
 敌人	hide		hiếm, tiếng Việt nói 'kẻ thù'
 底	show		1 chữ
 抵达	hide		ghép từng chữ, không phải từ tiếng Việt
-抵抗	show	đề kháng	từ HV có trong tiếng Việt
+抵抗	hide		Âm Hán Việt chuẩn của 抵 là để (không phải đề)
 递	show		1 chữ
 递给	hide		ghép từng chữ, không phải từ tiếng Việt
 典礼	hide		từ Hán Việt hiếm/không dùng trong tiếng Việt hiện đại
@@ -3071,7 +3071,7 @@ word	verdict	hanviet	reason
 动手	hide		nghĩa tiếng Việt khác
 动态	show	động thái	từ HV có trong tiếng Việt
 动摇	hide		ghép từng chữ, không phải từ tiếng Việt
-动员	show	động viên	từ HV có trong tiếng Việt
+动员	hide		Chính xác (false friend kinh điển): tiếng Việt 'động viên' chủ yếu là khích lệ/an ủi (鼓励),
 冻	show		1 chữ
 洞	show		1 chữ
 都市	show	đô thị	common Vietnamese Han-Viet word with equivalent meaning
@@ -3138,8 +3138,8 @@ word	verdict	hanviet	reason
 法官	hide		từ Hán Việt hiếm/không dùng trong tiếng Việt hiện đại
 法规	hide		chỉ dùng trong văn bản pháp luật, không thông dụng
 法律	show	pháp luật	common Vietnamese Han-Viet word with equivalent meaning
-法庭	hide		từ Hán Việt hiếm/không dùng trong tiếng Việt hiện đại
-法语	show	pháp ngữ	từ HV có trong tiếng Việt
+法庭	show	pháp đình	Từ HV rất quen thuộc trong báo chí/văn viết tiếng Việt (ra trước pháp đình), cùng nghĩa tòa án
+法语	show	Pháp ngữ	Chuẩn hóa viết hoa tên riêng ngôn ngữ (Pháp)
 法院	hide		từ Hán Việt hiếm/không dùng trong tiếng Việt hiện đại
 法制	show	pháp chế	từ HV có trong tiếng Việt
 番	show		1 chữ
@@ -3181,7 +3181,7 @@ word	verdict	hanviet	reason
 分解	show	phân giải	common Vietnamese Han-Viet word with equivalent meaning
 分类	show	phân loại	common Vietnamese Han-Viet word with equivalent meaning
 分离	show	phân ly	từ HV có trong tiếng Việt
-分裂	show	phân liệt	từ HV có trong tiếng Việt
+分裂	hide		Chính xác: trong tiếng Việt 'phân liệt' hầu như chỉ dùng trong bệnh 'tâm thần phân liệt',
 分散	show	phân tán	common Vietnamese Han-Viet word with equivalent meaning
 分手	hide		ghép từng chữ, không phải từ tiếng Việt
 分为	hide		ghép từng chữ, không phải từ tiếng Việt
@@ -3205,7 +3205,7 @@ word	verdict	hanviet	reason
 奉献	hide		hiếm, tiếng Việt nói cống hiến
 否则	hide		ghép từng chữ, không phải từ tiếng Việt
 佛	show		1 chữ
-佛教	show	phật giáo	common Vietnamese Han-Viet word with equivalent meaning
+佛教	show	Phật giáo	Chuẩn hóa viết hoa tên riêng tôn giáo (Phật)
 扶	show	phù	1 chữ
 服	show		1 chữ
 服从	show	phục tùng	từ HV thông dụng, cùng nghĩa
@@ -3228,7 +3228,7 @@ word	verdict	hanviet	reason
 富人	hide		từ Hán Việt hiếm/không dùng trong tiếng Việt hiện đại
 富有	hide		ghép từng chữ, không phải từ tiếng Việt
 夫妇	hide		từ Hán Việt hiếm/không dùng trong tiếng Việt hiện đại
-夫妻	hide		văn chương, tiếng Việt nói vợ chồng
+夫妻	show	phu thê	Từ HV cực kỳ quen thuộc trong tiếng Việt (tình nghĩa phu thê), cùng nghĩa vợ chồng
 夫人	show	phu nhân	common Vietnamese Han-Viet word with equivalent meaning
 改革	show	cải cách	common Vietnamese Han-Viet word with equivalent meaning
 改善	show	cải thiện	common Vietnamese Han-Viet word with equivalent meaning
@@ -3246,7 +3246,7 @@ word	verdict	hanviet	reason
 感想	show	cảm tưởng	từ HV có trong tiếng Việt
 感兴趣	hide		ghép từng chữ, không phải từ tiếng Việt
 干脆	hide		ghép từng chữ, không phải từ tiếng Việt
-干扰	show	can nhiễu	từ HV có trong tiếng Việt
+干扰	hide		Chính xác: tiếng Việt hiện đại không dùng 'can nhiễu' (nói gây nhiễu, làm phiền, can thiệp)
 干涉	show	can thiệp	common Vietnamese Han-Viet word with equivalent meaning
 干预	hide		can dự nghĩa lệch (tham dự); can thiệp là chữ khác
 刚好	hide		ghép từng chữ, không phải từ tiếng Việt
@@ -3304,8 +3304,8 @@ word	verdict	hanviet	reason
 公鸡	hide		ghép từng chữ, không phải từ tiếng Việt
 公认	show	công nhận	common Vietnamese Han-Viet word with equivalent meaning
 公式	show	công thức	common Vietnamese Han-Viet word with equivalent meaning
-公元	show	công nguyên	common Vietnamese Han-Viet word with equivalent meaning
-公正	hide		'công chính' rare/archaic in VN (only in institution names); common is 'công bằng/chính trực'
+公元	show	Công nguyên	Chuẩn hóa viết hoa danh từ riêng chỉ kỷ nguyên lịch sử theo chính tả tiếng Việt (Công nguyên)
+公正	show	công chính	Từ Hán Việt chuẩn có trong tiếng Việt hiện đại (xét xử công chính, công chính liêm minh,
 公众	show	công chúng	common Vietnamese Han-Viet word with equivalent meaning
 公主	show	công chúa	từ HV có trong tiếng Việt
 攻击	show	công kích	từ HV có trong tiếng Việt
@@ -3457,7 +3457,7 @@ word	verdict	hanviet	reason
 花费	hide		từ Hán Việt hiếm/không dùng trong tiếng Việt hiện đại
 花瓶	hide		ghép từng chữ, không phải từ tiếng Việt
 花生	hide		từ Hán Việt hiếm/không dùng trong tiếng Việt hiện đại
-华语	show	hoa ngữ	từ HV có trong tiếng Việt
+华语	show	Hoa ngữ	Chuẩn hóa viết hoa tên riêng ngôn ngữ/dân tộc (Hoa)
 滑	show		1 chữ
 化解	show	hóa giải	từ HV có trong tiếng Việt
 化石	show	hóa thạch	từ HV có trong tiếng Việt
@@ -3503,7 +3503,7 @@ word	verdict	hanviet	reason
 活泼	show	hoạt bát	common Vietnamese Han-Viet word with equivalent meaning
 活跃	hide		ghép từng chữ, không phải từ tiếng Việt
 火柴	hide		không chắc
-火箭	hide		cũ, tiếng Việt nói tên lửa
+火箭	show	hỏa tiễn	Từ HV quen thuộc trong tiếng Việt hiện đại, cùng nghĩa tên lửa
 火腿	hide		ghép từng chữ, không phải từ tiếng Việt
 火灾	hide		không chắc
 伙	show		1 chữ
@@ -3525,7 +3525,7 @@ word	verdict	hanviet	reason
 肌肉	hide		không chắc
 积累	show	tích lũy	common Vietnamese Han-Viet word with equivalent meaning
 基地	hide		nghĩa tiếng Việt khác
-基督教	show	cơ đốc giáo	common Vietnamese Han-Viet word with equivalent meaning
+基督教	show	Cơ Đốc giáo	Chuẩn hóa viết hoa tên riêng phiên âm tôn giáo (Cơ Đốc)
 基金	hide		không chắc
 激动	hide		nghĩa tiếng Việt khác
 激烈	hide		kiểm từ điển: 'kịch liệt' là âm của 劇烈; 激 đọc là kích
@@ -3608,7 +3608,7 @@ word	verdict	hanviet	reason
 箭	show		1 chữ
 江	show		1 chữ
 将	show		1 chữ
-将军	hide		ghép từng chữ, không phải từ tiếng Việt
+将军	show	tướng quân	Sửa lỗi ghép máy sai đa âm tự 将 (tương → tướng)
 将要	hide		ghép từng chữ, không phải từ tiếng Việt
 讲究	hide		không chắc
 讲课	hide		không chắc
@@ -3634,7 +3634,7 @@ word	verdict	hanviet	reason
 脚步	hide		ghép từng chữ, không phải từ tiếng Việt
 脚印	hide		ghép từng chữ, không phải từ tiếng Việt
 教授	hide		'giáo sư' là chữ khác (教師); 'giáo thụ' là chức quan cũ
-教堂	hide		văn viết, tiếng Việt nói nhà thờ
+教堂	show	giáo đường	Từ HV rất quen thuộc trong tiếng Việt (chuông giáo đường), cùng nghĩa nhà thờ
 教训	hide		không chắc
 教育部	hide		ghép từng chữ, không phải từ tiếng Việt
 阶段	show	giai đoạn	common Vietnamese Han-Viet word with equivalent meaning
@@ -3955,7 +3955,7 @@ word	verdict	hanviet	reason
 梅花	hide		từ Hán Việt hiếm/không dùng trong tiếng Việt hiện đại
 煤	show		1 chữ
 煤气	hide		ghép từng chữ, không phải từ tiếng Việt
-美金	show	mỹ kim	từ HV có trong tiếng Việt
+美金	show	Mỹ kim	Chuẩn hóa viết hoa tên riêng quốc gia (Mỹ)
 美女	show	mỹ nữ	từ HV có trong tiếng Việt
 美容	hide		ghép từng chữ, không phải từ tiếng Việt
 门诊	hide		ghép từng chữ, không phải từ tiếng Việt
@@ -4003,7 +4003,7 @@ word	verdict	hanviet	reason
 摸	show		1 chữ
 模范	hide		mô phạm nghĩa hẹp, tiếng Việt nói gương mẫu
 模仿	show	mô phỏng	common Vietnamese Han-Viet word with equivalent meaning
-模糊	hide		không chắc
+模糊	show	mơ hồ	Biến âm Hán Việt hóa chuẩn cùng gốc 模 (mơ hồ), cực kỳ quen thuộc và cùng nghĩa 100%
 模式	show	mô thức	từ HV có trong tiếng Việt
 模特儿	hide		ghép từng chữ, không phải từ tiếng Việt
 模型	show	mô hình	common Vietnamese Han-Viet word with equivalent meaning
@@ -4030,7 +4030,7 @@ word	verdict	hanviet	reason
 男士	hide		không chắc
 男性	hide		nghĩa tiếng Việt khác
 南北	show	nam bắc	từ HV có trong tiếng Việt
-南极	show	nam cực	từ HV có trong tiếng Việt
+南极	show	Nam Cực	Chuẩn hóa viết hoa địa danh địa lý (Nam Cực)
 难得	hide		không chắc
 难免	hide		không chắc
 难忘	hide		ghép từng chữ, không phải từ tiếng Việt
@@ -4181,7 +4181,7 @@ word	verdict	hanviet	reason
 强盗	show	cường đạo	từ HV có trong tiếng Việt
 强度	show	cường độ	common Vietnamese Han-Viet word with equivalent meaning
 强化	hide		hiếm, tiếng Việt nói tăng cường
-强迫	hide		hiếm, tiếng Việt nói cưỡng ép
+强迫	show	cưỡng bách	Từ HV chuẩn và thông dụng trong tiếng Việt (lao động cưỡng bách, hôn nhân cưỡng bách), cùng
 强势	hide		ghép từng chữ, không phải từ tiếng Việt
 强壮	show	cường tráng	common Vietnamese Han-Viet word with equivalent meaning
 墙壁	hide		ghép từng chữ, không phải từ tiếng Việt
@@ -4266,7 +4266,7 @@ word	verdict	hanviet	reason
 热水	hide		ghép từng chữ, không phải từ tiếng Việt
 热水器	hide		ghép từng chữ, không phải từ tiếng Việt
 热线	hide		ghép từng chữ, không phải từ tiếng Việt
-热心	hide		ít dùng, tiếng Việt nói nhiệt tình
+热心	show	nhiệt tâm	Từ HV chuẩn và thông dụng trong tiếng Việt (nhiệt tâm với công việc), cùng nghĩa nhiệt
 人家	hide		từ Hán Việt hiếm/không dùng trong tiếng Việt hiện đại
 人间	show	nhân gian	common Vietnamese Han-Viet word with equivalent meaning
 人力	show	nhân lực	common Vietnamese Han-Viet word with equivalent meaning
@@ -4284,7 +4284,7 @@ word	verdict	hanviet	reason
 日记	show	nhật ký	common Vietnamese Han-Viet word with equivalent meaning
 日历	hide		từ Hán Việt hiếm/không dùng trong tiếng Việt hiện đại
 日夜	hide		từ Hán Việt hiếm/không dùng trong tiếng Việt hiện đại
-日语	show	nhật ngữ	từ HV có trong tiếng Việt
+日语	show	Nhật ngữ	Chuẩn hóa viết hoa tên riêng ngôn ngữ (Nhật)
 融合	show	dung hợp	từ HV có trong tiếng Việt
 融入	hide		ghép từng chữ, không phải từ tiếng Việt
 如	show		1 chữ
@@ -4337,7 +4337,7 @@ word	verdict	hanviet	reason
 赏	show		1 chữ
 上班族	hide		ghép từng chữ, không phải từ tiếng Việt
 上当	hide		ghép từng chữ, không phải từ tiếng Việt
-上帝	show	thượng đế	common Vietnamese Han-Viet word with equivalent meaning
+上帝	show	Thượng Đế	Chuẩn hóa viết hoa danh xưng thần linh tối cao theo từ điển tiếng Việt
 上个月	hide		ghép từng chữ, không phải từ tiếng Việt
 上级	show	thượng cấp	từ HV có trong tiếng Việt
 上楼	hide		ghép từng chữ, không phải từ tiếng Việt
@@ -4375,7 +4375,7 @@ word	verdict	hanviet	reason
 身高	hide		ghép từng chữ, không phải từ tiếng Việt
 深处	hide		ghép từng chữ, không phải từ tiếng Việt
 深度	hide		ghép từng chữ, không phải từ tiếng Việt
-深厚	hide		văn chương, tiếng Việt nói sâu sắc
+深厚	show	thâm hậu	Từ HV rất quen thuộc trong tiếng Việt (kiến thức thâm hậu, tình nghĩa thâm hậu), cùng nghĩa
 深化	hide		không chắc
 深深	hide		ghép từng chữ, không phải từ tiếng Việt
 甚至	show	thậm chí	common Vietnamese Han-Viet word with equivalent meaning
@@ -4429,7 +4429,7 @@ word	verdict	hanviet	reason
 使得	hide		ghép từng chữ, không phải từ tiếng Việt
 使劲	hide		ghép từng chữ, không phải từ tiếng Việt
 士兵	hide		ghép từng chữ, không phải từ tiếng Việt
-市民	hide		hiếm, tiếng Việt nói người dân thành phố
+市民	show	thị dân	Từ HV chuẩn và quen thuộc trong báo chí/xã hội học tiếng Việt (văn hóa thị dân, tầng lớp
 市区	hide		không chắc
 示范	show	thị phạm	từ HV có trong tiếng Việt
 似的	hide		ghép từng chữ, không phải từ tiếng Việt
@@ -4906,7 +4906,7 @@ word	verdict	hanviet	reason
 醒	show		1 chữ
 兴奋	show	hưng phấn	đọc đúng là hưng phấn (không phải hứng phấn)
 兴趣	show	hứng thú	common Vietnamese Han-Viet word with equivalent meaning
-兴旺	hide		không chắc
+兴旺	show	hưng vượng	Sửa lỗi ghép máy sai đa âm tự 兴 (hứng → hưng)
 性能	show	tính năng	từ HV có trong tiếng Việt
 性质	show	tính chất	từ HV có trong tiếng Việt
 凶	show		1 chữ
@@ -4947,12 +4947,12 @@ word	verdict	hanviet	reason
 询问	hide		không chắc
 循环	show	tuần hoàn	common Vietnamese Han-Viet word with equivalent meaning
 迅速	hide		từ Hán Việt hiếm/không dùng trong tiếng Việt hiện đại
-压迫	hide		không chắc
+压迫	show	áp bức	Biến âm Hán Việt hóa chuẩn cùng gốc 迫 (song hành với 迫切=bức thiết trong hanviet-corrected.tsv)
 押金	hide		ghép từng chữ, không phải từ tiếng Việt
 鸭子	hide		ghép từng chữ, không phải từ tiếng Việt
 牙刷	hide		ghép từng chữ, không phải từ tiếng Việt
 亚军	show	á quân	common Vietnamese Han-Viet word with equivalent meaning
-亚运会	show	á vận hội	từ HV có trong tiếng Việt
+亚运会	show	Á vận hội	Chuẩn hóa viết hoa tên riêng châu Á (Á vận hội)
 呀	hide		ghép từng chữ, không phải từ tiếng Việt
 烟花	hide		nghĩa tiếng Việt khác
 延期	hide		không chắc
@@ -4973,7 +4973,7 @@ word	verdict	hanviet	reason
 研究生	show	nghiên cứu sinh	common Vietnamese Han-Viet word with equivalent meaning
 研究所	hide		ghép từng chữ, không phải từ tiếng Việt
 研制	hide		ghép từng chữ, không phải từ tiếng Việt
-眼光	hide		từ Hán Việt hiếm/không dùng trong tiếng Việt hiện đại
+眼光	show	nhãn quang	Từ HV rất thông dụng trong tiếng Việt (nhãn quang sắc bén, nhãn quang chiến lược), cùng
 眼镜	hide		từ Hán Việt hiếm/không dùng trong tiếng Việt hiện đại
 眼看	hide		ghép từng chữ, không phải từ tiếng Việt
 眼泪	hide		từ Hán Việt hiếm/không dùng trong tiếng Việt hiện đại
@@ -5019,7 +5019,7 @@ word	verdict	hanviet	reason
 一流	hide		hiếm, tiếng Việt nói hàng đầu/hạng nhất
 一路	hide		ghép từng chữ, không phải từ tiếng Việt
 一路上	hide		ghép từng chữ, không phải từ tiếng Việt
-一律	hide		ít dùng, tiếng Việt nói đồng loạt
+一律	show	nhất luật	Từ HV rất thông dụng trong tiếng Việt (nhất luật tuân theo, nhất luật cấm), cùng nghĩa đồng
 一模一样	hide		từ Hán Việt hiếm/không dùng trong tiếng Việt hiện đại
 一齐	show	nhất tề	từ HV có trong tiếng Việt
 一身	hide		không chắc
@@ -5038,7 +5038,7 @@ word	verdict	hanviet	reason
 依旧	hide		từ Hán Việt hiếm/không dùng trong tiếng Việt hiện đại
 依据	hide		hiếm, tiếng Việt nói căn cứ
 依靠	hide		không chắc
-依赖	show	ỷ lại	từ tiếng Việt là ỷ lại
+依赖	hide		Âm Hán Việt chuẩn của 依 là y (không phải ỷ của 倚)
 依然	hide		'y nhiên' văn chương
 依照	hide		từ Hán Việt hiếm/không dùng trong tiếng Việt hiện đại
 仪器	hide		không chắc
@@ -5118,7 +5118,7 @@ word	verdict	hanviet	reason
 尤其	hide		không chắc
 由此	hide		không chắc
 犹豫	show	do dự	common Vietnamese Han-Viet word with equivalent meaning
-邮局	hide		ít dùng hằng ngày, tiếng Việt nói bưu điện
+邮局	show	bưu cục	Từ HV cực kỳ thông dụng trong tiếng Việt hiện đại (bưu cục chuyển phát, gửi hàng tại bưu
 游人	hide		không chắc
 游玩	show	du ngoạn	từ HV có trong tiếng Việt
 游戏机	hide		ghép từng chữ, không phải từ tiếng Việt
@@ -5163,7 +5163,7 @@ word	verdict	hanviet	reason
 园地	hide		ghép từng chữ, không phải từ tiếng Việt
 园林	hide		không chắc
 原	show		1 chữ
-原告	hide		không chắc
+原告	show	nguyên cáo	Từ HV pháp lý/báo chí quen thuộc trong tiếng Việt (nguyên cáo và bị cáo), cùng nghĩa nguyên đơn
 原理	show	nguyên lý	common Vietnamese Han-Viet word with equivalent meaning
 原谅	hide		ghép từng chữ, không phải từ tiếng Việt
 原料	show	nguyên liệu	common Vietnamese Han-Viet word with equivalent meaning
@@ -5261,7 +5261,7 @@ word	verdict	hanviet	reason
 长度	hide		từ Hán Việt hiếm/không dùng trong tiếng Việt hiện đại
 长短	hide		ghép từng chữ, không phải từ tiếng Việt
 长假	hide		ghép từng chữ, không phải từ tiếng Việt
-长久	hide		văn chương, tiếng Việt nói lâu dài
+长久	show	trường cửu	Từ HV quen thuộc trong tiếng Việt (hòa bình trường cửu, tình hữu nghị trường cửu), cùng
 长跑	hide		ghép từng chữ, không phải từ tiếng Việt
 长寿	show	trường thọ	common Vietnamese Han-Viet word with equivalent meaning
 长途	hide		ghép từng chữ, không phải từ tiếng Việt
@@ -5373,12 +5373,12 @@ word	verdict	hanviet	reason
 治理	hide		không chắc
 治疗	show	trị liệu	từ HV có trong tiếng Việt
 智慧	show	trí tuệ	common Vietnamese Han-Viet word with equivalent meaning
-智力	hide		không chắc thông dụng, tiếng Việt nói 'trí tuệ'
+智力	show	trí lực	Từ HV rất thông dụng trong tiếng Việt (thể lực và trí lực, rèn luyện trí lực), cùng nghĩa
 智能	hide		hiếm, tiếng Việt nói 'thông minh'
 中等	hide		không chắc
 中毒	show	trúng độc	từ HV có trong tiếng Việt
 中断	hide		nghĩa tiếng Việt khác
-中华	show	trung hoa	common Vietnamese Han-Viet word with equivalent meaning
+中华	show	Trung Hoa	Chuẩn hóa viết hoa tên riêng địa danh/dân tộc
 中奖	hide		ghép từng chữ, không phải từ tiếng Việt
 中介	hide		không chắc
 中期	hide		không chắc, dễ lẫn với Trung Kỳ
@@ -5411,7 +5411,7 @@ word	verdict	hanviet	reason
 主观	show	chủ quan	common Vietnamese Han-Viet word with equivalent meaning
 主管	show	chủ quản	từ HV có trong tiếng Việt
 主角	hide		ghép từng chữ, không phải từ tiếng Việt
-主流	hide		không chắc
+主流	show	chủ lưu	Từ HV cực kỳ thông dụng trong tiếng Việt hiện đại (văn hóa chủ lưu, xu hướng chủ lưu), cùng
 主题	show	chủ đề	common Vietnamese Han-Viet word with equivalent meaning
 主体	show	chủ thể	common Vietnamese Han-Viet word with equivalent meaning
 主席	show	chủ tịch	common Vietnamese Han-Viet word with equivalent meaning
@@ -5454,7 +5454,7 @@ word	verdict	hanviet	reason
 资本	show	tư bản	từ HV có trong tiếng Việt
 资产	hide		nghĩa tiếng Việt khác
 资料	show	tư liệu	từ HV có trong tiếng Việt
-资源	show	tài nguyên	từ HV có trong tiếng Việt
+资源	hide		Chính xác: âm HV của 资 (資) là 'tư' (không phải 'tài' của 財/材)
 资助	hide		ghép từng chữ, không phải từ tiếng Việt
 仔细	hide		nghĩa tiếng Việt khác
 紫	show		1 chữ
@@ -5478,7 +5478,7 @@ word	verdict	hanviet	reason
 总监	hide		ghép từng chữ, không phải từ tiếng Việt
 总经理	hide		ghép từng chữ, không phải từ tiếng Việt
 总理	hide		không chắc
-总量	hide		không chắc, ít dùng ngoài văn bản kỹ thuật
+总量	show	tổng lượng	Từ HV thông dụng trong tiếng Việt (tổng lượng mưa, tổng lượng tiêu thụ), cùng nghĩa tổng số
 总数	show	tổng số	common Vietnamese Han-Viet word with equivalent meaning
 总算	hide		ghép từng chữ, không phải từ tiếng Việt
 总体	show	tổng thể	common Vietnamese Han-Viet word with equivalent meaning
@@ -5650,7 +5650,7 @@ word	verdict	hanviet	reason
 反思	hide		hiếm, tiếng Việt nói suy ngẫm
 方方面面	hide		ghép từng chữ
 方位	hide		hiếm, thuật ngữ; tiếng Việt nói phương hướng
-方言	hide		phương ngôn là tục ngữ địa phương (false friend); phương ngữ là chữ khác
+方言	show	phương ngôn	Từ HV chuẩn trong ngôn ngữ học/báo chí tiếng Việt (phương ngôn Bắc Bộ/Nam Bộ), cùng nghĩa
 妨碍	hide		hiếm, tiếng Việt nói cản trở
 访谈	hide		ghép từng chữ, tiếng Việt nói phỏng vấn
 飞速	hide		ghép từng chữ
@@ -5701,7 +5701,7 @@ word	verdict	hanviet	reason
 规矩	show	quy củ	từ HV thông dụng, cùng nghĩa
 贵重	hide		nghĩa tiếng Việt khác (false friend)
 棍	show	côn	1 chữ
-国宝	hide		hiếm, tiếng Việt nói 'bảo vật quốc gia'
+国宝	show	quốc bảo	Từ HV rất thông dụng trong tiếng Việt (quốc bảo quốc gia), cùng nghĩa báu vật quốc gia
 国画	hide		hiếm, tiếng Việt nói 'tranh Trung Quốc'
 国情	hide		ghép từng chữ, không phải từ tiếng Việt
 过节	hide		ghép từng chữ, không phải từ tiếng Việt
@@ -5805,7 +5805,7 @@ word	verdict	hanviet	reason
 进度	show	tiến độ	từ HV thông dụng, cùng nghĩa
 进而	hide		ghép từng chữ, không phải từ tiếng Việt
 经商	hide		văn chương, tiếng Việt nói 'kinh doanh'
-惊讶	show	kinh ngạc	từ HV thông dụng, cùng nghĩa
+惊讶	hide		âm HV đúng là kinh nhạ (訝=nhạ)
 精确	hide		tiếng Việt nói 'chính xác'
 精通	show	tinh thông	từ HV thông dụng, cùng nghĩa
 精心	hide		ghép từng chữ, không phải từ tiếng Việt
@@ -5865,7 +5865,7 @@ word	verdict	hanviet	reason
 离职	hide		ghép từng chữ, tiếng Việt nói 'nghỉ việc'
 理科	hide		ghép từng chữ, không phải từ tiếng Việt
 理念	hide		hiếm, tiếng Việt nói 'triết lý/quan niệm'
-理性	hide		bookish, tiếng Việt nói 'lý trí'
+理性	show	lý tính	Từ HV cực kỳ thông dụng trong tiếng Việt (tư duy lý tính, sống lý tính), cùng nghĩa lý
 力度	hide		ghép từng chữ, không phải từ tiếng Việt
 历经	hide		ghép từng chữ, không phải từ tiếng Việt
 粒	show	lạp	1 chữ
@@ -5902,7 +5902,7 @@ word	verdict	hanviet	reason
 眉毛	hide		ghép từng chữ, tiếng Việt nói lông mày
 美观	hide		mỹ quan là danh từ, nghĩa lệch; tiếng Việt nói đẹp mắt
 美景	hide		hiếm, tiếng Việt nói cảnh đẹp
-美味	hide		hiếm, tiếng Việt nói món ngon
+美味	show	mỹ vị	Từ HV quen thuộc trong tiếng Việt (mỹ vị nhân gian), cùng nghĩa món ngon/hương vị ngon
 魅力	hide		hiếm, tiếng Việt nói sức hấp dẫn
 弥补	hide		không phải từ tiếng Việt, nói bù đắp
 密度	show	mật độ	từ HV thông dụng, cùng nghĩa
@@ -5928,21 +5928,21 @@ word	verdict	hanviet	reason
 目录	show	mục lục	từ HV thông dụng, cùng nghĩa
 嗯	hide		thán từ
 难点	hide		ghép từng chữ, không phải từ tiếng Việt
-内涵	hide		thuật ngữ sách vở, không chắc cùng nghĩa
+内涵	show	nội hàm	Từ HV học thuật/báo chí rất thông dụng trong tiếng Việt (nội hàm khái niệm, giàu nội hàm),
 能源	hide		ghép từng chữ, tiếng Việt nói nguồn năng lượng
 年夜饭	hide		ghép từng chữ, không phải từ tiếng Việt
 年终	hide		ghép từng chữ, tiếng Việt nói cuối năm
 念书	hide		ghép từng chữ, không phải từ tiếng Việt
 浓厚	hide		nồng hậu nghĩa khác (false friend)
 哦	hide		thán từ
-欧洲	hide		cũ, tiếng Việt nói châu Âu
+欧洲	show	Âu Châu	Địa danh HV quen thuộc trong tiếng Việt (viết hoa chuẩn địa danh, song hành Á Châu), cùng
 排放	hide		ghép từng chữ, tiếng Việt nói thải ra
 排练	hide		ghép từng chữ, không phải từ tiếng Việt
 庞大	hide		ghép từng chữ, không phải từ tiếng Việt
 抛	show	phao	1 chữ
 跑道	hide		ghép từng chữ, tiếng Việt nói đường chạy/đường băng
 陪伴	hide		ghép từng chữ, tiếng Việt nói đồng hành
-佩服	hide		hiếm, tiếng Việt nói khâm phục
+佩服	show	bội phục	Từ HV rất thông dụng trong tiếng Việt (lòng bội phục, hết sức bội phục), cùng nghĩa khâm
 配送	hide		ghép từng chữ, không phải từ tiếng Việt
 捧	show	phủng	1 chữ
 碰撞	hide		ghép từng chữ, không phải từ tiếng Việt
@@ -5960,7 +5960,7 @@ word	verdict	hanviet	reason
 棋子	hide		ghép từng chữ, tiếng Việt nói quân cờ
 启示	hide		hiếm, tiếng Việt nói bài học/gợi mở
 起初	hide		ghép từng chữ, không phải từ tiếng Việt
-起源	show	khởi nguồn	từ HV thông dụng, cùng nghĩa (viết khởi nguồn)
+起源	show	khởi nguyên	Từ HV chuẩn rất thông dụng trong tiếng Việt hiện đại (khởi nguyên sự sống, khởi nguyên văn
 气味	hide		hiếm, tiếng Việt nói mùi
 气质	show	khí chất	từ HV thông dụng, cùng nghĩa
 千家万户	hide		thành ngữ không dùng trong tiếng Việt
@@ -6018,7 +6018,7 @@ word	verdict	hanviet	reason
 少见	hide		ghép từng chữ, không phải từ tiếng Việt
 少量	hide		ghép từng chữ, không phải từ tiếng Việt
 摄氏度	hide		tiếng Việt nói độ C
-身心	hide		văn chương, tiếng Việt nói thể chất và tinh thần
+身心	show	thân tâm	Từ HV rất thông dụng trong tiếng Việt hiện đại (thân tâm an lạc, chăm sóc thân tâm), cùng
 深夜	hide		hiếm, tiếng Việt nói đêm khuya
 深远	hide		văn chương, tiếng Việt nói sâu xa
 审美	show	thẩm mỹ	từ HV thông dụng, cùng nghĩa
@@ -6072,16 +6072,16 @@ word	verdict	hanviet	reason
 思念	hide		hiếm, tiếng Việt nói nhớ/tưởng nhớ
 四季	hide		tứ quý nhiều nghĩa khác, tiếng Việt nói bốn mùa
 搜集	hide		tiếng Việt nói thu thập/sưu tầm, sưu tập lệch nghĩa
-艘	hide		âm HV chuẩn là tao, không phải sưu; lượng từ, không chắc
+艘	hide		Sửa tục âm 'sưu' → âm HV chuẩn phiên thiết 'tao' (蘇遭切)
 塑造	hide		ghép từng chữ, không phải từ tiếng Việt
 损坏	hide		hiếm, tiếng Việt nói hư hỏng/tổn hại
 损伤	show	tổn thương	từ HV thông dụng, cùng nghĩa
 他人	hide		văn chương, tiếng Việt nói người khác
 台球	hide		ghép từng chữ, không phải từ tiếng Việt
-谈论	hide		hiếm, tiếng Việt nói bàn luận/nói về
+谈论	show	đàm luận	Từ HV thông dụng trong tiếng Việt (đàm luận văn chương, cuộc đàm luận), cùng nghĩa bàn
 汤圆	hide		ghép từng chữ, không phải từ tiếng Việt
 糖果	hide		ghép từng chữ, không phải từ tiếng Việt
-烫	hide		không có âm HV thông dụng chắc chắn
+烫	hide		Sửa âm sai 'năng' → âm HV chuẩn phiên thiết 'tháng' (他浪切)
 淘气	hide		ghép từng chữ, không phải từ tiếng Việt
 淘汰	show	đào thải	từ HV thông dụng, cùng nghĩa
 特产	show	đặc sản	từ HV thông dụng, cùng nghĩa
@@ -6096,9 +6096,9 @@ word	verdict	hanviet	reason
 同伴	hide		hiếm, tiếng Việt nói bạn đồng hành
 同类	show	đồng loại	từ HV thông dụng, cùng nghĩa
 铜	show	đồng	1 chữ
-桶	hide		âm HV là dũng, thùng không phải âm HV chuẩn
+桶	hide		Sửa âm Nôm/Việt hóa 'thùng' → âm HV chuẩn 'dũng' (thủy dũng 水桶)
 透过	hide		ghép từng chữ, không phải từ tiếng Việt
-突发	hide		hiếm, tiếng Việt nói đột ngột/bất ngờ
+突发	show	đột phát	Từ HV chuẩn dùng rộng rãi trong y học/báo chí tiếng Việt (bệnh đột phát, sự cố đột phát,
 图表	hide		hiếm, tiếng Việt nói biểu đồ
 图像	hide		ghép từng chữ, không phải từ tiếng Việt
 土壤	show	thổ nhưỡng	từ HV thông dụng, cùng nghĩa
@@ -6171,7 +6171,7 @@ word	verdict	hanviet	reason
 压缩	hide		hiếm, tiếng Việt nói 'nén'
 牙齿	hide		ghép từng chữ, không phải từ tiếng Việt
 牙膏	hide		ghép từng chữ, không phải từ tiếng Việt
-亚洲	hide		tiếng Việt hiện đại nói 'châu Á'
+亚洲	show	Á Châu	Địa danh HV rất quen thuộc trong tiếng Việt (Ngân hàng Á Châu, bóng đá Á Châu
 淹	show	yêm	1 chữ
 淹没	hide		ghép từng chữ, không phải từ tiếng Việt
 严寒	hide		hiếm, tiếng Việt nói giá rét
@@ -6231,7 +6231,7 @@ word	verdict	hanviet	reason
 余额	hide		hiếm, tiếng Việt nói số dư
 与其	hide		ghép từng chữ, không phải từ tiếng Việt
 浴室	hide		hiếm, tiếng Việt nói phòng tắm
-语气	hide		thuật ngữ sách vở, không thông dụng; tiếng Việt nói giọng điệu
+语气	show	ngữ khí	Từ HV rất thông dụng trong tiếng Việt (ngữ khí câu nói, trợ từ ngữ khí), cùng nghĩa giọng điệu
 预定	hide		dự định tiếng Việt nghĩa khác (ý định, kế hoạch)
 预料	hide		sách vở, dễ nhầm với dữ liệu; tiếng Việt nói dự đoán
 欲望	show	dục vọng	từ HV thông dụng, cùng nghĩa
@@ -6250,7 +6250,7 @@ word	verdict	hanviet	reason
 展出	hide		ghép từng chữ, không phải từ tiếng Việt
 崭新	hide		không phải từ tiếng Việt, nói mới tinh
 占线	hide		ghép từng chữ, không phải từ tiếng Việt
-长辈	hide		hiếm, tiếng Việt nói bậc bề trên
+长辈	show	trưởng bối	Từ HV quen thuộc trong tiếng Việt (kính trọng trưởng bối, các bậc trưởng bối), cùng nghĩa
 账单	hide		ghép từng chữ, không phải từ tiếng Việt
 招待	show	chiêu đãi	từ HV thông dụng, cùng nghĩa
 运送	hide		ghép từng chữ, không phải từ tiếng Việt
@@ -6286,7 +6286,7 @@ word	verdict	hanviet	reason
 职员	hide		hiếm, tiếng Việt nói 'nhân viên'
 制	show	chế	1 chữ
 专科	show	chuyên khoa	từ HV thông dụng, cùng nghĩa
-专注	hide		hiếm, tiếng Việt nói tập trung
+专注	show	chuyên chú	Từ HV chuẩn thông dụng trong văn viết tiếng Việt (chuyên chú lắng nghe, ánh mắt chuyên
 砖	show	chuyên	1 chữ
 转机	hide		ghép từng chữ, không phải từ tiếng Việt
 转交	hide		nghĩa tiếng Việt khác (chuyển giao = chuyển quyền, công nghệ)
@@ -6659,7 +6659,7 @@ word	verdict	hanviet	reason
 代工	hide		từ hiện đại TQ, tiếng Việt nói gia công
 生产线	hide		ghép từng chữ, tiếng Việt nói dây chuyền sản xuất
 质检	hide		từ viết tắt hiện đại TQ, tiếng Việt nói kiểm định chất lượng
-次品	hide		hiếm, tiếng Việt nói hàng lỗi / hàng kém chất lượng
+次品	show	thứ phẩm	Xác minh Từ điển tiếng Việt (Hoàng Phê): 'thứ phẩm' nghĩa chuẩn là hàng loại hai/hàng
 返工	hide		nghĩa tiếng Việt khác (phản công = đánh trả, 返工 là làm lại hàng lỗi)
 贴标	hide		ghép từng chữ, tiếng Việt nói dán nhãn
 仓储	hide		không phải từ tiếng Việt thông dụng, tiếng Việt nói kho bãi / lưu kho
@@ -6692,13 +6692,13 @@ word	verdict	hanviet	reason
 审批	hide		đảo trật tự, tiếng Việt nói phê duyệt / xét duyệt
 交接	hide		nghĩa tiếng Việt khác (giao tiếp = trò chuyện, 交接 là bàn giao)
 盖章	hide		ghép từng chữ, tiếng Việt nói đóng dấu
-请示	hide		ít dùng trong công sở hiện đại, tiếng Việt nói xin ý kiến / chỉ thị
+请示	show	thỉnh thị	Xác minh Từ điển tiếng Việt (Hoàng Phê) & hành chính Việt Nam (báo cáo thỉnh thị, thỉnh thị
 协作	hide		hiếm, tiếng Việt nói phối hợp / cộng tác
 周报	hide		ghép từng chữ, tiếng Việt nói báo cáo tuần
 月报	hide		nghĩa tiếng Việt lệch (nguyệt báo = tạp chí tháng, 月报 là báo cáo tháng)
 抄送	hide		ghép từng chữ, tiếng Việt nói gửi đồng kính chuyển (CC)
 纪要	hide		nghĩa tiếng Việt khác (kỷ yếu = tập lưu niệm, 纪要 là biên bản tóm tắt)
-议程	hide		hiếm, tiếng Việt nói chương trình cuộc họp
+议程	show	nghị trình	Từ HV rất thông dụng trong báo chí/ngoại giao/hành chính tiếng Việt (nghị trình cuộc họp,
 演示	hide		ghép từng chữ, tiếng Việt nói trình chiếu / giới thiệu mẫu
 幻灯片	hide		ghép từng chữ, tiếng Việt nói trang trình chiếu (slide)
 共享屏幕	hide		ghép từng chữ, tiếng Việt nói chia sẻ màn hình

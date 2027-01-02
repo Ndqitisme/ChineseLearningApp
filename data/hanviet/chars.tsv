@@ -266,7 +266,7 @@ char	pinyin	hanviet
 功	gong1	công
 共	gong4	cộng
 狗	gou3	cẩu
-够	gou4	câu
+够	gou4	cấu
 姑	gu1	cô
 古	gu3	cổ
 故	gu4	cố
@@ -382,6 +382,7 @@ char	pinyin	hanviet
 建	jian4	kiến
 健	jian4	kiện
 将	jiang1	tương
+将	jiang4	tướng
 讲	jiang3	giảng
 交	jiao1	giao
 蕉	jiao1	tiêu
@@ -417,7 +418,7 @@ char	pinyin	hanviet
 进	jin4	tiến
 京	jing1	kinh
 经	jing1	kinh
-睛	jing5	tình
+睛	jing5	tinh
 精	jing1	tinh
 景	jing3	cảnh
 警	jing3	cảnh
@@ -486,7 +487,7 @@ char	pinyin	hanviet
 累	lei3	lũy
 累	lei4	lụy
 冷	leng3	lãnh
-离	chi1	ly
+离	chi1	si
 离	li2	ly
 礼	li3	lễ
 李	li5	lý
@@ -511,6 +512,7 @@ char	pinyin	hanviet
 亮	liang5	lượng
 辆	liang4	lượng
 量	liang4	lượng
+量	liang2	lương
 量	liang5	lượng
 烈	lie4	liệt
 零	ling2	linh
@@ -624,7 +626,8 @@ char	pinyin	hanviet
 片	pian1	phiến
 片	pian4	phiến
 票	piao4	phiếu
-漂	piao4	phiêu
+漂	piao4	phiếu
+漂	piao1	phiêu
 品	pin3	phẩm
 平	ping2	bình
 评	ping2	bình
@@ -802,7 +805,7 @@ char	pinyin	hanviet
 讨	tao3	thảo
 套	tao4	sáo
 特	te4	đặc
-疼	teng2	đông
+疼	teng2	đồng
 提	di1	đề
 提	ti2	đề
 题	ti2	đề
@@ -876,7 +879,7 @@ char	pinyin	hanviet
 洗	xi3	tẩy
 喜	xi3	hỷ
 戏	xi4	hý
-系	ji4	hệ
+系	ji4	kế
 系	xi4	hệ
 系	xi5	hệ
 下	xia4	hạ
@@ -916,6 +919,7 @@ char	pinyin	hanviet
 行	xing2	hành
 形	xing2	hình
 兴	xing4	hứng
+兴	xing1	hưng
 姓	xing4	tính
 幸	xing4	hạnh
 性	xing4	tính
@@ -998,7 +1002,7 @@ char	pinyin	hanviet
 于	yu2	ư
 鱼	yu2	ngư
 雨	yu3	vũ
-雨	yu4	vú
+雨	yu4	vũ
 语	yu3	ngữ
 育	yu4	dục
 预	yu4	dự
@@ -1221,7 +1225,7 @@ char	pinyin	hanviet
 虾	xia1	hà
 葡	pu2	bồ
 萄	tao5	đào
-橙	cheng2	chanh
+橙	cheng2	tranh
 莓	mei2	môi
 芒	mang2	mang
 辣	la4	lạt
@@ -1300,7 +1304,7 @@ char	pinyin	hanviet
 败	bai4	bại
 拜	bai4	bái
 版	ban3	bản
-扮	ban4	ban
+扮	ban4	phẫn
 傍	bang4	bàng
 棒	bang4	bổng
 裹	guo3	khỏa
@@ -1324,7 +1328,7 @@ char	pinyin	hanviet
 迫	po4	bách
 辈	bei4	bối
 奔	ben1	bôn
-笨	ben4	đần
+笨	ben4	bổn
 逼	bi1	bức
 彼	bi3	bỉ
 毕	bi4	tất
@@ -1348,8 +1352,8 @@ char	pinyin	hanviet
 览	lan3	lãm
 偿	chang2	thường
 贴	tie1	thiếp
-捕	bu3	bắt
-禁	jin1	cầm
+捕	bu3	bộ
+禁	jin1	câm
 良	liang2	lương
 耐	nai4	nại
 乎	hu5	hồ
@@ -1395,7 +1399,7 @@ char	pinyin	hanviet
 沉	chen2	trầm
 默	mo4	mặc
 赞	zan4	tán
-撑	cheng1	chống
+撑	cheng1	xanh
 承	cheng2	thừa
 担	dan1	đảm
 诺	nuo4	nặc
@@ -1403,7 +1407,7 @@ char	pinyin	hanviet
 镇	zhen4	trấn
 惊	jing1	kinh
 池	chi2	trì
-尺	chi3	thước
+尺	chi3	xích
 寸	cun5	thốn
 冲	chong1	xung
 击	ji1	kích
@@ -1412,7 +1416,7 @@ char	pinyin	hanviet
 宠	chong3	sủng
 抽	chou1	trừu
 愁	chou2	sầu
-丑	chou3	sửu
+丑	chou3	xú
 臭	chou4	xú
 汗	han4	hãn
 席	xi2	tịch
@@ -1441,7 +1445,7 @@ char	pinyin	hanviet
 搭	da1	đáp
 档	dang4	đáng
 案	an4	án
-扮	ban5	ban
+扮	ban5	phẫn
 官	guan1	quan
 雷	lei2	lôi
 胆	dan3	đảm
@@ -1451,12 +1455,12 @@ char	pinyin	hanviet
 陆	lu4	lục
 型	xing2	hình
 熊	xiong2	hùng
-呆	dai1	ngốc
+呆	dai1	ngai
 替	ti4	thế
 遇	yu4	ngộ
 贷	dai4	thải
 袋	dai4	đại
-戴	dai4	đội
+戴	dai4	đái
 独	du2	độc
 忧	you1	ưu
 诞	dan4	đản
@@ -1475,7 +1479,7 @@ char	pinyin	hanviet
 源	yuan2	nguyên
 吊	diao4	điếu
 研	yan2	nghiên
-跌	die1	trượt
+跌	die1	điệt
 顶	ding3	đỉnh
 丢	diu1	đâu
 摇	yao2	dao
@@ -1485,7 +1489,7 @@ char	pinyin	hanviet
 赌	du3	đổ
 渡	du4	độ
 端	duan1	đoan
-堆	dui1	đồi
+堆	dui1	đôi
 伍	wu3	ngũ
 吨	dun1	đốn
 蹲	dun1	tồn
@@ -1499,7 +1503,7 @@ char	pinyin	hanviet
 射	she4	xạ
 炎	yan2	viêm
 番	fan1	phiên
-茄	qie2	cà
+茄	qie2	già
 凡	fan2	phàm
 繁	fan2	phồn
 荣	rong2	vinh
@@ -1512,7 +1516,7 @@ char	pinyin	hanviet
 仿	fang3	phỏng
 佛	fu2	phất
 弃	qi4	khí
-松	song1	tông
+松	song1	tùng
 肥	fei2	phì
 肺	fei4	phế
 裂	lie4	liệt
@@ -1529,7 +1533,7 @@ char	pinyin	hanviet
 献	xian4	hiến
 则	ze2	tắc
 佛	fo2	phật
-扶	fu2	phò
+扶	fu2	phù
 浮	fu2	phù
 符	fu2	phù
 幅	fu2	bức
@@ -1618,7 +1622,7 @@ char	pinyin	hanviet
 恢	hui1	khôi
 忆	yi4	ức
 毁	hui3	hủy
-率	lü4	luật
+率	lü4	suất
 绘	hui4	hội
 昏	hun1	hôn
 混	hun4	hỗn
@@ -1647,7 +1651,7 @@ char	pinyin	hanviet
 尖	jian1	tiêm
 肩	jian1	kiên
 艰	jian1	gian
-监	jian1	giam
+监	jian1	giám
 捡	jian3	kiểm
 减	jian3	giảm
 剪	jian3	tiễn
@@ -1693,7 +1697,7 @@ char	pinyin	hanviet
 舰	jian4	hạm
 虑	lü4	lự
 棵	ke1	khỏa
-颗	ke1	khoa
+颗	ke1	khỏa
 怜	lian2	liên
 惜	xi1	tích
 肯	ken3	khẳng
@@ -1731,7 +1735,7 @@ char	pinyin	hanviet
 袖	xiu4	tụ
 令	ling4	lệnh
 漏	lou4	lậu
-率	shuai4	suất
+率	shuai4	soái
 轮	lun2	luân
 逻	luo2	la
 辑	ji5	tập
@@ -1779,7 +1783,7 @@ char	pinyin	hanviet
 陪	pei2	bồi
 培	pei2	bồi
 赔	pei2	bồi
-喷	pen1	phun
+喷	pen1	phún
 披	pi1	phi
 肤	fu1	phu
 脾	pi2	tỳ
@@ -1925,7 +1929,7 @@ char	pinyin	hanviet
 透	tou4	thấu
 徒	tu2	đồ
 吐	tu3	thổ
-兔	tu4	thỏ
+兔	tu4	thố
 吞	tun1	thôn
 拖	tuo1	tha
 挖	wa1	oạt
@@ -1937,7 +1941,7 @@ char	pinyin	hanviet
 顽	wan2	ngoan
 威	wei1	uy
 胁	xie2	hiếp
-炉	lu2	lò
+炉	lu2	lô
 违	wei2	vi
 唯	wei2	duy
 尾	wei3	vĩ
@@ -2057,7 +2061,7 @@ char	pinyin	hanviet
 慧	hui4	tuệ
 央	yang1	ương
 忠	zhong1	trung
-肿	zhong3	trũng
+肿	zhong3	thũng
 诸	zhu1	chư
 竹	zhu2	trúc
 逐	zhu2	trục
@@ -2075,7 +2079,7 @@ char	pinyin	hanviet
 综	zong1	tổng
 阻	zu3	trở
 祖	zu3	tổ
-钻	zuan1	khoan
+钻	zuan1	toản
 佳	jia1	giai
 恶	e4	ác
 醉	zui4	túy
@@ -2093,7 +2097,7 @@ char	pinyin	hanviet
 骤	zhou4	sậu
 虹	hong2	hồng
 嘲	chao2	trào
-祸	huo4	hoạ
+祸	huo4	họa
 厢	xiang1	sương
 趁	chen4	sấn
 呈	cheng2	trình
@@ -2102,16 +2106,16 @@ char	pinyin	hanviet
 膀	bang3	bảng
 筹	chou2	trù
 蓄	xu4	súc
-垂	chui2	thuỳ
+垂	chui2	thùy
 瓷	ci2	từ
 匆	cong1	thông
 催	cui1	thôi
-挫	cuo4	toả
+挫	cuo4	tỏa
 仗	zhang4	trượng
 臣	chen2	thần
 厦	sha4	hạ
 耽	dan1	đam
-笼	long2	lồng
+笼	long2	lung
 碳	tan4	thán
 栋	dong4	đống
 逗	dou4	đậu
@@ -2129,7 +2133,7 @@ char	pinyin	hanviet
 燥	zao4	táo
 胳	ge1	cách
 膊	bo5	bác
-割	ge1	cắt
+割	ge1	cát
 踪	zong1	tung
 寓	yu4	ngụ
 迹	ji4	tích
@@ -2154,13 +2158,13 @@ char	pinyin	hanviet
 浇	jiao1	kiêu
 谨	jin3	cẩn
 慎	shen4	thận
-讶	ya4	ngạc
+讶	ya4	nhạ
 颈	jing3	cảnh
 椎	zhui1	chuy
 舅	jiu4	cữu
 舅	jiu5	cữu
 菊	ju2	cúc
-橘	ju2	quýt
+橘	ju2	quất
 匀	yun2	quân
 砍	kan3	khảm
 惧	ju4	cụ
@@ -2198,17 +2202,17 @@ char	pinyin	hanviet
 庞	pang2	bàng
 抛	pao1	phao
 佩	pei4	bội
-捧	peng3	bưng
+捧	peng3	phủng
 疲	pi2	bì
 飘	piao1	phiêu
 朴	pu3	phác
 晰	xi1	tích
 娶	qu3	thú
 柔	rou2	nhu
-撒	sa1	tản
+撒	sa1	tát
 嗓	sang3	tảng
 森	sen1	sâm
-刹	sha1	sa
+刹	sha1	sát
 鲨	sha1	sa
 筛	shai1	si
 删	shan1	san
@@ -2221,11 +2225,11 @@ char	pinyin	hanviet
 衰	shuai1	suy
 稻	dao4	đạo
 瞬	shun4	thuấn
-艘	sou1	sưu
-烫	tang4	năng
+艘	sou1	tao
+烫	tang4	tháng
 淘	tao2	đào
 汰	tai4	thải
-桶	tong3	thùng
+桶	tong3	dũng
 壤	rang3	nhưỡng
 歪	wai1	oai
 屈	qu5	khuất
@@ -2274,7 +2278,7 @@ char	pinyin	hanviet
 伽	jia1	già
 煲	bao1	bao
 沐	mu4	mộc
-丝	si1	tơ
+丝	si1	ty
 蔽	bi4	tế
 崩	beng1	băng
 溃	kui4	hội
@@ -2290,7 +2294,7 @@ char	pinyin	hanviet
 姜	jiang1	khương
 茉	mo4	mạt
 莉	li5	lị
-椰	ye1	dừa
+椰	ye1	gia
 拌	ban4	bạn
 炖	dun4	đốn
 嫩	nen4	nộn
